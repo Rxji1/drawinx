@@ -96,3 +96,20 @@ $('file').onchange=function(){
   read.readAsText(f);
 };
 window.addEventListener('beforeunload',store);
+// Number boxes, sliders and menus keep focus after use, which would block shortcuts. Hand the keys back.
+(function(){
+  function kind(t){return t.tagName==='INPUT'?(t.id==='fps'?'number':t.type):''}
+  window.addEventListener('keydown',function(e){
+    var t=e.target,k=kind(t),one=e.key.length===1&&e.key!==' ';
+    if(document.querySelector('dialog[open]'))return;
+    // Number boxes keep digits and arrows; sliders only need arrows.
+    var pass=k==='number'?one&&!/[0-9.\-]/.test(e.key):k==='range'||k==='checkbox'?one:false;
+    if((k==='number'||k==='range')&&(e.key==='Enter'||e.key==='Escape'))t.blur();
+    if(!pass)return;
+    e.preventDefault();e.stopImmediatePropagation();t.blur();
+    document.body.dispatchEvent(new KeyboardEvent('keydown',{key:e.key,code:e.code,ctrlKey:e.ctrlKey,metaKey:e.metaKey,shiftKey:e.shiftKey,altKey:e.altKey,repeat:e.repeat,bubbles:true,cancelable:true}));
+  },true);
+  // After a mouse or touch adjustment, let go of the control right away.
+  document.addEventListener('pointerup',function(e){if(kind(e.target)==='range'||kind(e.target)==='checkbox')setTimeout(function(){e.target.blur()},0)});
+  document.addEventListener('change',function(e){if(e.target.tagName==='SELECT')e.target.blur()});
+})();

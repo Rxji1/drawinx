@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.46.2 (2026-12-27)
+
+### Fixed
+
+- Keyboard shortcuts work again after using a number box, slider or menu.
+
 ## 1.46.1 (2026-12-27)
 
 ### Added
