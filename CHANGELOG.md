@@ -1,5 +1,24 @@
 # Changelog
 
+## 1.49.0 (2026-12-28)
+
+### Added
+
+- Select layer contents, outer outline and inner edge.
+- Copy merged.
+- Shift+click layers to move them together.
+- Layer groups.
+
+## 1.48.0 (2026-12-28)
+
+### Changed
+
+- Timeline redesigned as a cel grid with icon buttons and tags above frame numbers.
+
+### Added
+
+- First and last frame buttons, and a lock for each layer.
+
 ## Changes since 1.45.1
 
 - Color picker: Sliders mode for hue, saturation and brightness, with number boxes.

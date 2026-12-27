@@ -54,8 +54,12 @@ For each release, update `js/version.js`, add a `CHANGELOG.md` entry, and name f
 
 ## Push to GitHub
 
+Every commit message must include a summary of the changes: the version on the first line, then one line per change, copied from that version's `CHANGELOG.md` entry.
+
 ```bash
 git add -A
-git commit -m "Sprixel 1.47.0"
+git commit -m "Sprixel 1.47.0" -m "- Added wrap drawing, palette from image, smooth upscale 2x and 3x, grayscale mode and palette conversion
+- Changed Rotate by angle to use RotSprite
+- Split the readme into readme.md and instructions.md"
 git push origin HEAD:master
 ```
