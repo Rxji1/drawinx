@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.46.1 (2026-12-27)
+
+### Added
+
+- Number boxes for typing hue, saturation and brightness.
+
 ## 1.46.0 (2026-12-27)
 
 ### Added

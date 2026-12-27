@@ -53,16 +53,23 @@ $('color').onclick=function(){var p=$('picker');p.hidden=!p.hidden;document.body
   });
   var box=document.createElement('div');box.id='hsb';picker.appendChild(box);
   var rows=[['Hue',359],['Saturation',100],['Brightness',100]].map(function(d,i){
-    var l=document.createElement('label'),out=document.createElement('output'),r=document.createElement('input');
+    var l=document.createElement('div'),out=document.createElement('input'),r=document.createElement('input');
+    l.className='hsbrow';out.type='number';out.min=0;out.max=d[1];out.setAttribute('aria-label',d[0]+' value');r.setAttribute('aria-label',d[0]);
     l.textContent=d[0];l.appendChild(out);r.type='range';r.min=0;r.max=d[1];l.appendChild(r);box.appendChild(l);
-    r.oninput=function(){var v=+r.value;if(i===0)h=v;else if(i===1)sat=v/100;else val=v/100;setColor(hsv(h,sat,val));drawPicker()};
+    function apply(v){if(i===0)h=v;else if(i===1)sat=v/100;else val=v/100;setColor(hsv(h,sat,val));drawPicker()}
+    r.oninput=function(){apply(+r.value)};
+    // Typed values apply as you go; out-of-range ones are clamped.
+    out.oninput=function(){if(out.value!=='')apply(Math.max(0,Math.min(d[1],Math.round(+out.value))))};
+    out.onblur=function(){sync()};
+    // Typing must not trigger tool or palette shortcuts.
+    out.onkeydown=function(e){e.stopPropagation();if(e.key==='Enter')out.blur()};
     // Arrow keys move the slider only, not the selection or frame.
     r.onkeydown=function(e){if(/^(Arrow|Home|End|Page)/.test(e.key))e.stopPropagation()};
     return {r:r,out:out};
   });
   function ramp(el,stops){el.style.setProperty('--ramp','linear-gradient(to right,'+stops.join(',')+')')}
   function sync(){
-    [Math.round(h),Math.round(sat*100),Math.round(val*100)].forEach(function(v,i){rows[i].r.value=v;rows[i].out.textContent=v+(i?'%':'°')});
+    [Math.round(h),Math.round(sat*100),Math.round(val*100)].forEach(function(v,i){rows[i].r.value=v;if(document.activeElement!==rows[i].out)rows[i].out.value=v});
     ramp(rows[0].r,[0,60,120,180,240,300,359].map(function(a){return hsv(a,1,1)}));
     ramp(rows[1].r,[hsv(h,0,val),hsv(h,1,val)]);
     ramp(rows[2].r,['#000000',hsv(h,sat,1)]);
