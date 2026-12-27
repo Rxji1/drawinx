@@ -137,3 +137,25 @@ button($('tools'),'Redo',function(){step(redo,undo)});
 '#3d1f54','#7e2553','#ff77a8','#ffccaa'].forEach(function(c){
   var b=button($('pal'),'',function(){setColor(c);readColor();drawPicker()});b.className='sw';b.title=c;b.style.background=c;b.setAttribute('aria-label',c);
 });
+
+// Hand tool: drag the canvas anywhere, even when it fits on screen. Double-click to center it again.
+(function(){
+  var w=$('wrap'),x=0,y=0,from=null;
+  function place(){view.style.position='relative';view.style.left=x+'px';view.style.top=y+'px'}
+  // Some of the canvas always stays in sight.
+  function keep(move,low,high,a,b){return Math.max(a-high+40,Math.min(move,b-low-40))}
+  w.addEventListener('pointerdown',function(e){
+    if(tool!=='Pan'||e.button!==0)return;
+    e.preventDefault();e.stopImmediatePropagation();w.setPointerCapture(e.pointerId);
+    from={x:e.clientX,y:e.clientY};
+  },true);
+  w.addEventListener('pointermove',function(e){
+    if(!from)return;
+    var v=view.getBoundingClientRect(),r=w.getBoundingClientRect();
+    x+=keep(e.clientX-from.x,v.left,v.right,r.left,r.right);
+    y+=keep(e.clientY-from.y,v.top,v.bottom,r.top,r.bottom);
+    from={x:e.clientX,y:e.clientY};place();
+  });
+  ['pointerup','pointercancel','lostpointercapture'].forEach(function(t){w.addEventListener(t,function(){from=null})});
+  w.addEventListener('dblclick',function(){if(tool==='Pan'){x=y=0;place();w.scrollLeft=(w.scrollWidth-w.clientWidth)/2;w.scrollTop=(w.scrollHeight-w.clientHeight)/2}});
+})();

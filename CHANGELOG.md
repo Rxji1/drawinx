@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.42.0 (2026-12-27)
+
+### Added
+
+- The Hand tool moves the canvas freely; double-click to center it.
+
 ## 1.40.2 (2026-12-27)
 
 ### Fixed

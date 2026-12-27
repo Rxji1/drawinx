@@ -105,3 +105,5 @@ var HINTS={
 GUIDE[0][1].splice(7,0,['Magic wand (W)','Click to select the connected area of the same color on the current layer. Effects, Flip, Rotate, Delete and moving then work on just that shape. Click an empty area to select the background.']);
 GUIDE[4][1].push(['Opacity & blend','Fade a layer (0 to 100%) or mix it with layers below using Multiply, Screen, Overlay, Darken, Lighten or Add. Names show the setting in a tooltip.']);
 GUIDE[5][1].push(['Add tag','Name a range of frames, like walk or idle, and choose Forward, Reverse or Ping-pong. Tags appear as colored bars above the frames.'],['Remove tag','Deletes a tag you made. Your frames are not touched.'],['Play','Chooses what Play and GIF export use: all frames or one tag. You can also click a tag bar in the table.']);
+
+GUIDE[0][1].push(['Move the canvas','Pick the Hand tool (P) and drag. Double-click to center it again.']);
