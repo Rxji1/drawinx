@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Drawinx</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="theme-color" content="#1d2b53">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/mobile.css">
+<script src="js/version.js"></script>
+<script src="js/theme.js"></script>
+<div id="loader" role="status"><img src="img/loading.gif" alt="" width="240" height="171"><div class="spin" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p>Loading</p></div>
+<script src="js/loader.js"></script>
+<div id="help" hidden><p><b>B E G L I M</b> Pencil, eraser, fill, line, picker, select</p><p><b>1–9 0 - =</b> Palette colors</p><p><b>, .</b> Previous or next frame</p><p><b>Arrows</b> Move selection, or change frame and layer</p><p><b>Space</b> Play or stop</p><p><b>N / Shift+N</b> New frame or layer</p><p><b>O / H</b> Onion skin, layers bar</p><p><b>Ctrl+Z / Y</b> Undo, redo</p><p><b>Ctrl+C X V</b> Copy, cut, paste</p><p><b>Ctrl+A / D</b> Select all, deselect</p><p><b>Delete / Backspace</b> Clear selection</p><p><b>R / C</b> Rectangle or ellipse, Shift fills</p><p><b>P / X</b> Pan, mirror</p><p><b>U</b> Tap draw</p><p><b>Z / Shift+Z</b> Zoom in or out</p><p><b>Ctrl+S / O</b> Save or open project</p><p><b>Enter</b> Confirm dialog, drop selection</p><p><b>S + right-click</b> Second color</p><p><b>Esc</b> Deselect or close this</p></div>
+<main>
+<header id="top">
+<div class="bar"><button id="png">PNG</button><button id="sheet">Sheet</button><button id="nav" class="on">Layers</button><button id="keys">Keys</button><button id="mirror">Mirror</button><button id="zout" aria-label="Zoom out">-</button><span id="zlevel">1x</span><button id="zin" aria-label="Zoom in">+</button><button id="saveFile">Save</button><button id="openFile">Open</button><input id="file" type="file" accept=".json" hidden><span id="status"></span></div>
+<div id="opt"><label>Size <select id="size"><option>16<option selected>32<option>64<option value="0">Custom</select></label><label>FPS <select id="fps"><option>2<option>4<option selected>7<option>12<option>24</select></label><button id="gif">GIF</button><label>Export <select id="scale"><option value="1">1x<option value="4">4x<option value="8" selected>8x</select></label><label>Brush <select id="brush"><option>1<option>2<option>3<option>4<option>5<option>6<option>7<option>8<option>9<option>10<option>11<option>12<option>13<option>14<option>15<option>16</select></label><label>Theme <select id="themeSel"></select></label><label>Background <select id="bgSel"></select><input type="color" id="bgCol" hidden></label><button id="gridB">Grid</button><button id="flipH">Flip H</button><button id="flipV">Flip V</button><button id="rot">Rotate</button><button id="lprops">Opacity &amp; blend...</button><button id="tagAdd">Add tag...</button><button id="tagDel">Remove tag...</button><label>Play <select id="playTag"><option value="">All frames</select></label><button id="ren">Rename layer</button><button id="dup">Copy layer</button><button id="up">Layer up</button><button id="down">Layer down</button><button id="merge">Merge down</button><button id="fl">Frame left</button><button id="fr">Frame right</button><button id="addC">Save color</button><button id="newP">New</button><button id="delC">Remove color</button><button id="rep">Replace color</button><label>Hold <select id="hold"><option value="1">1x<option value="2">2x<option value="3">3x<option value="4">4x</select></label><button id="impS">Import sheet</button><input id="sheetF" type="file" accept="image/png" hidden><button id="fxGrad">Gradient...</button><button id="fxOut">Outline...</button><button id="fxRand">Randomizer...</button><button id="fxBlur">Blur...</button><button id="fxAdj">Adjust colors...</button><button id="imp">Import PNG</button><input id="impF" type="file" accept="image/png" hidden></div>
+<aside>
+<div id="tools"></div>
+<div id="pal"><button id="color" aria-label="Open color picker" title="Color picker"></button></div>
+<div id="picker"><canvas id="sv" width="32" height="32"></canvas><canvas id="hue" width="32" height="1"></canvas></div>
+</aside>
+</header>
+<section><div id="wrap"><canvas id="view" width="512" height="512"></canvas></div><canvas id="preview" width="64" height="64" aria-label="Art preview" title="Preview"></canvas></section>
+<nav id="frames" aria-label="Layers and frames"><div id="tl"><button id="addL">+ Layer</button><button id="delL">- Layer</button><button id="add">+ Frame</button><button id="del">- Frame</button><button id="onion">Onion</button><button id="play">Play</button></div><div id="grid"></div></nav>
+</main>
+<script src="js/dialog.js"></script>
+<script src="js/state.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/bg.js"></script>
+<script src="js/render.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/tools.js"></script>
+<script src="js/color.js"></script>
+<script src="js/controls.js"></script>
+<script src="js/features.js"></script>
+<script src="js/gif.js"></script>
+<script src="js/extra.js"></script>
+<script src="js/guide.js"></script>
+<script src="js/main.js"></script>
+<script src="js/themeui.js"></script>
+<script src="js/bgui.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/form.js"></script>
+<script src="js/timeline.js"></script>
+<script src="js/wand.js"></script>
+<script src="js/more.js"></script>
+<script src="js/more2.js"></script>
+<script src="js/menus.js"></script>
+<script src="js/cursors.js"></script>
+<script src="js/selection.js"></script>
+<script src="js/tabs.js"></script>
+<script src="js/shapefill.js"></script>
+<script src="js/added.js"></script>
+<script src="js/added2.js"></script>
+<script src="js/playground.js"></script>
+<script src="js/colbar.js"></script>
+<script src="js/nav.js"></script>
+<script src="js/mirror.js"></script>
+<script src="js/oval.js"></script>
+<script src="js/record.js"></script>
+<script src="js/handles.js"></script>
+<script src="js/tools2.js"></script>
+<script src="js/bigsave.js"></script>
+<script src="js/panels.js"></script>
+<script src="js/menuicons.js"></script>
+<script src="js/juice.js"></script>
+<script src="js/perf.js"></script>
+<script src="js/pvwin.js"></script>
+<script src="js/voice.js"></script>
+<script src="js/collab.js"></script>
+<script src="js/share.js"></script>
+<script src="js/scroll.js"></script>
+<script src="js/home.js"></script>
+<script src="js/mobile.js"></script>
+<script src="js/history.js"></script>
+<script src="js/session.js"></script>
+<script src="js/taplock.js"></script>
+<script src="js/pwa.js"></script>
+</html>

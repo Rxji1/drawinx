@@ -1,0 +1,467 @@
+# Changelog
+
+## 1.40.1 (2026-12-27)
+
+### Fixed
+
+- The bar under the canvas can be scrolled sideways with the mouse wheel or by dragging it.
+- The bar under the canvas has room above and below its buttons, so its scrollbar no longer covers them.
+
+## 1.40.0 (2026-12-27)
+
+### Added
+
+- Rotate a selection by dragging the round knob on it. Shift snaps to 15 degrees.
+
+### Fixed
+
+- The bar under the canvas could reach into the palette column.
+
+## 1.39.0 (2026-12-27)
+
+### Added
+
+- Tap draw (U): tap to start a stroke, move freely, tap again to stop.
+
+## 1.38.4 (2026-12-27)
+
+### Fixed
+
+- Closing the layers grid after resizing the bottom bar left an empty space.
+
+## 1.38.3 (2026-12-27)
+
+### Fixed
+
+- Resizing the top bar left a dark block above the palette and tool bars.
+
+## 1.38.2 (2026-12-27)
+
+### Changed
+
+- Resizable bars stop at a minimum size that fits their contents.
+- Side bars always leave part of the canvas showing.
+- Resize handles have a visible mark, and change color at the limit.
+
+## 1.38.1 (2026-12-27)
+
+### Fixed
+
+- Widening the left bar covered the first sprite tab and left a gap beside the color picker.
+- The tool bar could not be scrolled on short screens.
+
+## 1.38.0 (2026-12-26)
+
+### Added
+
+- The top, side and bottom bars can be resized and overlay the canvas.
+
+## 1.37.0 (2026-12-26)
+
+### Added
+
+- Multiple palettes with a New palette button.
+- Q saves the current color to the palette.
+
+## 1.36.0 (2026-12-26)
+
+### Changed
+
+- The reference image is now a movable, resizable window; the canvas overlay is optional (Trace).
+
+## 1.35.0 (2026-12-26)
+
+### Fixed
+
+- GIF export of large sprites crashed; it is now compressed and capped at 2048 pixels.
+- Very wide sprite sheets came out blank.
+- Large sprites now autosave.
+
+## 1.34.0 (2026-12-26)
+
+### Changed
+
+- Undo shares unchanged cels and has a memory limit, so large animations use far less memory.
+- Faster Shade, Lock alpha, linked cels and timelapse.
+
+## 1.33.0 (2026-12-26)
+
+### Changed
+
+- Canvas width and height can each be 1 to 512.
+- Canvas size button in the quick bar.
+
+## 1.32.0 (2026-12-26)
+
+### Added
+
+- Shade tool: moves pixels along a color ramp.
+- Brush size buttons, [ and ] keys, sizes up to 16.
+
+### Fixed
+
+- Pixel-perfect could erase part of the current stroke.
+- White sparkles could look like blank pixels while holding the brush.
+
+## 1.31.0 (2026-12-26)
+
+### Added
+
+- Quick bar under the canvas for common Edit and Effects commands.
+- Phone layout: floating button that opens Edit and effects.
+
+## 1.30.0 (2026-12-26)
+
+### Changed
+
+- Timelapse records every drawing automatically; save it as a video at any time, with length and size choices.
+
+### Removed
+
+- Record/stop button and the key labels in timelapse videos.
+
+## 1.29.1 (2026-12-26)
+
+### Fixed
+
+- Phone layout: load error, and empty Edit, Effects, Draw, Color, Layer and Frame controls.
+- Undo or redo during playback could break the animation.
+- GIF export with very many colors could write a bad palette.
+- Number keys no longer error with a short palette.
+- Resizing, scaling, cropping and live share keep frame identity and cel links.
+- Replace color works while Move or Text is selected.
+
+## 1.29.0 (2026-12-26)
+
+### Added
+
+- Move tool for a layer, all layers or all frames.
+- Text tool with a built-in pixel font.
+- Dithering brush.
+- Linked cels.
+
+## 1.28.0 (2026-12-25)
+
+### Added
+
+- Live share viewers can watch the host test a sprite in the playground.
+
+## 1.27.2 (2026-12-25)
+
+### Fixed
+
+- Editor could stay locked after switching tabs or apps in the middle of a stroke.
+
+## 1.27.1 (2026-12-25)
+
+### Fixed
+
+- Viewers could keep seeing the canvas after the host left; they now see that the host is gone.
+
+## 1.27.0 (2026-12-25)
+
+### Added
+
+- Live share restarts on the same link after the host reloads, and viewers reconnect by themselves.
+
+## 1.26.2 (2026-12-25)
+
+### Fixed
+
+- Text overflowed the Share button and the drawing chip in the toolbar.
+
+## 1.26.1 (2026-12-25)
+
+### Changed
+
+- The host’s list of people drawing is now a toolbar chip, so it no longer covers the canvas.
+
+## 1.26.0 (2026-12-25)
+
+### Added
+
+- Undo and redo history is kept after a reload.
+
+## 1.25.1 (2026-12-25)
+
+### Fixed
+
+- View-only button icons took on the backdrop color.
+
+## 1.25.0 (2026-12-25)
+
+### Added
+
+- Switch between the phone and wide screen layouts; the choice is remembered.
+
+## 1.24.0 (2026-12-25)
+
+### Changed
+
+- New view-only screen with floating buttons, a status chip and rounded bottom controls.
+
+## 1.23.1 (2026-12-25)
+
+### Fixed
+
+- Live share controls covered the floating buttons and tool dock on phones.
+
+## 1.23.0 (2026-12-25)
+
+### Added
+
+- Phone layout: full-screen canvas, floating buttons, tool dock, size slider and bottom-sheet menu.
+
+## 1.22.0 (2026-12-24)
+
+### Changed
+
+- Approved live share viewers now get the full editor: all tools, menus, layers and frames, synced both ways.
+
+## 1.21.1 (2026-12-24)
+
+### Fixed
+
+- A viewer's own strokes now appear at once instead of after a round trip to the host.
+
+## 1.21.0 (2026-12-24)
+
+### Added
+
+- Drawing together: the host can let a live share viewer draw with pencil, eraser and fill.
+
+## 1.20.1 (2026-12-24)
+
+### Changed
+
+- The font is cached and no longer downloaded again on each reload.
+
+## 1.20.0 (2026-12-24)
+
+### Added
+
+- A reload returns to the screen you were on, with the same tool, zoom and bottom bar.
+
+## 1.19.4 (2026-12-24)
+
+### Changed
+
+- Scrollbars stay hidden until you scroll, then hide again.
+
+## 1.19.3 (2026-12-24)
+
+### Fixed
+
+- Empty strip above the bottom bar when it was collapsed or hidden.
+
+## 1.19.2 (2026-12-24)
+
+### Fixed
+
+- Guide window could stick to the bottom of the screen instead of the center.
+
+## 1.19.1 (2026-12-24)
+
+### Changed
+
+- Inputs, selects, color wells, checkboxes and sliders share one size and follow the theme.
+- Frame rate is a themed stepper with minus and plus buttons.
+
+### Fixed
+
+- Missing gap between menu labels and their dropdowns.
+
+## 1.19.0 (2026-12-24)
+
+### Added
+
+- Custom theme with a live preview.
+
+### Changed
+
+- Silkscreen font is built into the app, so it works offline.
+
+### Fixed
+
+- Missing spacing in menus, dialogs, tabs and the timeline on Chrome 76.
+
+## 1.18.1 (2026-12-24)
+
+### Changed
+
+- The app is now named Drawinx.
+
+## 1.18.0 (2026-12-24)
+
+### Added
+
+- Loading screen with an animation and pixel spinner while the editor starts.
+
+## 1.17.2 (2026-12-24)
+
+### Fixed
+
+- Start menu spacing on older browsers such as Chrome 76.
+
+## 1.17.1 (2026-12-24)
+
+### Changed
+
+- Start menu restyled to match the editor, with pixel icons, framed panels, a palette strip and a status bar.
+- The Menu button is now a house icon.
+
+## 1.17.0 (2026-12-24)
+
+### Added
+
+- Start menu with Continue, New workspace, Recent works and Open sprite file.
+- Workspaces: separate sets of sprite tabs, with the last opened one listed beside the menu.
+
+## 1.16.1 (2026-12-24)
+
+### Fixed
+
+- Title bar color now follows the selected theme.
+- Guide describes New and Save correctly with sprite tabs.
+
+## 1.16.0 (2026-12-24)
+
+### Added
+
+- Mint, Lavender, Peach, Forest, Plum and Handheld themes.
+
+## 1.15.0 (2026-12-24)
+
+### Fixed
+
+- Selections, lasso trail, mirror guides and picked color now show in view mode.
+
+## 1.14.0 (2026-12-24)
+
+### Added
+
+- Viewers see the icon of the tool the host is using.
+
+## 1.13.0 (2026-12-24)
+
+### Changed
+
+- Scrollbars are thicker, colored and have a track.
+
+## 1.12.0 (2026-12-24)
+
+### Added
+
+- Viewers can see the host’s cursor.
+
+## 1.11.0 (2026-12-24)
+
+### Added
+
+- Pixel scrollbars on scrollable areas.
+
+### Fixed
+
+- Brush pop animation now shows in view mode.
+
+## 1.10.0 (2026-12-24)
+
+### Changed
+
+- Live share sends only changed pixels, up to 25 times a second, to reduce brush delay.
+
+## 1.9.0 (2026-12-24)
+
+### Changed
+
+- New voice call sheet with participant cards, avatars and labelled controls.
+
+## 1.8.0 (2026-12-24)
+
+### Added
+
+- Hang up button, and a request badge for the host.
+
+### Changed
+
+- Call and viewer controls are now floating, blurred pixel pills.
+- Viewers can ask again after being declined or removed.
+
+## 1.7.0 (2026-12-24)
+
+### Added
+
+- Sound for the host on a voice request, and for the viewer when accepted.
+
+### Changed
+
+- The mic starts on when you join voice chat.
+
+### Fixed
+
+- Viewers who leave are removed from the voice list and viewer count.
+
+## 1.6.0 (2026-12-24)
+
+### Added
+
+- Voice chat in live share, with host approval, per-person volume and mute, and mute all.
+
+## 1.5.0 (2026-12-24)
+
+### Added
+
+- Live share viewers get zoom, fit, backdrop and full screen controls.
+
+### Changed
+
+- New live share viewer layout with clearer connection status.
+
+## 1.4.0 (2026-12-24)
+
+### Added
+
+- Choose the name at the end of the live share link.
+
+## 1.3.1 (2026-12-24)
+
+### Fixed
+
+- Live share viewers get an error and a Retry button instead of staying on "Connecting...".
+
+## 1.3.0 (2026-12-24)
+
+### Added
+
+- Live share (view only) by link.
+
+## 1.2.0 (2026-12-24)
+
+### Changed
+
+- Right-click uses the second color only while S is held.
+
+## 1.1.1 (2026-12-24)
+
+### Fixed
+
+- Preview window size no longer resets when drawing.
+
+## 1.1.0 (2026-12-24)
+
+### Added
+
+- Movable, resizable preview window; double-click resets it.
+
+## 1.0.0 (2026-12-24)
+
+First release under the new versioning; follows build v55.
+
+### Added
+
+- `CHANGELOG.md` and a single version number, shown in the Guide title.
+
+### Changed
+
+- Rewrote the readme.
+- Offline cache is now versioned, and old caches are removed.
