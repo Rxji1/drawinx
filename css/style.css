@@ -651,3 +651,6 @@ body.float #frames.fh #grid{flex:1 1 auto;height:auto;min-height:0;max-height:no
 #fCol.fh .pkbox:first-child{flex:1 0 60px;height:auto;min-height:60px}
 #fCol.fh .pkbox:first-child #sv{position:absolute;top:0;left:0}
 #fStrip.fw{max-width:none}#fStrip.fw .fNums{flex:1;max-width:none}
+/* Tool buttons stay centered at any toolbar width. */
+body.float #fTools{display:grid;grid-template-columns:repeat(auto-fill,36px);grid-auto-rows:36px;grid-gap:4px;justify-content:center;align-content:start}
+body.float #fTools button{margin:0}

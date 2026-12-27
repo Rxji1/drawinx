@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.54.2 (2026-12-28)
+
+### Fixed
+
+- Tool buttons are centered in the left bar at any width.
+
 ## 1.54.1 (2026-12-28)
 
 ### Fixed
