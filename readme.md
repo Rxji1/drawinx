@@ -15,7 +15,6 @@ To install it as an offline app, host the folder over https, open it once, then 
 - `fonts/`: bundled Silkscreen font and its license
 - `js/`: app scripts (`version.js` holds the version)
 - `js/share.js`: live share (view only); include in every source zip
-- `vercel.json`: Vercel URL settings; include in every source zip
 - `js/home.js`: start menu and workspaces
 - `js/cloud.js`, `js/pack.js`: cloud saves and their compressed format
 - `supabase-setup.sql`: storage bucket and access rules, run once in Supabase
@@ -50,12 +49,3 @@ Versions are `MAJOR.MINOR.PATCH`:
 - **PATCH**: fixes and small tweaks
 
 For each release, update `js/version.js`, add a `CHANGELOG.md` entry, and name files `pixel-editor-vX.Y.Z`. Keep entries to one line per change under **Added**, **Changed**, **Fixed** or **Removed**.
-
-## Deploying
-
-Live at https://nixlet.vercel.app (Vercel project `nixlet`). To keep deploys quick:
-
-- Send only the changed files; reference unchanged files from the last deployment by SHA1 and size.
-- Deploy straight to production, then compare file hashes. Fix or roll back at once if any differ.
-- Keep the live share view code in its own `js/viewer.js` (not split yet; add it to `index.html` and `sw.js`) so small changes don't resend all of `share.js`.
-- Faster still: put the project in a GitHub repo connected to `nixlet`, so pushing changes deploys them.

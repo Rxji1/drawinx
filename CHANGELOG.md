@@ -1,5 +1,27 @@
 # Changelog
 
+## 1.46.5 (2026-12-27)
+
+### Changed
+
+- The page title is now Sprixel.
+
+## 1.46.4 (2026-12-27)
+
+### Changed
+
+- Added a minified build.
+
+### Removed
+
+- Unused hosting and tool config files.
+
+## 1.46.3 (2026-12-27)
+
+### Changed
+
+- Tap draw also works with Dither, Select, Lasso and Move.
+
 ## 1.46.2 (2026-12-27)
 
 ### Fixed
