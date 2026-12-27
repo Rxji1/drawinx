@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.54.4 (2026-12-28)
+
+### Fixed
+
+- Switching from the phone layout to wide screen shows the floating layout instead of broken old controls.
+
+## 1.54.3 (2026-12-28)
+
+### Removed
+
+- The Classic layout switch on desktop.
+
+### Fixed
+
+- A saved Classic or floating choice no longer stops phones from using the phone layout.
+
 ## 1.54.2 (2026-12-28)
 
 ### Fixed

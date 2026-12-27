@@ -542,8 +542,7 @@ body:not(.mob) #tools{overflow-x:hidden;overflow-y:auto}
 #log>div{max-height:60vh;overflow:auto;font-size:12px;line-height:1.5;margin-bottom:8px}
 #log h2{font-size:14px;margin:10px 0 4px}#log h3{font-size:12px;margin:6px 0 2px}#log p{margin:2px 0}
 /* Canvas-first layout */
-.f,#fBack,#fClassic,#fTool{display:none}
-body:not(.float):not(.mob) #fBack{display:block;position:fixed;right:52px;bottom:24px;z-index:8}
+.f,#fTool{display:none}
 body.float{background:var(--work)}
 body.float #wrap{left:0!important;right:0!important;top:0!important;bottom:0!important;padding-top:130px;padding-bottom:130px;background:var(--work)}
 body.float #tools,body.float #pal,body.float #picker,body.float #fxbar,body.float #frames,body.float #tabs,body.float #top .bar,body.float .grip{display:none!important}
@@ -580,7 +579,7 @@ body.float #fPop:not(:empty){display:flex;flex-direction:column;max-height:60vh;
 body.float #fPop button{flex:none;width:130px;height:30px;margin-bottom:3px}
 body.float #status{background:transparent;border:0;pointer-events:none}
 body.float.menu #top .bar{display:flex!important;flex-wrap:wrap;position:fixed;z-index:10;left:13px;right:auto;top:72px;width:360px;height:auto;padding:5px;background:var(--face);border:2px solid var(--shade)}
-body.float #top .bar #fClassic,body.float #top .bar #fTool{display:inline-block;flex:none;width:auto;min-width:-webkit-max-content;min-width:max-content;padding:0 10px;white-space:nowrap}
+body.float #top .bar #fTool{display:inline-block;flex:none;width:auto;min-width:-webkit-max-content;min-width:max-content;padding:0 10px;white-space:nowrap}
 body.float #top .bar #nav,body.float #top .bar #mirror,body.float #top .bar #zout,body.float #top .bar #zlevel,body.float #top .bar #zin{display:none!important}
 body.float.morec #pal,body.float.morec #picker{display:block!important;position:fixed;z-index:8;left:auto!important;right:176px;width:150px}
 body.float.morec #picker{top:72px;bottom:auto;height:auto}
@@ -597,7 +596,7 @@ body.clean .f.panel{display:none!important}
 /* Simple menu: one labelled list. */
 body.float.menu #top .bar{flex-direction:column;flex-wrap:nowrap;align-items:stretch;width:170px;max-height:calc(100vh - 85px);overflow-x:hidden;overflow-y:auto}
 body.float #top .bar>*{display:none!important}
-body.float #top .bar>#homeB,body.float #top .bar>#openFile,body.float #top .bar>#saveFile,body.float #top .bar>details,body.float #top .bar>#fTool,body.float #top .bar>#guide,body.float #top .bar>#keys,body.float #top .bar>#logB,body.float #top .bar>#playground,body.float #top .bar>#fClassic{display:flex!important;flex:none;margin:0}
+body.float #top .bar>#homeB,body.float #top .bar>#openFile,body.float #top .bar>#saveFile,body.float #top .bar>details,body.float #top .bar>#fTool,body.float #top .bar>#guide,body.float #top .bar>#keys,body.float #top .bar>#logB,body.float #top .bar>#playground{display:flex!important;flex:none;margin:0}
 body.float #top .bar>details{display:block!important}
 body.float #top .bar>button,body.float #top .bar>details>summary{display:flex!important;align-items:center;justify-content:flex-start;box-sizing:border-box;width:100%!important;min-width:0!important;height:28px;padding:0 8px!important;font-size:0;background:transparent;border:0;box-shadow:none}
 body.float #top .bar>button>*,body.float #top .bar>details>summary>*{display:none!important}
@@ -621,7 +620,6 @@ body.float #top .bar>#playground{order:14}body.float #top .bar>#playground::afte
 body.float #top .bar>#guide{order:15}body.float #top .bar>#guide::after{content:'Guide'}
 body.float #top .bar>#keys{order:16}body.float #top .bar>#keys::after{content:'Shortcuts'}
 body.float #top .bar>#logB{order:17}body.float #top .bar>#logB::after{content:'What\2019s new'}
-body.float #top .bar>#fClassic{order:18}body.float #top .bar>#fClassic::after{content:'Classic layout'}
 body.float #top .bar>[data-name=Sprite],body.float #top .bar>#fTool{border-top:2px solid var(--shade)!important}
 body.float #top .bar>#png,body.float #top .bar>#sheet{display:none!important}
 /* Simple timeline: layers, frames and a few actions. */

@@ -1,11 +1,11 @@
 // Canvas-first desktop layout, built to the "Canvas first, slim timeline" mockup.
 // It has its own panels and passes each press on to the original controls.
 (function(){
-  var B=document.body,KEY='pixel-layout';if(B.classList.contains('mob'))return;
+  var B=document.body;
   function el(tag,cls,parent){var e=document.createElement(tag);if(cls)e.className=cls;(parent||B).appendChild(e);return e}
   function btn(parent,html,label,fn,cls){var b=el('button',cls,parent);b.type='button';b.innerHTML=html;b.title=label;b.setAttribute('aria-label',label);b.onclick=fn;return b}
   function icon(d){return '<svg viewBox="0 0 16 16" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="'+d+'"/></svg>'}
-  var on=true,list=null;try{on=localStorage.getItem(KEY)!=='classic'}catch(e){}
+  var on=!B.classList.contains('mob'),list=null; // off while the phone layout shows
   var PEN='M3 13v-3l7-7 3 3-7 7zM8 5l3 3';
   var ICON={Pencil:PEN,Eraser:'M6 13l-3-3 6-7 4 4-5 6zM6 13h7',Fill:'M8 2l6 6-6 6-6-6z',Line:'M3 13L13 3',Rect:'M2 4h12v8H2z',
     Ellipse:'M8 3a5 5 0 1 0 .1 0z',Picker:PEN,Dither:'M7 2h2M7 14h2M2 8h2M12 8h2',Move:'M8 2v12M2 8h12',Text:'M3 3h10M8 3v11',
@@ -98,16 +98,13 @@
   }
 
   var bar=document.querySelector('#top .bar');
-  var classic=btn(bar,'Classic layout','Switch to the classic layout',function(){set(false)});classic.id='fClassic';
   var more=btn(bar,'More tools','Selection, pan and other tools',function(){
     drop(burger,Array.prototype.filter.call($('tools').children,function(b){return b.dataset.name&&!ICON[b.dataset.name]&&!/^(Undo|Redo)$/.test(b.dataset.name)})
       .map(function(b){return [b.dataset.name,function(){b.click();sync()},b.dataset.name===tool]}));
   });more.id='fTool';
-  var back=btn(B,'Float','Switch to the canvas-first layout',function(){set(true)});back.id='fBack';
-
   function move(v){ // The color square and hue strip are shared by both layouts.
     if(v){col.insertBefore(hue,col.firstChild);col.insertBefore(sv,hue)}
-    else{home.appendChild(sv);home.appendChild(hue)}
+    else{home.insertBefore(sv,$('hsb'));home.insertBefore(hue,$('hsb'))}
   }
   // The simple menu also holds Sprite, Layer, Frame and the image exports. Classic layout puts them back.
   var exp=bar.querySelector('details[data-name=Export]>div'),moved=[];
@@ -117,11 +114,6 @@
   function place(v){moved.forEach(function(m){if(v)m[1].appendChild(m[0]);else m[2].parentNode.insertBefore(m[0],m[2].nextSibling)})}
   // Choosing a command closes the menu.
   bar.addEventListener('click',function(e){var b=e.target.closest('button');if(b&&b!==more&&B.classList.contains('menu'))close()});
-  function set(v){
-    on=v;try{localStorage.setItem(KEY,v?'float':'classic')}catch(e){}
-    close();B.classList.toggle('float',v);B.classList.remove('clean','tlopen');move(v);place(v);
-    window.dispatchEvent(new Event('resize'));ui();
-  }
   new MutationObserver(drawTabs).observe($('tabs'),{childList:true});drawTabs();
   var ui0=ui;ui=function(){ui0();sync()};
   new MutationObserver(function(){zoomB.textContent=zoom*100+'%'}).observe($('zlevel'),{childList:true});
@@ -131,5 +123,11 @@
   window.addEventListener('keydown',function(e){
     if(on&&e.key==='\\'&&!/^(INPUT|TEXTAREA)$/.test(e.target.tagName))B.classList.toggle('clean');
   });
+  // Follow the phone and wide screen switch.
+  new MutationObserver(function(){
+    var v=!B.classList.contains('mob');if(v===on)return;
+    on=v;close();B.classList.toggle('float',v);B.classList.remove('clean','tlopen');move(v);place(v);
+    window.dispatchEvent(new Event('resize'));ui();
+  }).observe(B,{attributes:true,attributeFilter:['class']});
   B.classList.toggle('float',on);move(on);place(on);window.dispatchEvent(new Event('resize'));ui();
 })();

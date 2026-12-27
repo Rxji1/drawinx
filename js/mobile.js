@@ -4,6 +4,7 @@
   var mq=matchMedia('(max-width:700px),(max-width:960px) and (max-height:500px) and (pointer:coarse)');
   var KEY='pixel-layout',choice=null,pickerWas=false;
   try{choice=localStorage.getItem(KEY)}catch(e){}
+  if(choice!=='phone'&&choice!=='wide')choice=null; // ignore values left by the old Classic switch
   function isMob(){return choice?choice==='phone':mq.matches}
   var body=document.body,tools=$('tools'),status=$('status'),statusHome=status.parentNode,moved=[],plainFit=fit;
   function el(tag,parent,id,text){var e=document.createElement(tag);if(id)e.id=id;if(text)e.textContent=text;parent.appendChild(e);return e}

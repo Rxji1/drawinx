@@ -1,7 +1,7 @@
 // Floating layout: drag a bar's edge to resize it. Each edge changes one direction; double-click resets it.
 (function(){
   var B=document.body,KEY='pixel-float-sizes',size={};
-  if(B.classList.contains('mob')||!$('fTools'))return;
+  if(!$('fTools'))return;
   try{size=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
   function save(){try{localStorage.setItem(KEY,JSON.stringify(size))}catch(e){}}
   function clamp(v,lo,hi){return Math.max(lo,Math.min(v,Math.max(lo,hi)))}
