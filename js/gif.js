@@ -1,1 +1,60 @@
-function gifScale(){return Math.max(1,Math.min(+$("scale").value,Math.floor(2048/Math.max(CW,CH))))}function gif(){var f=gifScale(),x=CW*f,C=CH*f,G=frames.map(function(t,e){var a=blank();return paint(a.getContext("2d"),e,1),a.getContext("2d").getImageData(0,0,CW,CH).data});function w(t){var e=new Map,a=[0];return G.some(function(u){for(var r=0;r<u.length;r+=4)if(u[r+3]>127){var o=(u[r]<<16|u[r+1]<<8|u[r+2])&t;if(!e.has(o)&&(e.set(o,a.length),a.push(o),a.length>256))return!0}return!1}),{m:e,list:a,mask:t}}var i=w(16777215);i.list.length>256&&(i=w(14737600)),i.list.length>256&&(i=w(12640448));var g=[],n=[];function h(t){n.push(t&255,t>>8&255)}function H(t){for(var e=0;e<t.length;e++)n.push(t.charCodeAt(e))}function z(){g.push(new Uint8Array(n)),n=[]}H("GIF89a"),h(x),h(C),n.push(247,0,0);for(var b=0;b<256;b++){var M=i.list[b]||0;n.push(M>>16,M>>8&255,M&255)}n.push(33,255,11),H("NETSCAPE2.0"),n.push(3,1,0,0,0);var k={};function T(t){if(k[t])return k[t];for(var e=G[t],a=new Uint8Array(CW*CH),u=0;u<a.length;u++){var r=u*4;a[u]=e[r+3]>127?i.m.get((e[r]<<16|e[r+1]<<8|e[r+2])&i.mask):0}var o=[8],s=[],v=0,l=0,m=9,d=258,A=new Map,c=-1;function P(y){if(s.push(y),s.length===255){o.push(255);for(var F=0;F<255;F++)o.push(s[F]);s=[]}}function p(y){for(v|=y<<l,l+=m;l>=8;)P(v&255),v>>=8,l-=8}p(256);for(var U=0;U<C;U++)for(var B=(U/f|0)*CW,E=0;E<x;E++){var I=a[B+(E/f|0)];if(c<0){c=I;continue}var R=c*256+I,S=A.get(R);if(S!==void 0){c=S;continue}p(c),d===4096?(p(256),d=258,m=9,A=new Map):(d>=1<<m&&m++,A.set(R,d++)),c=I}if(p(c),p(257),l&&P(v&255),s.length){o.push(s.length);for(var W=0;W<s.length;W++)o.push(s[W])}return o.push(0),k[t]=new Uint8Array(o)}seq().forEach(function(t){n.push(33,249,4,9),h(Math.round(100*holdOf(frames[t])/$("fps").value)),n.push(0,0,44),h(0),h(0),h(x),h(C),n.push(0),z(),g.push(T(t))}),n.push(59),z();var L=new Uint8Array(g.reduce(function(t,e){return t+e.length},0)),O=0;return g.forEach(function(t){L.set(t,O),O+=t.length}),L}$("gif").onclick=function(){$("status").textContent="Making GIF...",setTimeout(function(){var f=document.createElement("a");f.href=URL.createObjectURL(new Blob([gif()],{type:"image/gif"})),f.download="sprite.gif",document.body.appendChild(f),f.click(),f.remove(),$("status").textContent=gifScale()<+$("scale").value?"GIF saved at "+gifScale()+"x to keep it a workable size":"GIF saved"},30)};
+// Animated GIF with standard LZW compression. Frames are encoded one at a time to keep memory low.
+function gifScale(){return Math.max(1,Math.min(+$('scale').value,Math.floor(2048/Math.max(CW,CH))))}
+function gif(){
+  var k=gifScale(),w=CW*k,hh=CH*k;
+  var data=frames.map(function(_,i){var c=blank();paint(c.getContext('2d'),i,1);return c.getContext('2d').getImageData(0,0,CW,CH).data});
+  function collect(mask){
+    var m=new Map(),list=[0];
+    data.some(function(d){for(var i=0;i<d.length;i+=4)if(d[i+3]>127){var v=(d[i]<<16|d[i+1]<<8|d[i+2])&mask;if(!m.has(v)){m.set(v,list.length);list.push(v);if(list.length>256)return true}}return false});
+    return {m:m,list:list,mask:mask};
+  }
+  var P=collect(0xffffff);if(P.list.length>256)P=collect(0xe0e0c0);if(P.list.length>256)P=collect(0xc0e0c0);
+  var parts=[],o=[];
+  function word(v){o.push(v&255,v>>8&255)}function str(t){for(var i=0;i<t.length;i++)o.push(t.charCodeAt(i))}
+  function flush(){parts.push(new Uint8Array(o));o=[]}
+  str('GIF89a');word(w);word(hh);o.push(0xf7,0,0);
+  for(var i=0;i<256;i++){var v=P.list[i]||0;o.push(v>>16,v>>8&255,v&255)}
+  o.push(0x21,0xff,11);str('NETSCAPE2.0');o.push(3,1,0,0,0);
+  var done={};
+  function image(fi){
+    if(done[fi])return done[fi];
+    var d=data[fi],ix=new Uint8Array(CW*CH);
+    for(var i=0;i<ix.length;i++){var j=i*4;ix[i]=d[j+3]>127?P.m.get((d[j]<<16|d[j+1]<<8|d[j+2])&P.mask):0}
+    var out=[8],block=[],bits=0,n=0,size=9,next=258,dict=new Map(),prefix=-1;
+    function byte(b){block.push(b);if(block.length===255){out.push(255);for(var q=0;q<255;q++)out.push(block[q]);block=[]}}
+    function emit(c){bits|=c<<n;n+=size;while(n>=8){byte(bits&255);bits>>=8;n-=8}}
+    emit(256);
+    for(var y=0;y<hh;y++){
+      var row=(y/k|0)*CW;
+      for(var x=0;x<w;x++){
+        var p=ix[row+(x/k|0)];
+        if(prefix<0){prefix=p;continue}
+        var key=prefix*256+p,found=dict.get(key);
+        if(found!==undefined){prefix=found;continue}
+        emit(prefix);
+        if(next===4096){emit(256);next=258;size=9;dict=new Map()}
+        else{if(next>=(1<<size))size++;dict.set(key,next++)}
+        prefix=p;
+      }
+    }
+    emit(prefix);emit(257);if(n)byte(bits&255);
+    if(block.length){out.push(block.length);for(var q=0;q<block.length;q++)out.push(block[q])}
+    out.push(0);
+    return done[fi]=new Uint8Array(out);
+  }
+  seq().forEach(function(fi){
+    o.push(0x21,0xf9,4,9);word(Math.round(100*holdOf(frames[fi])/$('fps').value));o.push(0,0,0x2c);word(0);word(0);word(w);word(hh);o.push(0);
+    flush();parts.push(image(fi));
+  });
+  o.push(0x3b);flush();
+  var all=new Uint8Array(parts.reduce(function(s,p){return s+p.length},0)),at=0;
+  parts.forEach(function(p){all.set(p,at);at+=p.length});
+  return all;
+}
+$('gif').onclick=function(){
+  $('status').textContent='Making GIF...';
+  setTimeout(function(){
+    var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([gif()],{type:'image/gif'}));a.download='sprite.gif';document.body.appendChild(a);a.click();a.remove();
+    $('status').textContent=gifScale()<+$('scale').value?'GIF saved at '+gifScale()+'x to keep it a workable size':'GIF saved';
+  },30);
+};

@@ -1,1 +1,48 @@
-(function(){var i=!1,n=!1,l=function(e){$("status").textContent=e};function d(e,t){return Math.max(1-t,Math.min(t-1,e))}var a=document.createElement("button"),m=document.createElement("button");a.textContent="Move mirror axis",m.textContent="Center mirror axis";function o(e){i=e,n=!1,a.className=e?"on":"",e&&l("Drag on the canvas to place the mirror axis. Esc cancels.")}a.onclick=function(){o(!i),i&&!mirror&&!sym()&&$("mirror").click(),render()},m.onclick=function(){axis.x=axis.y=0,o(!1),render()};function x(e){var t=view.getBoundingClientRect();function c(s,u,r){return d(Math.round((s-2)/(u-4)*r*2)-r,r)}mirror&&(axis.x=c(e.clientX-t.left,t.width,CW)),sym()&&(axis.y=c(e.clientY-t.top,t.height,CH)),l("Mirror axis: "+[mirror?"column "+(CW+axis.x)/2:"",sym()?"row "+(CH+axis.y)/2:""].filter(Boolean).join(", ")),render()}var f=$("wrap").parentNode;f.addEventListener("pointerdown",function(e){!i||e.target!==view||e.button!==0||(e.stopImmediatePropagation(),e.preventDefault(),n=!0,view.setPointerCapture(e.pointerId),x(e))},!0),f.addEventListener("pointermove",function(e){n&&(e.stopImmediatePropagation(),x(e))},!0),f.addEventListener("pointerup",function(e){n&&(e.stopImmediatePropagation(),o(!1))},!0),f.addEventListener("pointercancel",function(){n&&o(!1)},!0),window.addEventListener("keydown",function(e){i&&e.key==="Escape"&&o(!1)});var p=render;render=function(){if(p(),!timer){axis.x=d(axis.x,CW),axis.y=d(axis.y,CH),g.fillStyle="#ff004d";var e=view.width,t=view.height;if(mirror)for(var c=(CW+axis.x)/2*S,s=0;s<t;s+=8)g.fillRect(c-1,s,2,5);if(sym())for(var u=(CH+axis.y)/2*S,r=0;r<e;r+=8)g.fillRect(r,u-1,5,2)}},["mirror","symV"].forEach(function(e){$(e).addEventListener("click",function(){render()})});var v=$("symV").parentNode;v.insertBefore(a,$("symV").nextSibling),v.insertBefore(m,a.nextSibling),GUIDE[0][1].push(["Adjust the mirror","Options > Move mirror axis, then drag on the canvas. Center mirror axis resets it. Diagonal mirroring stays fixed."])})();
+// Adjustable mirror axes: drag to place, snapping to half pixels. Guide lines show where they are.
+(function(){
+  var moving=false,drag=false,say=function(t){$('status').textContent=t};
+  function clamp(v,n){return Math.max(1-n,Math.min(n-1,v))}
+  var move=document.createElement('button'),center=document.createElement('button');
+  move.textContent='Move mirror axis';center.textContent='Center mirror axis';
+  function mode(on){moving=on;drag=false;move.className=on?'on':'';if(on)say('Drag on the canvas to place the mirror axis. Esc cancels.')}
+  move.onclick=function(){
+    mode(!moving);
+    if(moving&&!mirror&&!sym())$('mirror').click();
+    render();
+  };
+  center.onclick=function(){axis.x=axis.y=0;mode(false);render()};
+  function place(e){
+    var r=view.getBoundingClientRect();
+    function half(v,size,n){return clamp(Math.round((v-2)/(size-4)*n*2)-n,n)}
+    if(mirror)axis.x=half(e.clientX-r.left,r.width,CW);
+    if(sym())axis.y=half(e.clientY-r.top,r.height,CH);
+    say('Mirror axis: '+[mirror?'column '+(CW+axis.x)/2:'',sym()?'row '+(CH+axis.y)/2:''].filter(Boolean).join(', '));
+    render();
+  }
+  // Captured above the canvas, so placing the axis never draws.
+  var top_=$('wrap').parentNode;
+  top_.addEventListener('pointerdown',function(e){
+    if(!moving||e.target!==view||e.button!==0)return;
+    e.stopImmediatePropagation();e.preventDefault();drag=true;view.setPointerCapture(e.pointerId);place(e);
+  },true);
+  top_.addEventListener('pointermove',function(e){if(drag){e.stopImmediatePropagation();place(e)}},true);
+  top_.addEventListener('pointerup',function(e){if(drag){e.stopImmediatePropagation();mode(false)}},true);
+  top_.addEventListener('pointercancel',function(){if(drag)mode(false)},true);
+  window.addEventListener('keydown',function(e){if(moving&&e.key==='Escape')mode(false)});
+
+  var draw=render;
+  render=function(){
+    draw();
+    if(timer)return;
+    axis.x=clamp(axis.x,CW);axis.y=clamp(axis.y,CH);
+    g.fillStyle='#ff004d';
+    var w=view.width,hh=view.height;
+    if(mirror){var x=(CW+axis.x)/2*S;for(var y=0;y<hh;y+=8)g.fillRect(x-1,y,2,5)}
+    if(sym()){var yy=(CH+axis.y)/2*S;for(var k=0;k<w;k+=8)g.fillRect(k,yy-1,5,2)}
+  };
+  // The toggles only flip a flag, so redraw to show or hide the guides.
+  ['mirror','symV'].forEach(function(id){$(id).addEventListener('click',function(){render()})});
+  var box=$('symV').parentNode;
+  box.insertBefore(move,$('symV').nextSibling);box.insertBefore(center,move.nextSibling);
+  GUIDE[0][1].push(['Adjust the mirror','Options > Move mirror axis, then drag on the canvas. Center mirror axis resets it. Diagonal mirroring stays fixed.']);
+})();

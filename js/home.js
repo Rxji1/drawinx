@@ -1,1 +1,334 @@
-(function(){if(/^#view=/.test(location.hash))return;var y="pixel-ws",W=!1,J="pixel-screen";function z(e){try{localStorage.setItem(J,e)}catch{}}try{W=!!localStorage.getItem("pixel-editor")}catch{}function p(){try{var e=JSON.parse(localStorage.getItem(y));if(e&&Array.isArray(e.list))return e}catch{}return{cur:null,list:[]}}function b(e){try{return localStorage.setItem(y,JSON.stringify(e)),!0}catch{return!1}}function L(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}function w(e,n){return e.list.filter(function(t){return t.id===n})[0]}var S=p();if(!w(S,S.cur)&&(S.cur=null,W)){var F={id:L(),name:"My workspace",time:Date.now(),count:1};S.list.push(F),S.cur=F.id,b(S)}var f=S.cur;window.addEventListener("storage",function(e){e.key!==y||p().cur===f||(ready=!1,clearTimeout(pending),dlg({title:"Workspace changed",text:"Another browser tab opened a different workspace. Reload to continue here.",ok:"Reload",cancel:null},function(){location.reload()},function(){location.reload()}))});function c(e,n,t,a){var r=document.createElement(e);return t&&(r.className=t),a!==void 0&&(r.textContent=a),n&&n.appendChild(r),r}function g(e,n,t,a){var r=c("button",e,n,t);return r.type="button",r.onclick=a,r}function v(e,n){dlg({title:e,text:n,cancel:null})}function A(e,n){var t=w(e,f);return t||(t={id:L(),name:"My workspace"},e.list.push(t),f=e.cur=t.id),t.time=Date.now(),t.count=n.list.length,t}function N(){var e=!f&&workspace.read();if(!(!e||!(undo.length||e.list.length>1))){var n=p();A(n,e),b(n)}}function Q(e){var n=document.createElement("canvas");n.className="thumb";try{var t=JSON.parse(e),a=t.w||t.size,r=t.h||t.size,o=t.frames[0];n.width=a,n.height=r;var i=n.getContext("2d"),l=o.map(function(){return new Image}),s=l.length;l.forEach(function(u,m){u.onload=function(){--s||t.layers.forEach(function(C,R){C.show&&(i.globalAlpha=(C.op==null?100:C.op)/100,i.globalCompositeOperation=C.blend||"source-over",i.drawImage(l[R],0,0))})},u.src=o[m]})}catch{}return n}var d=null,D,h,Y,j={home:"...##.../..####../.######./########/.#....#./.#.##.#./.#.##.#./.######.",play:ACT.play[1],open:ACT.openFile[1],plus:"...##.../...##.../...##.../########/########/...##.../...##.../...##...",recent:"..####../.#....#./#..#...#/#..#...#/#..###.#/#......#/.#....#./..####..",up:"...##.../..####../.######./...##.../...##.../...##.../######../########",down:"...##.../...##.../...##.../.######./..####../...##.../......../########",user:"..####../..####../..####../...##.../.######./########/########/########"};function G(e,n){var t=document.createElement("canvas"),a=t.getContext("2d");t.width=t.height=8,j[n].split("/").forEach(function(i,l){for(var s=0;s<8;s++)i[s]==="#"&&a.fillRect(s,l,1,1)});var r=c("i",e,"pix"),o="url("+t.toDataURL()+")";return["-webkit-mask-image","mask-image"].forEach(function(i){r.style.setProperty(i,o)}),r}function k(e,n,t,a){var r=g(h,a?"item "+a:"item","",t);return G(r,n),c("span",r,"",e),r}function O(e){h.textContent="";var n=c("div",h,e==="Recent works"?"win wide":"win");return c("h1",n,"",e),c("div",n,"body")}function T(){var e=p().list.length;Y.textContent=e+(e===1?" workspace":" workspaces")+" · saved in this browser"}function x(){d&&(z("editor"),d.close(),d.remove(),d=null)}function B(e){if(!workspace.free())return v("Please wait","The current sprite is still loading.");N();var n=workspace.read(),t=p(),a=null;if(f){A(t,n),a=f;try{localStorage.setItem(y+"-"+a,JSON.stringify(n))}catch{return v("Storage is full","Nothing was changed. Save your sprites to files, or delete an old workspace, then try again.")}}var r=y+"-"+e.id,o=null;try{o=localStorage.getItem(r),localStorage.removeItem(r)}catch{}function i(){try{o&&localStorage.setItem(r,o)}catch{}v("Could not open workspace","Your current workspace was kept. Storage may be full or the saved data damaged.")}var l=workspace.load(e.snap,function(s){if(!s)return workspace.load(n,function(){try{a&&localStorage.removeItem(y+"-"+a)}catch{}}),i();var u=w(t,e.id);u||(u={id:e.id,name:e.name},t.list.push(u)),u.time=Date.now(),u.count=e.snap.list.length,t.cur=f=e.id,b(t),x()});l||i()}function H(e,n){if(e===f){x(),n!==void 0&&workspace.go(n);return}var t=null;try{t=JSON.parse(localStorage.getItem(y+"-"+e))}catch{}if(!t||!t.list||!t.list[t.at])return v("Cannot open workspace","Its saved data is missing.");n!==void 0&&(t.at=n),B({id:e,snap:t})}function Z(){var e=p().list.length+1;formDialog({title:"New workspace",hint:"Size is in pixels, 1 to 512.",okText:"Create",fields:[{k:"name",label:"Name",type:"text",value:"Workspace "+e},{k:"w",label:"Width",type:"number",min:1,max:512,value:32},{k:"h",label:"Height",type:"number",min:1,max:512,value:32}],check:function(n){return n.name.trim()?[+n.w,+n.h].every(function(t){return t>=1&&t<=512&&t%1===0})?"":"Use whole numbers from 1 to 512.":"Please enter a name."},ok:function(n){var t=+n.w,a=+n.h,r=JSON.stringify({v:1,size:Math.max(t,a),w:t,h:a,fps:7,layers:[{name:"Layer 1",show:!0}],tags:[],slices:[],cur:0,layer:0,color,holds:[1],frames:[[blank(t,a).toDataURL()]]});B({id:L(),name:n.name.trim(),snap:{at:0,list:[{name:"Sprite 1",data:r}]}})}})}function M(){D.textContent="",T(),c("h2",D,"tabhead","Last opened");var e=w(p(),f),n=workspace.read(),t=c("div",D,"sidebody");if(!n){c("p",t,"","Loading…");return}if(!e){c("p",t,"","Nothing yet. Start a new workspace.");return}c("h3",t,"",e.name);var a=c("div",t,"sprites");n.list.forEach(function(r,o){var i=g(a,o===n.at?"sprite on":"sprite","",function(){H(e.id,o)});i.appendChild(Q(r.data)),c("span",i,"",r.name)})}function E(){var e=O("Start"),n=h.firstChild,t=!!w(p(),f),a=h,r=c("div",e,"strip");Array.prototype.slice.call(document.querySelectorAll(".sw"),0,10).forEach(function(l){c("i",r).style.background=l.title}),h=e,k(t?"Continue":"Start drawing","play",x,"primary"),k("New workspace","plus",Z),k("Recent works","recent",q),k("Open sprite file","open",function(){x(),$("openFile").click()});var o=account.email();if(o){c("p",e,"who","Logged in as "+o);var i=k("Save to cloud","up",function(){ee(i)});k("Cloud saves","down",V),k("Log out","user",function(){account.logOut(U)})}else k("Log in","user",function(){account.logIn(U)}),k("Sign up","user",function(){account.signUp(U)});h=a,T(),e.querySelector("button").focus()}function K(e){return e<1024?e+" B":e<1048576?(e/1024).toFixed(1)+" KB":(e/1048576).toFixed(1)+" MB"}function ee(e){N();var n=workspace.read();if(!n)return v("Please wait","The current sprite is still loading.");var t=p(),a=A(t,n);if(!b(t))return v("Storage is full","Free some space, then try again.");var r=e.querySelector("span");function o(i){e.disabled=i,r.textContent=i?"Saving...":"Save to cloud"}o(!0),cloud.save(a.id,a.name,n,function(i){o(!1),dlg({title:"Replace cloud copy?",text:"The cloud copy of "+a.name+" was saved by another device or browser. Saving replaces it.",ok:"Replace",danger:!0},function(){o(!0),i()})},function(i,l,s){if(o(!1),i)return v("Not saved",i);dlg({title:s?"Already saved":"Saved to cloud",text:s?"Nothing changed, so nothing was uploaded.":a.name+" was saved ("+K(l)+").",cancel:null})})}function te(e,n,t){function a(){var o=p(),i=w(o,e.id);i&&(i.name=e.name,b(o)),t()}function r(){if(e.id!==f){B({id:e.id,name:e.name,snap:n}),(function l(s){f===e.id&&!d?a():s<100&&setTimeout(function(){l(s+1)},100)})(0);return}var o=workspace.read();if(!o)return v("Please wait","The current sprite is still loading.");var i=workspace.load(n,function(l){if(!l)return workspace.load(o,function(){}),v("Could not open","Your copy in this browser was kept.");var s=p(),u=w(s,f);u&&(u.time=Date.now(),u.count=n.list.length,b(s)),a(),x()});i||v("Could not open","Storage may be full. Your copy in this browser was kept.")}if(N(),!w(p(),e.id))return r();dlg({title:"Replace local copy?",text:e.name+" is already in this browser. Opening the cloud copy replaces it.",ok:"Replace",danger:!0},r)}function V(){var e=O("Cloud saves"),n=c("div",e,"works"),t=h,a=c("p",n,"","Loading...");h=e;var r=g(e,"item back","Back",E);h=t,r.focus(),cloud.list(function(o,i){if(!(!d||!n.parentNode||!a.parentNode)){if(o){a.textContent=o;return}if(!i.length){a.textContent="No cloud saves yet.";return}a.remove(),i.forEach(function(l){var s=c("div",n,"work"),u=g(s,"open","",function(){var m=u.querySelector("span"),C=m.textContent;u.disabled=!0,m.textContent="Downloading...",cloud.load(l,function(R,ne,oe){if(u.disabled=!1,m.textContent=C,!(!d||!n.parentNode)){if(R)return v("Could not open",R);te(l,ne,oe)}})});c("b",u,"",l.name),c("span",u,"",K(l.size)+" · "+new Date(l.time).toLocaleDateString()),g(s,"","Delete",function(){dlg({title:"Delete "+l.name+"?",text:"The cloud copy will be removed. Copies in this browser are kept.",ok:"Delete",danger:!0},function(){cloud.remove(l.file,function(m){if(m)return v("Not deleted",m);d&&n.parentNode&&V()})})})})}})}function U(){d&&h.querySelector("h1").textContent==="Start"&&E()}function q(){var e=O("Recent works"),n=p(),t=c("div",e,"works"),a=h;n.list.length||c("p",t,"","No saved workspaces yet."),n.list.slice().sort(function(o,i){return i.time-o.time}).forEach(function(o){var i=c("div",t,o.id===f?"work on":"work"),l=g(i,"open","",function(){H(o.id)});c("b",l,"",o.name),c("span",l,"",o.count+(o.count===1?" sprite":" sprites")+" · "+(o.id===f?"open now":new Date(o.time).toLocaleDateString())),g(i,"","Rename",function(){dlg({title:"Rename workspace",value:o.name,type:"text",max:24,ok:"Rename"},function(u){var m=p();w(m,o.id).name=u,b(m),q(),M()})});var s=g(i,"","Delete",function(){dlg({title:"Delete "+o.name+"?",text:"All its sprites will be removed. This cannot be undone.",ok:"Delete",danger:!0},function(){var u=p();if(u.list=u.list.filter(function(m){return m.id!==o.id}),b(u))try{localStorage.removeItem(y+"-"+o.id)}catch{}q()})});s.disabled=o.id===f,s.disabled&&(s.title="Open another workspace first")}),h=e;var r=g(e,"item back","Back",E);h=a,T(),r.focus()}function P(){if(!d){document.querySelectorAll("details[open]").forEach(function(t){t.open=!1}),stop(),ui(),N(),z("home"),d=c("dialog",document.body,"home"),d.setAttribute("aria-label","Start menu");var e=c("header",d);G(e,"home"),c("strong",e,"",APP_NAME),c("small",e,"","v"+VERSION);var n=c("div",d,"homebox");D=c("aside",n),h=c("div",n,"menu"),Y=c("footer",d),d.addEventListener("cancel",function(t){t.preventDefault(),x()}),d.showModal(),E(),M(),(function t(a){d&&!workspace.read()&&a<50&&setTimeout(function(){d&&(M(),t(a+1))},100)})(0)}}var I=document.createElement("button");I.id="homeB",I.type="button",I.onclick=P;var X=document.querySelector("#top .bar");X.insertBefore(I,X.firstChild),I.style.marginRight="6px",ACT.homeB=["Start menu",j.home],paintBar(),GUIDE.push(["Start menu & workspaces",[["Menu (house button)","Opens the start screen. It also appears on your first visit. A reload returns you to the screen you were on."],["Workspace","A named set of sprite tabs. Each one is saved in this browser only, so keep files of work you care about."],["Last opened","Lists the sprites in your latest workspace. Click one to jump to it."],["Recent works","Open, rename or delete a workspace. Undo history is cleared when you switch."],["Sign up, Log in, Log out","Account with an email and password. It needs a connection. Logging in adds cloud saves."],["Save to cloud","Uploads the open workspace, compressed. It replaces that workspace’s previous cloud copy. Undo history and the reference picture are not included."],["Cloud saves","Open or delete the workspaces saved to your account."]]]);var _=null;try{_=localStorage.getItem(J)}catch{}_!=="editor"&&(window.whenLoaded?whenLoaded(P):P())})();
+// Start screen and workspaces. A workspace is a named set of sprite tabs.
+// The open workspace stays in the usual autosave keys; the others are kept in pixel-ws-<id>.
+(function(){
+  if(/^#view=/.test(location.hash))return;
+  var INDEX='pixel-ws',hadWork=false;
+  // Which screen was showing last, so a reload returns to it.
+  var SCREEN='pixel-screen';
+  function screenIs(name){try{localStorage.setItem(SCREEN,name)}catch(e){}}
+  try{hadWork=!!localStorage.getItem('pixel-editor')}catch(e){}
+
+  function readIndex(){
+    try{var s=JSON.parse(localStorage.getItem(INDEX));if(s&&Array.isArray(s.list))return s}catch(e){}
+    return {cur:null,list:[]};
+  }
+  function writeIndex(s){try{localStorage.setItem(INDEX,JSON.stringify(s));return true}catch(e){return false}}
+  function newId(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+  function find(s,id){return s.list.filter(function(w){return w.id===id})[0]}
+
+  var index=readIndex();
+  // Work made before workspaces existed becomes the first one.
+  if(!find(index,index.cur)){
+    index.cur=null;
+    if(hadWork){var first={id:newId(),name:'My workspace',time:Date.now(),count:1};index.list.push(first);index.cur=first.id;writeIndex(index)}
+  }
+  var mine=index.cur;
+
+  // Another browser tab switched workspaces: stop autosaving so this page cannot overwrite it.
+  window.addEventListener('storage',function(e){
+    if(e.key!==INDEX||readIndex().cur===mine)return;
+    ready=false;clearTimeout(pending);
+    dlg({title:'Workspace changed',text:'Another browser tab opened a different workspace. Reload to continue here.',ok:'Reload',cancel:null},
+      function(){location.reload()},function(){location.reload()});
+  });
+
+  function el(tag,parent,cls,text){
+    var n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;
+    if(parent)parent.appendChild(n);return n;
+  }
+  function btn(parent,cls,text,fn){var b=el('button',parent,cls,text);b.type='button';b.onclick=fn;return b}
+  function fail(title,text){dlg({title:title,text:text,cancel:null})}
+
+  // Records the open workspace in the index (creating its entry the first time it is kept).
+  function touch(s,snap){
+    var w=find(s,mine);
+    if(!w){w={id:newId(),name:'My workspace'};s.list.push(w);mine=s.cur=w.id}
+    w.time=Date.now();w.count=snap.list.length;
+    return w;
+  }
+
+  // Work drawn on a first visit, before any reload, also counts as a workspace.
+  function adopt(){
+    var snap=!mine&&workspace.read();
+    if(!snap||!(undo.length||snap.list.length>1))return;
+    var s=readIndex();touch(s,snap);writeIndex(s);
+  }
+
+  // Draws the first frame of a saved sprite.
+  function thumb(data){
+    var c=document.createElement('canvas');c.className='thumb';
+    try{
+      var d=JSON.parse(data),w=d.w||d.size,h=d.h||d.size,f=d.frames[0];
+      c.width=w;c.height=h;
+      var x=c.getContext('2d'),imgs=f.map(function(){return new Image()}),left=imgs.length;
+      imgs.forEach(function(img,n){
+        img.onload=function(){
+          if(--left)return;
+          d.layers.forEach(function(l,k){
+            if(!l.show)return;
+            x.globalAlpha=(l.op==null?100:l.op)/100;x.globalCompositeOperation=l.blend||'source-over';x.drawImage(imgs[k],0,0);
+          });
+        };
+        img.src=f[n];
+      });
+    }catch(e){}
+    return c;
+  }
+
+  var home=null,side,main,foot;
+  var ART={
+    home:'...##.../..####../.######./########/.#....#./.#.##.#./.#.##.#./.######.',
+    play:ACT.play[1],open:ACT.openFile[1],
+    plus:'...##.../...##.../...##.../########/########/...##.../...##.../...##...',
+    recent:'..####../.#....#./#..#...#/#..#...#/#..###.#/#......#/.#....#./..####..',
+    up:'...##.../..####../.######./...##.../...##.../...##.../######../########',
+    down:'...##.../...##.../...##.../.######./..####../...##.../......../########',
+    user:'..####../..####../..####../...##.../.######./########/########/########'
+  };
+  // Same mask technique as the menu icons, so they follow the button's text color.
+  function pix(parent,name){
+    var c=document.createElement('canvas'),x=c.getContext('2d');c.width=c.height=8;
+    ART[name].split('/').forEach(function(row,j){for(var i=0;i<8;i++)if(row[i]==='#')x.fillRect(i,j,1,1)});
+    var n=el('i',parent,'pix'),url='url('+c.toDataURL()+')';
+    ['-webkit-mask-image','mask-image'].forEach(function(p){n.style.setProperty(p,url)});
+    return n;
+  }
+  function item(label,icon,fn,cls){var b=btn(main,cls?'item '+cls:'item','',fn);pix(b,icon);el('span',b,'',label);return b}
+  // A framed window with a title strip, matching the editor's outlined tabs.
+  function panel(title){
+    main.textContent='';
+    var p=el('div',main,title==='Recent works'?'win wide':'win');el('h1',p,'',title);return el('div',p,'body');
+  }
+  function status(){
+    var n=readIndex().list.length;
+    foot.textContent=n+(n===1?' workspace':' workspaces')+' \u00b7 saved in this browser';
+  }
+
+  function close(){if(!home)return;screenIs('editor');home.close();home.remove();home=null}
+
+  // Saves the open workspace aside, then loads another one. target: {id, snap, name}
+  function switchTo(target){
+    if(!workspace.free())return fail('Please wait','The current sprite is still loading.');
+    adopt();
+    var old=workspace.read(),s=readIndex(),oldId=null;
+    if(mine){
+      touch(s,old);oldId=mine;
+      try{localStorage.setItem(INDEX+'-'+oldId,JSON.stringify(old))}
+      catch(e){return fail('Storage is full','Nothing was changed. Save your sprites to files, or delete an old workspace, then try again.')}
+    }
+    var key=INDEX+'-'+target.id,kept=null;
+    try{kept=localStorage.getItem(key);localStorage.removeItem(key)}catch(e){}
+    function undoIt(){
+      try{if(kept)localStorage.setItem(key,kept)}catch(e){}
+      fail('Could not open workspace','Your current workspace was kept. Storage may be full or the saved data damaged.');
+    }
+    var started=workspace.load(target.snap,function(ok){
+      if(!ok){workspace.load(old,function(){try{if(oldId)localStorage.removeItem(INDEX+'-'+oldId)}catch(e){}});return undoIt()}
+      var w=find(s,target.id);
+      if(!w){w={id:target.id,name:target.name};s.list.push(w)}
+      w.time=Date.now();w.count=target.snap.list.length;
+      s.cur=mine=target.id;writeIndex(s);
+      close();
+    });
+    if(!started)undoIt();
+  }
+
+  function openWorkspace(id,sprite){
+    if(id===mine){close();if(sprite!==undefined)workspace.go(sprite);return}
+    var snap=null;
+    try{snap=JSON.parse(localStorage.getItem(INDEX+'-'+id))}catch(e){}
+    if(!snap||!snap.list||!snap.list[snap.at])return fail('Cannot open workspace','Its saved data is missing.');
+    if(sprite!==undefined)snap.at=sprite;
+    switchTo({id:id,snap:snap});
+  }
+
+  function newWorkspace(){
+    var n=readIndex().list.length+1;
+    formDialog({title:'New workspace',hint:'Size is in pixels, 1 to 512.',okText:'Create',
+      fields:[{k:'name',label:'Name',type:'text',value:'Workspace '+n},{k:'w',label:'Width',type:'number',min:1,max:512,value:32},{k:'h',label:'Height',type:'number',min:1,max:512,value:32}],
+      check:function(p){
+        if(!p.name.trim())return 'Please enter a name.';
+        return [+p.w,+p.h].every(function(v){return v>=1&&v<=512&&v%1===0})?'':'Use whole numbers from 1 to 512.';
+      },
+      ok:function(p){
+        var w=+p.w,h=+p.h,data=JSON.stringify({v:1,size:Math.max(w,h),w:w,h:h,fps:7,layers:[{name:'Layer 1',show:true}],tags:[],slices:[],cur:0,layer:0,color:color,holds:[1],frames:[[blank(w,h).toDataURL()]]});
+        switchTo({id:newId(),name:p.name.trim(),snap:{at:0,list:[{name:'Sprite 1',data:data}]}});
+      }});
+  }
+
+  function drawSide(){
+    side.textContent='';status();
+    el('h2',side,'tabhead','Last opened');
+    var w=find(readIndex(),mine),snap=workspace.read(),box=el('div',side,'sidebody');
+    if(!snap){el('p',box,'','Loading\u2026');return}
+    if(!w){el('p',box,'','Nothing yet. Start a new workspace.');return}
+    el('h3',box,'',w.name);
+    var list=el('div',box,'sprites');
+    snap.list.forEach(function(t,i){
+      var b=btn(list,i===snap.at?'sprite on':'sprite','',function(){openWorkspace(w.id,i)});
+      b.appendChild(thumb(t.data));el('span',b,'',t.name);
+    });
+  }
+
+  function drawMenu(){
+    var box=panel('Start'),head=main.firstChild;
+    var has=!!find(readIndex(),mine),saved=main;
+    // The first few palette colors, as on the editor's sidebar.
+    var strip=el('div',box,'strip');
+    Array.prototype.slice.call(document.querySelectorAll('.sw'),0,10).forEach(function(s){el('i',strip).style.background=s.title});
+    main=box;
+    item(has?'Continue':'Start drawing','play',close,'primary');
+    item('New workspace','plus',newWorkspace);
+    item('Recent works','recent',drawRecent);
+    item('Open sprite file','open',function(){close();$('openFile').click()});
+    var who=account.email();
+    if(who){
+      el('p',box,'who','Logged in as '+who);
+      var up=item('Save to cloud','up',function(){saveCloud(up)});
+      item('Cloud saves','down',drawCloud);
+      item('Log out','user',function(){account.logOut(redraw)})}
+    else{item('Log in','user',function(){account.logIn(redraw)});item('Sign up','user',function(){account.signUp(redraw)})}
+    main=saved;status();
+    box.querySelector('button').focus();
+  }
+
+  function kb(n){return n<1024?n+' B':n<1048576?(n/1024).toFixed(1)+' KB':(n/1048576).toFixed(1)+' MB'}
+
+  function saveCloud(button){
+    adopt();
+    var snap=workspace.read();
+    if(!snap)return fail('Please wait','The current sprite is still loading.');
+    var s=readIndex(),w=touch(s,snap);
+    if(!writeIndex(s))return fail('Storage is full','Free some space, then try again.');
+    var label=button.querySelector('span');
+    function busy(on){button.disabled=on;label.textContent=on?'Saving...':'Save to cloud'}
+    busy(true);
+    cloud.save(w.id,w.name,snap,function(go){
+      busy(false);
+      dlg({title:'Replace cloud copy?',text:'The cloud copy of '+w.name+' was saved by another device or browser. Saving replaces it.',ok:'Replace',danger:true},
+        function(){busy(true);go()});
+    },function(problem,size,same){
+      busy(false);
+      if(problem)return fail('Not saved',problem);
+      dlg({title:same?'Already saved':'Saved to cloud',text:same?'Nothing changed, so nothing was uploaded.':w.name+' was saved ('+kb(size)+').',cancel:null});
+    });
+  }
+
+  // Puts a downloaded workspace into this browser and opens it.
+  function openCloud(entry,snap,opened){
+    function finish(){
+      var s=readIndex(),w=find(s,entry.id);
+      if(w){w.name=entry.name;writeIndex(s)}
+      opened();
+    }
+    function go(){
+      if(entry.id!==mine){
+        switchTo({id:entry.id,name:entry.name,snap:snap});
+        // switchTo closes the menu once the workspace has loaded.
+        (function wait(n){if(mine===entry.id&&!home)finish();else if(n<100)setTimeout(function(){wait(n+1)},100)})(0);
+        return;
+      }
+      var old=workspace.read();
+      if(!old)return fail('Please wait','The current sprite is still loading.');
+      var started=workspace.load(snap,function(ok){
+        if(!ok){workspace.load(old,function(){});return fail('Could not open','Your copy in this browser was kept.')}
+        var s=readIndex(),w=find(s,mine);
+        if(w){w.time=Date.now();w.count=snap.list.length;writeIndex(s)}
+        finish();close();
+      });
+      if(!started)fail('Could not open','Storage may be full. Your copy in this browser was kept.');
+    }
+    adopt();
+    if(!find(readIndex(),entry.id))return go();
+    dlg({title:'Replace local copy?',text:entry.name+' is already in this browser. Opening the cloud copy replaces it.',ok:'Replace',danger:true},go);
+  }
+
+  function drawCloud(){
+    var body=panel('Cloud saves'),box=el('div',body,'works'),saved=main;
+    var msg=el('p',box,'','Loading...');
+    main=body;var back=btn(body,'item back','Back',drawMenu);main=saved;back.focus();
+    cloud.list(function(problem,files){
+      if(!home||!box.parentNode||!msg.parentNode)return;
+      if(problem){msg.textContent=problem;return}
+      if(!files.length){msg.textContent='No cloud saves yet.';return}
+      msg.remove();
+      files.forEach(function(f){
+        var row=el('div',box,'work'),open=btn(row,'open','',function(){
+          var label=open.querySelector('span'),text=label.textContent;
+          open.disabled=true;label.textContent='Downloading...';
+          cloud.load(f,function(problem,snap,opened){
+            open.disabled=false;label.textContent=text;
+            if(!home||!box.parentNode)return;
+            if(problem)return fail('Could not open',problem);
+            openCloud(f,snap,opened);
+          });
+        });
+        el('b',open,'',f.name);
+        el('span',open,'',kb(f.size)+' \u00b7 '+new Date(f.time).toLocaleDateString());
+        btn(row,'','Delete',function(){
+          dlg({title:'Delete '+f.name+'?',text:'The cloud copy will be removed. Copies in this browser are kept.',ok:'Delete',danger:true},function(){
+            cloud.remove(f.file,function(problem){
+              if(problem)return fail('Not deleted',problem);
+              if(home&&box.parentNode)drawCloud();
+            });
+          });
+        });
+      });
+    });
+  }
+
+  // After logging in or out: refresh the start menu if it is still the screen showing.
+  function redraw(){if(home&&main.querySelector('h1').textContent==='Start')drawMenu()}
+
+  function drawRecent(){
+    var body=panel('Recent works'),s=readIndex(),box=el('div',body,'works'),saved=main;
+    if(!s.list.length)el('p',box,'','No saved workspaces yet.');
+    s.list.slice().sort(function(a,b){return b.time-a.time}).forEach(function(w){
+      var row=el('div',box,w.id===mine?'work on':'work'),open=btn(row,'open','',function(){openWorkspace(w.id)});
+      el('b',open,'',w.name);
+      el('span',open,'',w.count+(w.count===1?' sprite':' sprites')+' \u00b7 '+(w.id===mine?'open now':new Date(w.time).toLocaleDateString()));
+      btn(row,'','Rename',function(){
+        dlg({title:'Rename workspace',value:w.name,type:'text',max:24,ok:'Rename'},function(v){
+          var t=readIndex();find(t,w.id).name=v;writeIndex(t);drawRecent();drawSide();
+        });
+      });
+      var del=btn(row,'','Delete',function(){
+        dlg({title:'Delete '+w.name+'?',text:'All its sprites will be removed. This cannot be undone.',ok:'Delete',danger:true},function(){
+          var t=readIndex();t.list=t.list.filter(function(x){return x.id!==w.id});
+          if(writeIndex(t))try{localStorage.removeItem(INDEX+'-'+w.id)}catch(e){}
+          drawRecent();
+        });
+      });
+      del.disabled=w.id===mine;if(del.disabled)del.title='Open another workspace first';
+    });
+    main=body;var back=btn(body,'item back','Back',drawMenu);main=saved;
+    status();back.focus();
+  }
+
+  function show(){
+    if(home)return;
+    document.querySelectorAll('details[open]').forEach(function(m){m.open=false});
+    stop();ui();adopt();screenIs('home');
+    home=el('dialog',document.body,'home');home.setAttribute('aria-label','Start menu');
+    var top=el('header',home);pix(top,'home');el('strong',top,'',APP_NAME);el('small',top,'','v'+VERSION);
+    var box=el('div',home,'homebox');side=el('aside',box);main=el('div',box,'menu');foot=el('footer',home);
+    home.addEventListener('cancel',function(e){e.preventDefault();close()});
+    home.showModal();drawMenu();drawSide();
+    // The saved sprite loads just after startup.
+    (function wait(n){if(home&&!workspace.read()&&n<50)setTimeout(function(){if(home){drawSide();wait(n+1)}},100)})(0);
+  }
+
+  var b=document.createElement('button');b.id='homeB';b.type='button';b.onclick=show;
+  var bar=document.querySelector('#top .bar');bar.insertBefore(b,bar.firstChild);
+  b.style.marginRight='6px';ACT.homeB=['Start menu',ART.home];paintBar();
+  GUIDE.push(['Start menu & workspaces',[
+    ['Menu (house button)','Opens the start screen. It also appears on your first visit. A reload returns you to the screen you were on.'],
+    ['Workspace','A named set of sprite tabs. Each one is saved in this browser only, so keep files of work you care about.'],
+    ['Last opened','Lists the sprites in your latest workspace. Click one to jump to it.'],
+    ['Recent works','Open, rename or delete a workspace. Undo history is cleared when you switch.'],
+    ['Sign up, Log in, Log out','Account with an email and password. It needs a connection. Logging in adds cloud saves.'],
+    ['Save to cloud','Uploads the open workspace, compressed. It replaces that workspace\u2019s previous cloud copy. Undo history and the reference picture are not included.'],
+    ['Cloud saves','Open or delete the workspaces saved to your account.']]]);
+  var last=null;try{last=localStorage.getItem(SCREEN)}catch(e){}
+  if(last!=='editor'){if(window.whenLoaded)whenLoaded(show);else show()}
+})();

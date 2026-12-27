@@ -1,1 +1,56 @@
-#mui{display:none}body.mob #mui{display:block}body.mob #top .bar,body.mob #preview,body.mob #tabs,body.mob #pal,body.mob #frames,body.mob #picker{display:none}body.mob #wrap{top:0!important;left:0!important;right:0!important;bottom:0!important;padding:64px 8px 184px}#mtop{position:fixed;z-index:6;left:8px;right:8px;top:8px;top:calc(8px + env(safe-area-inset-top,0px));display:flex;justify-content:space-between;pointer-events:none}#mtop span{display:flex}#mtop button,#mcolor{pointer-events:auto;width:42px;height:42px;padding:0;margin:0 3px;border:0;border-radius:50%;background:var(--light);color:var(--ink);box-shadow:0 2px 6px #0000004d}#mtop button canvas{width:24px;height:24px}#mBack{margin-right:12px!important}body.guest #mBack{display:none}#mrow{position:fixed;z-index:6;left:12px;right:12px;bottom:122px;bottom:calc(122px + env(safe-area-inset-bottom,0px));display:flex;align-items:center}#msize{flex:1;display:flex;align-items:center;height:36px;padding:0 14px;margin-right:10px;border-radius:18px;background:var(--light);box-shadow:0 2px 6px #0000004d}#msize span{margin-right:12px;white-space:nowrap}#msize input{flex:1;min-width:0}#mcolor{width:46px;height:46px;border:3px solid var(--light)}#mdock{position:fixed;z-index:2;left:0;right:0;bottom:0;height:112px;height:calc(112px + env(safe-area-inset-bottom,0px));background:var(--face);border-radius:22px 22px 0 0}#mname{position:fixed;z-index:4;left:0;right:0;bottom:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));text-align:center}body.mob #tools{display:flex;align-items:center;top:auto!important;left:0;right:0;bottom:28px;bottom:calc(28px + env(safe-area-inset-bottom,0px));width:auto;height:76px;padding:0;border:0;background:none;overflow-x:auto;overflow-y:hidden}body.mob #tools:before,body.mob #tools:after{content:"";flex:none;width:44%}body.mob #tools button{flex:none;width:48px;height:48px;margin:0 6px;border:0;border-radius:50%;background:var(--light);box-shadow:0 2px 5px #00000040}body.mob #tools button.on{width:66px;height:66px;background:var(--sel)}body.mob #tools button canvas{width:24px;height:24px}body.mob #tools button.on canvas{width:32px;height:32px;filter:brightness(0) invert(1)}body.mob #tools button[data-name=Undo],body.mob #tools button[data-name=Redo]{display:none}body.mob #status{top:58px;top:calc(58px + env(safe-area-inset-top,0px));bottom:auto;left:50%;right:auto;transform:translate(-50%);height:auto;border:0;border-radius:9px;background:var(--face);pointer-events:none;white-space:nowrap}body.mob #status:empty{display:none}#mscrim,#mmenu{display:none}body.mmn #mscrim,body.mtl #mscrim,body.mcol #mscrim{display:block;position:fixed;z-index:20;top:0;left:0;right:0;bottom:0;background:#00000073}body.mmn #mmenu,body.mob.mtl #frames,body.mob.mcol #pal{position:fixed;z-index:21!important;left:0!important;right:0!important;box-sizing:border-box;width:auto;background:var(--face);border:0;border-radius:22px 22px 0 0;overflow:auto}body.mmn #mmenu{display:block;bottom:0;max-height:75%;padding:10px 18px 24px;padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}#mhead{display:flex;align-items:center}#mhead button{width:40px;height:40px;margin-right:10px}#mmenu .mitem{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:48px;padding:0 2px;border:0;border-bottom:1px solid var(--shade);background:none;box-shadow:none;text-align:left}#mmenu h3{margin:14px 0 6px}#mmenu>div:not(#mhead):not(#tabs){position:static!important;display:flex!important;flex-wrap:wrap;align-items:center;max-height:none!important;width:auto;border:0;box-shadow:none;padding:0;background:none}#mmenu>div:not(#mhead):not(#tabs)>*{margin:0 8px 8px 0;min-height:40px;width:auto}body.mob #mmenu #tabs{display:flex;position:static;height:auto;margin:8px 0;background:none}body.mob.mtl #frames{display:block!important;bottom:0!important;max-height:70%;padding:12px 8px;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}body.mob.mtl #grid{display:block;max-height:40vh;overflow:auto}body.mob #tlB{display:none}body.mob.mcol #pal{display:grid!important;grid-template-columns:repeat(8,1fr);grid-gap:4px;top:auto!important;bottom:186px!important;max-height:35%;padding:14px}body.mob.mcol #pal .sw{width:auto;height:30px}body.mob #pal #color{display:none}body.mob.mcol #picker{display:block!important;z-index:21;top:auto!important;left:0;right:0;bottom:0;width:auto;height:186px;padding:8px 14px;border:0;box-sizing:border-box}body.mob #sv{height:136px}body.mob #hue{height:26px;margin-top:6px}body.mob #help{z-index:30;top:60px;left:8px;right:8px;max-height:75%;overflow:auto}body.mob .dock.host{top:84px;top:calc(84px + env(safe-area-inset-top,0px));bottom:auto;left:8px;right:8px}body.mob .dock.host.guest{left:auto;max-width:220px}body.mob.mmn .dock.host,body.mob.mtl .dock.host,body.mob.mcol .dock.host{display:none}body.mob #sv{height:108px}body.mob #hue{height:22px}body.mob #pkmode{height:28px;margin-bottom:6px}body.mob.mcol #pal{bottom:186px!important}
+/* Phone layout. Chrome 76: no flex gap, inset or aspect-ratio. */
+#mui{display:none}
+body.mob #mui{display:block}
+body.mob #top .bar,body.mob #preview,body.mob #tabs,body.mob #pal,body.mob #frames,body.mob #picker{display:none}
+body.mob #wrap{top:0!important;left:0!important;right:0!important;bottom:0!important;padding:64px 8px 184px}
+#mtop{position:fixed;z-index:6;left:8px;right:8px;top:8px;top:calc(8px + env(safe-area-inset-top,0px));display:flex;justify-content:space-between;pointer-events:none}
+#mtop span{display:flex}
+#mtop button,#mcolor{pointer-events:auto;width:42px;height:42px;padding:0;margin:0 3px;border:0;border-radius:50%;background:var(--light);color:var(--ink);box-shadow:0 2px 6px rgba(0,0,0,.3)}
+#mtop button canvas{width:24px;height:24px}
+#mBack{margin-right:12px!important}
+body.guest #mBack{display:none}
+#mrow{position:fixed;z-index:6;left:12px;right:12px;bottom:122px;bottom:calc(122px + env(safe-area-inset-bottom,0px));display:flex;align-items:center}
+#msize{flex:1;display:flex;align-items:center;height:36px;padding:0 14px;margin-right:10px;border-radius:18px;background:var(--light);box-shadow:0 2px 6px rgba(0,0,0,.3)}
+#msize span{margin-right:12px;white-space:nowrap}
+#msize input{flex:1;min-width:0}
+#mcolor{width:46px;height:46px;border:3px solid var(--light)}
+#mdock{position:fixed;z-index:2;left:0;right:0;bottom:0;height:112px;height:calc(112px + env(safe-area-inset-bottom,0px));background:var(--face);border-radius:22px 22px 0 0}
+#mname{position:fixed;z-index:4;left:0;right:0;bottom:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));text-align:center}
+body.mob #tools{display:flex;align-items:center;top:auto!important;left:0;right:0;bottom:28px;bottom:calc(28px + env(safe-area-inset-bottom,0px));width:auto;height:76px;padding:0;border:0;background:none;overflow-x:auto;overflow-y:hidden}
+body.mob #tools:before,body.mob #tools:after{content:'';flex:none;width:44%}
+body.mob #tools button{flex:none;width:48px;height:48px;margin:0 6px;border:0;border-radius:50%;background:var(--light);box-shadow:0 2px 5px rgba(0,0,0,.25)}
+body.mob #tools button.on{width:66px;height:66px;background:var(--sel)}
+body.mob #tools button canvas{width:24px;height:24px}
+body.mob #tools button.on canvas{width:32px;height:32px;filter:brightness(0) invert(1)}
+body.mob #tools button[data-name=Undo],body.mob #tools button[data-name=Redo]{display:none}
+body.mob #status{top:58px;top:calc(58px + env(safe-area-inset-top,0px));bottom:auto;left:50%;right:auto;transform:translateX(-50%);height:auto;border:0;border-radius:9px;background:var(--face);pointer-events:none;white-space:nowrap}
+body.mob #status:empty{display:none}
+#mscrim,#mmenu{display:none}
+body.mmn #mscrim,body.mtl #mscrim,body.mcol #mscrim{display:block;position:fixed;z-index:20;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.45)}
+body.mmn #mmenu,body.mob.mtl #frames,body.mob.mcol #pal{position:fixed;z-index:21!important;left:0!important;right:0!important;box-sizing:border-box;width:auto;background:var(--face);border:0;border-radius:22px 22px 0 0;overflow:auto}
+body.mmn #mmenu{display:block;bottom:0;max-height:75%;padding:10px 18px 24px;padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
+#mhead{display:flex;align-items:center}
+#mhead button{width:40px;height:40px;margin-right:10px}
+#mmenu .mitem{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:48px;padding:0 2px;border:0;border-bottom:1px solid var(--shade);background:none;box-shadow:none;text-align:left}
+#mmenu h3{margin:14px 0 6px}
+#mmenu>div:not(#mhead):not(#tabs){position:static!important;display:flex!important;flex-wrap:wrap;align-items:center;max-height:none!important;width:auto;border:0;box-shadow:none;padding:0;background:none}
+#mmenu>div:not(#mhead):not(#tabs)>*{margin:0 8px 8px 0;min-height:40px;width:auto}
+body.mob #mmenu #tabs{display:flex;position:static;height:auto;margin:8px 0;background:none}
+body.mob.mtl #frames{display:block!important;bottom:0!important;max-height:70%;padding:12px 8px;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+body.mob.mtl #grid{display:block;max-height:40vh;overflow:auto}
+body.mob #tlB{display:none}
+body.mob.mcol #pal{display:grid!important;grid-template-columns:repeat(8,1fr);grid-gap:4px;top:auto!important;bottom:186px!important;max-height:35%;padding:14px}
+body.mob.mcol #pal .sw{width:auto;height:30px}
+body.mob #pal #color{display:none}
+body.mob.mcol #picker{display:block!important;z-index:21;top:auto!important;left:0;right:0;bottom:0;width:auto;height:186px;padding:8px 14px;border:0;box-sizing:border-box}
+body.mob #sv{height:136px}
+body.mob #hue{height:26px;margin-top:6px}
+body.mob #help{z-index:30;top:60px;left:8px;right:8px;max-height:75%;overflow:auto}
+/* Live share: keep call and drawing controls clear of the floating buttons and tool dock. */
+body.mob .dock.host{top:84px;top:calc(84px + env(safe-area-inset-top,0px));bottom:auto;left:8px;right:8px}
+body.mob .dock.host.guest{left:auto;max-width:220px}
+body.mob.mmn .dock.host,body.mob.mtl .dock.host,body.mob.mcol .dock.host{display:none}
+body.mob #sv{height:108px}
+body.mob #hue{height:22px}
+body.mob #pkmode{height:28px;margin-bottom:6px}
+body.mob.mcol #pal{bottom:186px!important}

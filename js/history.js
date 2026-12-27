@@ -1,1 +1,73 @@
-(function(){if(!window.indexedDB||/^#view=/.test(location.hash))return;var i=null,s=[],f=30;try{var a=indexedDB.open("drawinx-history",1);a.onupgradeneeded=function(){a.result.createObjectStore("h")},a.onsuccess=function(){i=a.result,s.forEach(function(e){e()}),s=[]}}catch{return}function k(e){i?e():s.push(e)}function d(e){return i.transaction("h",e).objectStore("h")}function l(e){for(var t=JSON.parse(e),n=[t.w,t.h,t.layers.length,t.frames.join()].join("|"),r=5381,u=52711,o=0;o<n.length;o++){var v=n.charCodeAt(o);r=(r*33^v)>>>0,u=u*31+v>>>0}return r.toString(36)+"-"+u.toString(36)+"-"+n.length}function h(e){return e.pk||(e.pk={w:e.w,h:e.h,tags:e.tags,layers:e.layers,slices:e.slices,cur:e.cur,layer:e.layer,list:e.list.map(function(t){return{fid:t.fid,cels:t.map(function(n){var r=n.pk;return(!r||r.v!==(n.ver|0))&&(r=n.pk={v:n.ver|0,hold:n.hold,link:n.link,px:n.getContext("2d").getImageData(0,0,e.w,e.h)}),r})}})})}function g(e,t){return{w:e.w,h:e.h,tags:e.tags,layers:e.layers,slices:e.slices,cur:e.cur,layer:e.layer,list:e.list.map(function(n){var r=n.cels.map(function(u){var o=t.get(u);return o||(o=blank(e.w,e.h),o.getContext("2d").putImageData(u.px,0,0),o.hold=u.hold,o.link=u.link,t.set(u,o)),o});return r.fid=n.fid,r})}}function p(){var e=[],t=d("readonly").openCursor();t.onsuccess=function(){var n=t.result;if(n){e.push([n.value.time,n.key]),n.continue();return}if(!(e.length<=f)){var r=d("readwrite");e.sort(function(u,o){return o[0]-u[0]}).slice(f).forEach(function(u){r.delete(u[1])})}}}function w(e){for(var t=new Set,n=0,r=e.length;r>0&&n<6e7;)r--,e[r].list.forEach(function(u){u.forEach(function(o){t.has(o)||(t.add(o),n+=o.width*o.height*4)})});return e.slice(r)}function y(){if(!(!i||!ready||window.guestEditing||start)&&!(!undo.length&&!redo.length&&!undo.key))try{var e=l(pack()),t=d("readwrite");undo.key&&undo.key!==e&&t.delete(undo.key),undo.length||redo.length?(t.put({time:Date.now(),undo:w(undo).map(h),redo:w(redo).map(h)},e),undo.key=e):(t.delete(e),undo.key=null),p()}catch{$("status").textContent="Undo history could not be saved"}}function c(){k(function(){if(!(!ready||window.guestEditing||undo.length||redo.length)){var e=undo,t=l(pack()),n=d("readonly").get(t);n.onsuccess=function(){var r=n.result;if(!(!r||undo!==e||undo.length||redo.length||l(pack())!==t)){var u=new Map;r.undo.forEach(function(o){undo.push(g(o,u))}),r.redo.forEach(function(o){redo.push(g(o,u))}),undo.key=t}}}})}window.History_={keep:y,restore:c};var m=store;store=function(){m(),y()},window.whenLoaded?whenLoaded(c):c()})();
+// Keeps each sprite's undo and redo steps in IndexedDB, so they survive a reload.
+// A record is found by the picture it belongs to, so history never attaches to different art.
+(function(){
+  if(!window.indexedDB||/^#view=/.test(location.hash))return;
+  var db=null,waiting=[],LIMIT=30;
+  try{
+    var open=indexedDB.open('drawinx-history',1);
+    open.onupgradeneeded=function(){open.result.createObjectStore('h')};
+    open.onsuccess=function(){db=open.result;waiting.forEach(function(f){f()});waiting=[]};
+  }catch(e){return}
+  function when(fn){if(db)fn();else waiting.push(fn)}
+  function store_(mode){return db.transaction('h',mode).objectStore('h')}
+  function signature(text){
+    var d=JSON.parse(text),s=[d.w,d.h,d.layers.length,d.frames.join()].join('|'),a=5381,b=52711;
+    for(var i=0;i<s.length;i++){var c=s.charCodeAt(i);a=(a*33^c)>>>0;b=(b*31+c)>>>0}
+    return a.toString(36)+'-'+b.toString(36)+'-'+s.length;
+  }
+  // Each step is converted once. h.pk is cleared wherever a step is edited in place.
+  function packStep(h){
+    return h.pk||(h.pk={w:h.w,h:h.h,tags:h.tags,layers:h.layers,slices:h.slices,cur:h.cur,layer:h.layer,
+      list:h.list.map(function(f){return {fid:f.fid,cels:f.map(function(c){var k=c.pk;if(!k||k.v!==(c.ver|0))k=c.pk={v:c.ver|0,hold:c.hold,link:c.link,px:c.getContext('2d').getImageData(0,0,h.w,h.h)};return k})}})});
+  }
+  function unpackStep(p,made){
+    return {w:p.w,h:p.h,tags:p.tags,layers:p.layers,slices:p.slices,cur:p.cur,layer:p.layer,list:p.list.map(function(f){
+      var a=f.cels.map(function(x){var c=made.get(x);if(!c){c=blank(p.w,p.h);c.getContext('2d').putImageData(x.px,0,0);c.hold=x.hold;c.link=x.link;made.set(x,c)}return c});
+      a.fid=f.fid;return a;
+    })};
+  }
+  function prune(){
+    var all=[],req=store_('readonly').openCursor();
+    req.onsuccess=function(){
+      var c=req.result;
+      if(c){all.push([c.value.time,c.key]);c['continue']();return}
+      if(all.length<=LIMIT)return;
+      var s=store_('readwrite');
+      all.sort(function(x,y){return y[0]-x[0]}).slice(LIMIT).forEach(function(r){s['delete'](r[1])});
+    };
+  }
+  function newest(list){
+    var had=new Set(),bytes=0,i=list.length;
+    while(i>0&&bytes<6e7){i--;list[i].list.forEach(function(f){f.forEach(function(c){if(!had.has(c)){had.add(c);bytes+=c.width*c.height*4}})})}
+    return list.slice(i);
+  }
+  function keep(){
+    if(!db||!ready||window.guestEditing||start)return;
+    if(!undo.length&&!redo.length&&!undo.key)return;
+    try{
+      var key=signature(pack()),s=store_('readwrite');
+      if(undo.key&&undo.key!==key)s['delete'](undo.key);
+      if(undo.length||redo.length){s.put({time:Date.now(),undo:newest(undo).map(packStep),redo:newest(redo).map(packStep)},key);undo.key=key}
+      else{s['delete'](key);undo.key=null}
+      prune();
+    }catch(e){$('status').textContent='Undo history could not be saved'}
+  }
+  function restore(){
+    when(function(){
+      if(!ready||window.guestEditing||undo.length||redo.length)return;
+      var mine=undo,key=signature(pack()),req=store_('readonly').get(key);
+      req.onsuccess=function(){
+        var r=req.result;
+        // Skip if the person switched sprites or drew while this was loading.
+        if(!r||undo!==mine||undo.length||redo.length||signature(pack())!==key)return;
+        var made=new Map();r.undo.forEach(function(p){undo.push(unpackStep(p,made))});
+        r.redo.forEach(function(p){redo.push(unpackStep(p,made))});
+        undo.key=key;
+      };
+    });
+  }
+  window.History_={keep:keep,restore:restore};
+  var store0=store;
+  store=function(){store0();keep()};
+  if(window.whenLoaded)whenLoaded(restore);else restore();
+})();
