@@ -38,7 +38,20 @@
     // The brush options move over when the toolbar gets wider.
     if(shown&&b.id==='fTools')$('fOpts').style.left=(r.right+7)+'px';
   }
-  function all(){BARS.forEach(place)}
+  // "More colors" (with the Hue slider) takes the picker's width and sits beside it.
+  function follow(){
+    var on=B.classList.contains('float')&&B.classList.contains('morec'),r=$('fCol').getBoundingClientRect();
+    ['picker','pal'].forEach(function(id){
+      var el=$(id);
+      if(on&&r.width){put(el,'width',r.width);put(el,'right',innerWidth-r.left+8)}
+      else{el.style.removeProperty('width');el.style.removeProperty('right')}
+    });
+    // The sliders make the top panel taller, so the palette starts below it.
+    var pal=$('pal');
+    if(on&&r.width){var top=$('picker').getBoundingClientRect().bottom+4;put(pal,'top',top);put(pal,'max-height',innerHeight-top-8)}
+    else{pal.style.removeProperty('top');pal.style.removeProperty('max-height')}
+  }
+  function all(){BARS.forEach(place);follow()}
   BARS.forEach(function(b){
     b.grips={};
     b.edges.split('').forEach(function(k){

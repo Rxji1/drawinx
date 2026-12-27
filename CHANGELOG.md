@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.54.1 (2026-12-28)
+
+### Fixed
+
+- The Hue slider and the More colors panel follow the color picker's custom width and no longer cover it.
+- The palette no longer hides behind the sliders in More colors.
+
 ## 1.54.0 (2026-12-28)
 
 ### Added

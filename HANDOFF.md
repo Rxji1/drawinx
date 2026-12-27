@@ -8,7 +8,8 @@ Read `instructions.md` (Chrome 76 rules, versioning, commit message format) and 
 - Each release so far: readable source zip, minified zip (to deploy), single-file `.html`.
 - Commit message: version, then one line per change.
 
-## State: 1.54.0
+## State: 1.54.1
+- 1.54.1: More colors panel (with the Hue slider) follows the picker width. Not yet tested on Chrome 76.
 - Built on 1.52.0 (rebuilt from the 1.50.0 source; the old 1.53.0 and 1.54.x builds are dropped).
 - 1.52.1: the floating layout's canvas area follows the theme.
 - 1.52.2: simple labelled menu; timeline shows only layers, frames and six actions.
