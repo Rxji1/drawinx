@@ -101,7 +101,34 @@
     post('token?grant_type=refresh_token',{refresh_token:s.refresh},null,function(problem,r){end(problem?s.access:r.access_token)});
   }
 
+  // done(problem, token, userId). Renews an expired token; callers that arrive meanwhile wait for it.
+  var waiting=[];
+  function session(done){
+    var s=read();
+    if(!s)return done('Please log in again.');
+    function give(token){
+      var id;
+      try{id=JSON.parse(atob(token.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).sub}catch(e){}
+      return id?['',token,id]:['Please log out and log in again.'];
+    }
+    if(Date.now()<s.until-60000)return done.apply(null,give(s.access));
+    waiting.push(done);
+    if(waiting.length>1)return;
+    post('token?grant_type=refresh_token',{refresh_token:s.refresh},null,function(problem,r){
+      var out;
+      // Logged out, or into another account, while waiting.
+      var now=read();
+      if(!now||now.email!==s.email)out=['Please log in again.'];
+      else if(problem){
+        if(/refresh token/i.test(problem)){forget();problem='Your login has expired. Please log in again.'}
+        out=[problem];
+      }else{save(r,s.email);out=give(r.access_token)}
+      waiting.splice(0).forEach(function(f){f.apply(null,out)});
+    });
+  }
+
   window.account={
+    url:URL_,key:KEY,session:session,
     email:function(){var s=read();return s?s.email:''},
     signUp:function(after){ask(true,after)},
     logIn:function(after){ask(false,after)},

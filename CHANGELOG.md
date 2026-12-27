@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.45.0 (2026-12-27)
+
+### Added
+
+- Save workspaces to the cloud, compressed, and open or delete them from the start menu.
+
 ## 1.44.0 (2026-12-27)
 
 ### Added

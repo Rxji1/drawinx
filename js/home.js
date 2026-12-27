@@ -81,6 +81,8 @@
     play:ACT.play[1],open:ACT.openFile[1],
     plus:'...##.../...##.../...##.../########/########/...##.../...##.../...##...',
     recent:'..####../.#....#./#..#...#/#..#...#/#..###.#/#......#/.#....#./..####..',
+    up:'...##.../..####../.######./...##.../...##.../...##.../######../########',
+    down:'...##.../...##.../...##.../.######./..####../...##.../......../########',
     user:'..####../..####../..####../...##.../.######./########/########/########'
   };
   // Same mask technique as the menu icons, so they follow the button's text color.
@@ -180,10 +182,99 @@
     item('Recent works','recent',drawRecent);
     item('Open sprite file','open',function(){close();$('openFile').click()});
     var who=account.email();
-    if(who){el('p',box,'who','Logged in as '+who);item('Log out','user',function(){account.logOut(redraw)})}
+    if(who){
+      el('p',box,'who','Logged in as '+who);
+      var up=item('Save to cloud','up',function(){saveCloud(up)});
+      item('Cloud saves','down',drawCloud);
+      item('Log out','user',function(){account.logOut(redraw)})}
     else{item('Log in','user',function(){account.logIn(redraw)});item('Sign up','user',function(){account.signUp(redraw)})}
     main=saved;status();
     box.querySelector('button').focus();
+  }
+
+  function kb(n){return n<1024?n+' B':n<1048576?(n/1024).toFixed(1)+' KB':(n/1048576).toFixed(1)+' MB'}
+
+  function saveCloud(button){
+    adopt();
+    var snap=workspace.read();
+    if(!snap)return fail('Please wait','The current sprite is still loading.');
+    var s=readIndex(),w=touch(s,snap);
+    if(!writeIndex(s))return fail('Storage is full','Free some space, then try again.');
+    var label=button.querySelector('span');
+    function busy(on){button.disabled=on;label.textContent=on?'Saving...':'Save to cloud'}
+    busy(true);
+    cloud.save(w.id,w.name,snap,function(go){
+      busy(false);
+      dlg({title:'Replace cloud copy?',text:'The cloud copy of '+w.name+' was saved by another device or browser. Saving replaces it.',ok:'Replace',danger:true},
+        function(){busy(true);go()});
+    },function(problem,size,same){
+      busy(false);
+      if(problem)return fail('Not saved',problem);
+      dlg({title:same?'Already saved':'Saved to cloud',text:same?'Nothing changed, so nothing was uploaded.':w.name+' was saved ('+kb(size)+').',cancel:null});
+    });
+  }
+
+  // Puts a downloaded workspace into this browser and opens it.
+  function openCloud(entry,snap,opened){
+    function finish(){
+      var s=readIndex(),w=find(s,entry.id);
+      if(w){w.name=entry.name;writeIndex(s)}
+      opened();
+    }
+    function go(){
+      if(entry.id!==mine){
+        switchTo({id:entry.id,name:entry.name,snap:snap});
+        // switchTo closes the menu once the workspace has loaded.
+        (function wait(n){if(mine===entry.id&&!home)finish();else if(n<100)setTimeout(function(){wait(n+1)},100)})(0);
+        return;
+      }
+      var old=workspace.read();
+      if(!old)return fail('Please wait','The current sprite is still loading.');
+      var started=workspace.load(snap,function(ok){
+        if(!ok){workspace.load(old,function(){});return fail('Could not open','Your copy in this browser was kept.')}
+        var s=readIndex(),w=find(s,mine);
+        if(w){w.time=Date.now();w.count=snap.list.length;writeIndex(s)}
+        finish();close();
+      });
+      if(!started)fail('Could not open','Storage may be full. Your copy in this browser was kept.');
+    }
+    adopt();
+    if(!find(readIndex(),entry.id))return go();
+    dlg({title:'Replace local copy?',text:entry.name+' is already in this browser. Opening the cloud copy replaces it.',ok:'Replace',danger:true},go);
+  }
+
+  function drawCloud(){
+    var body=panel('Cloud saves'),box=el('div',body,'works'),saved=main;
+    var msg=el('p',box,'','Loading...');
+    main=body;var back=btn(body,'item back','Back',drawMenu);main=saved;back.focus();
+    cloud.list(function(problem,files){
+      if(!home||!box.parentNode||!msg.parentNode)return;
+      if(problem){msg.textContent=problem;return}
+      if(!files.length){msg.textContent='No cloud saves yet.';return}
+      msg.remove();
+      files.forEach(function(f){
+        var row=el('div',box,'work'),open=btn(row,'open','',function(){
+          var label=open.querySelector('span'),text=label.textContent;
+          open.disabled=true;label.textContent='Downloading...';
+          cloud.load(f,function(problem,snap,opened){
+            open.disabled=false;label.textContent=text;
+            if(!home||!box.parentNode)return;
+            if(problem)return fail('Could not open',problem);
+            openCloud(f,snap,opened);
+          });
+        });
+        el('b',open,'',f.name);
+        el('span',open,'',kb(f.size)+' \u00b7 '+new Date(f.time).toLocaleDateString());
+        btn(row,'','Delete',function(){
+          dlg({title:'Delete '+f.name+'?',text:'The cloud copy will be removed. Copies in this browser are kept.',ok:'Delete',danger:true},function(){
+            cloud.remove(f.file,function(problem){
+              if(problem)return fail('Not deleted',problem);
+              if(home&&box.parentNode)drawCloud();
+            });
+          });
+        });
+      });
+    });
   }
 
   // After logging in or out: refresh the start menu if it is still the screen showing.
@@ -235,7 +326,9 @@
     ['Workspace','A named set of sprite tabs. Each one is saved in this browser only, so keep files of work you care about.'],
     ['Last opened','Lists the sprites in your latest workspace. Click one to jump to it.'],
     ['Recent works','Open, rename or delete a workspace. Undo history is cleared when you switch.'],
-    ['Sign up, Log in, Log out','Account with an email and password. It needs a connection. Workspaces stay in this browser and are not uploaded.']]]);
+    ['Sign up, Log in, Log out','Account with an email and password. It needs a connection. Logging in adds cloud saves.'],
+    ['Save to cloud','Uploads the open workspace, compressed. It replaces that workspace\u2019s previous cloud copy. Undo history and the reference picture are not included.'],
+    ['Cloud saves','Open or delete the workspaces saved to your account.']]]);
   var last=null;try{last=localStorage.getItem(SCREEN)}catch(e){}
   if(last!=='editor'){if(window.whenLoaded)whenLoaded(show);else show()}
 })();
