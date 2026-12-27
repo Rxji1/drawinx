@@ -1,6 +1,6 @@
 {
- "name": "Drawinx",
- "short_name": "Drawinx",
+ "name": "Sprixel",
+ "short_name": "Sprixel",
  "start_url": "./index.html",
  "scope": "./",
  "display": "standalone",

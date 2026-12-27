@@ -1,4 +1,4 @@
-# Drawinx
+# Sprixel
 
 A browser-based pixel art and animation editor. No build step or dependencies.
 
@@ -11,6 +11,7 @@ To install it as an offline app, host the folder over https, open it once, then 
 ## Structure
 
 - `index.html`: markup and script order
+- `js/config.js`: app name and site URL
 - `css/style.css`: layout and themes
 - `fonts/`: bundled Silkscreen font and its license
 - `js/`: app scripts (`version.js` holds the version)

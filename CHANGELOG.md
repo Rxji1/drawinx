@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.46.6 (2026-12-27)
+
+### Added
+
+- `js/config.js` sets the app name and site URL.
+
+### Fixed
+
+- The start menu and installed app now say Sprixel.
+
 ## 1.46.5 (2026-12-27)
 
 ### Changed
