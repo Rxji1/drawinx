@@ -1,18 +1,1 @@
-(function(){
-  // hotspot = the pixel of the cursor that does the painting
-  var HOT={Pencil:[1,22],Eraser:[4,22],Fill:[23,17],Picker:[1,22]},made={};
-  function make(name){
-    var c=document.createElement('canvas');c.width=c.height=26;var x=c.getContext('2d'),rows=ICONS[name].split('/');
-    function stamp(dx,dy,col){x.fillStyle=col;rows.forEach(function(r,j){for(var i=0;i<8;i++)if(r[i]==='#')x.fillRect(1+dx+i*3,1+dy+j*3,3,3)})}
-    [[-1,0],[1,0],[0,-1],[0,1],[-1,-1],[1,1],[-1,1],[1,-1]].forEach(function(o){stamp(o[0],o[1],'#fff')});
-    stamp(0,0,'#000');
-    return 'url('+c.toDataURL()+') '+HOT[name].join(' ')+', crosshair';
-  }
-  function set(){view.style.cursor=tool==='Pan'?'grab':timer?'default':HOT[tool]?made[tool]||(made[tool]=make(tool)):'crosshair';
-    // The Hand tool also drags from the space around the canvas.
-    $('wrap').style.cursor=tool==='Pan'?'grab':''}
-  var draw0=ui;ui=function(){draw0();set()};
-  set();
-})();
-// no browser right-click menu anywhere in the editor
-document.addEventListener('contextmenu',function(e){e.preventDefault()});
+(function(){var t={Pencil:[1,22],Eraser:[4,22],Fill:[23,17],Picker:[1,22]},n={};function f(c){var o=document.createElement("canvas");o.width=o.height=26;var i=o.getContext("2d"),s=ICONS[c].split("/");function l(r,d,v){i.fillStyle=v,s.forEach(function(h,m){for(var e=0;e<8;e++)h[e]==="#"&&i.fillRect(1+r+e*3,1+d+m*3,3,3)})}return[[-1,0],[1,0],[0,-1],[0,1],[-1,-1],[1,1],[-1,1],[1,-1]].forEach(function(r){l(r[0],r[1],"#fff")}),l(0,0,"#000"),"url("+o.toDataURL()+") "+t[c].join(" ")+", crosshair"}function a(){view.style.cursor=tool==="Pan"?"grab":timer?"default":t[tool]?n[tool]||(n[tool]=f(tool)):"crosshair",$("wrap").style.cursor=tool==="Pan"?"grab":""}var u=ui;ui=function(){u(),a()},a()})(),document.addEventListener("contextmenu",function(t){t.preventDefault()});

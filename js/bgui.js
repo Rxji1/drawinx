@@ -1,7 +1,1 @@
-(function(){
-  var s=$('bgSel');
-  Object.keys(BGS).forEach(function(k){s.add(new Option(BGS[k][0],k))});
-  s.onchange=function(){bgKey=this.value;try{localStorage.setItem('pixel-bg',bgKey)}catch(e){}bgApply()};
-  $('bgCol').oninput=function(){bgCustom=this.value;try{localStorage.setItem('pixel-bg-custom',bgCustom)}catch(e){}bgApply()};
-  bgApply();
-})();
+(function(){var e=$("bgSel");Object.keys(BGS).forEach(function(t){e.add(new Option(BGS[t][0],t))}),e.onchange=function(){bgKey=this.value;try{localStorage.setItem("pixel-bg",bgKey)}catch{}bgApply()},$("bgCol").oninput=function(){bgCustom=this.value;try{localStorage.setItem("pixel-bg-custom",bgCustom)}catch{}bgApply()},bgApply()})();

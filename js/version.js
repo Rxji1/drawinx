@@ -1,2 +1,1 @@
-// Single source of the app version; also read by sw.js.
-var VERSION='1.52.0';
+var VERSION="1.52.1";

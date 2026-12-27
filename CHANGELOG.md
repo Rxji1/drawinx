@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.52.1 (2026-12-28)
+
+### Fixed
+
+- The floating layout’s canvas area follows the theme instead of staying light.
+- The installed app no longer starts with a fixed dark navy title bar and splash screen.
+
 ## 1.52.0 (2026-12-28)
 
 ### Changed
