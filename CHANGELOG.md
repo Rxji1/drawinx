@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.45.1 (2026-12-27)
+
+### Fixed
+
+- The Hand tool shows the open hand around the canvas too, and the closed hand while dragging.
+
 ## 1.45.0 (2026-12-27)
 
 ### Added

@@ -154,7 +154,7 @@ button($('tools'),'Redo',function(){step(redo,undo)});
   w.addEventListener('pointerdown',function(e){
     if(tool!=='Pan'||e.button!==0)return;
     e.preventDefault();e.stopImmediatePropagation();w.setPointerCapture(e.pointerId);
-    from={x:e.clientX,y:e.clientY};
+    from={x:e.clientX,y:e.clientY};w.classList.add('grabbing');
   },true);
   w.addEventListener('pointermove',function(e){
     if(!from)return;
@@ -163,6 +163,6 @@ button($('tools'),'Redo',function(){step(redo,undo)});
     y+=keep(e.clientY-from.y,v.top,v.bottom,r.top,r.bottom);
     from={x:e.clientX,y:e.clientY};place();
   });
-  ['pointerup','pointercancel','lostpointercapture'].forEach(function(t){w.addEventListener(t,function(){if(from){from=null;save()}})});
+  ['pointerup','pointercancel','lostpointercapture'].forEach(function(t){w.addEventListener(t,function(){if(from){from=null;w.classList.remove('grabbing');save()}})});
   w.addEventListener('dblclick',function(){if(tool==='Pan'){x=y=0;place();save();w.scrollLeft=(w.scrollWidth-w.clientWidth)/2;w.scrollTop=(w.scrollHeight-w.clientHeight)/2}});
 })();

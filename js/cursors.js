@@ -8,10 +8,10 @@
     stamp(0,0,'#000');
     return 'url('+c.toDataURL()+') '+HOT[name].join(' ')+', crosshair';
   }
-  function set(){view.style.cursor=timer?'default':tool==='Pan'?'grab':HOT[tool]?made[tool]||(made[tool]=make(tool)):'crosshair'}
+  function set(){view.style.cursor=tool==='Pan'?'grab':timer?'default':HOT[tool]?made[tool]||(made[tool]=make(tool)):'crosshair';
+    // The Hand tool also drags from the space around the canvas.
+    $('wrap').style.cursor=tool==='Pan'?'grab':''}
   var draw0=ui;ui=function(){draw0();set()};
-  view.addEventListener('pointerdown',function(){if(tool==='Pan')view.style.cursor='grabbing'});
-  view.addEventListener('pointerup',set);
   set();
 })();
 // no browser right-click menu anywhere in the editor
