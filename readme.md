@@ -17,6 +17,7 @@ To install it as an offline app, host the folder over https, open it once, then 
 - `js/share.js`: live share (view only); include in every source zip
 - `vercel.json`: Vercel URL settings; include in every source zip
 - `js/home.js`: start menu and workspaces
+- `js/account.js`: sign up, log in, log out (Supabase Auth, publishable key only)
 - `js/loader.js`, `img/loading.gif`: loading screen
 - `sw.js`: offline cache
 - `CHANGELOG.md`: release history

@@ -1,5 +1,25 @@
 # Changelog
 
+## 1.44.0 (2026-12-27)
+
+### Added
+
+- Log in and log out from the start menu.
+
+### Changed
+
+- Signing up logs you in right away when email confirmation is off.
+
+## 1.43.0 (2026-12-27)
+
+### Added
+
+- Sign up with an email and password from the start menu.
+
+### Fixed
+
+- Message boxes no longer show a Cancel button that was meant to be hidden.
+
 ## 1.42.1 (2026-12-27)
 
 ### Fixed

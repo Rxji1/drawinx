@@ -80,7 +80,8 @@
     home:'...##.../..####../.######./########/.#....#./.#.##.#./.#.##.#./.######.',
     play:ACT.play[1],open:ACT.openFile[1],
     plus:'...##.../...##.../...##.../########/########/...##.../...##.../...##...',
-    recent:'..####../.#....#./#..#...#/#..#...#/#..###.#/#......#/.#....#./..####..'
+    recent:'..####../.#....#./#..#...#/#..#...#/#..###.#/#......#/.#....#./..####..',
+    user:'..####../..####../..####../...##.../.######./########/########/########'
   };
   // Same mask technique as the menu icons, so they follow the button's text color.
   function pix(parent,name){
@@ -178,9 +179,15 @@
     item('New workspace','plus',newWorkspace);
     item('Recent works','recent',drawRecent);
     item('Open sprite file','open',function(){close();$('openFile').click()});
+    var who=account.email();
+    if(who){el('p',box,'who','Logged in as '+who);item('Log out','user',function(){account.logOut(redraw)})}
+    else{item('Log in','user',function(){account.logIn(redraw)});item('Sign up','user',function(){account.signUp(redraw)})}
     main=saved;status();
     box.querySelector('button').focus();
   }
+
+  // After logging in or out: refresh the start menu if it is still the screen showing.
+  function redraw(){if(home&&main.querySelector('h1').textContent==='Start')drawMenu()}
 
   function drawRecent(){
     var body=panel('Recent works'),s=readIndex(),box=el('div',body,'works'),saved=main;
@@ -227,7 +234,8 @@
     ['Menu (house button)','Opens the start screen. It also appears on your first visit. A reload returns you to the screen you were on.'],
     ['Workspace','A named set of sprite tabs. Each one is saved in this browser only, so keep files of work you care about.'],
     ['Last opened','Lists the sprites in your latest workspace. Click one to jump to it.'],
-    ['Recent works','Open, rename or delete a workspace. Undo history is cleared when you switch.']]]);
+    ['Recent works','Open, rename or delete a workspace. Undo history is cleared when you switch.'],
+    ['Sign up, Log in, Log out','Account with an email and password. It needs a connection. Workspaces stay in this browser and are not uploaded.']]]);
   var last=null;try{last=localStorage.getItem(SCREEN)}catch(e){}
   if(last!=='editor'){if(window.whenLoaded)whenLoaded(show);else show()}
 })();
