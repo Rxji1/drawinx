@@ -9,7 +9,7 @@
   var bar=$('fxbar');bar.insertBefore(b,bar.firstChild);
   function show(){b.className=on?'on':'';b.setAttribute('aria-pressed',on)}
   // A colored outline shows that the brush is down.
-  function mark(v){down=v;view.style.outline=v?'3px solid var(--sel)':''}
+  function mark(v){down=v;if(!v)view.style.outline=''}
   function end(){
     if(!down)return;
     mark(false);
@@ -34,6 +34,7 @@
     if(!down||!e.isTrusted)return;
     if(Math.abs(e.clientX-from.x)+Math.abs(e.clientY-from.y)>6){mark(false);return}  // it was a drag
     e.stopImmediatePropagation();
+    view.style.outline='3px solid var(--sel)';  // only after a real tap, so drags do not flash it
   },true);
   view.addEventListener('pointermove',function(e){at={x:e.clientX,y:e.clientY}});
   // Leaving the canvas, or the browser cancelling the gesture, lifts the brush.

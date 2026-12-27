@@ -60,7 +60,7 @@ function fit(){
   var w=$('wrap'),nav=$('frames');
   // Only the bottom bar sits under the canvas; the color picker is beside it.
   var low=(nav.hidden?0:+nav.dataset.base||nav.offsetHeight)+18,bar=$('fxbar');
-  if(bar&&!document.body.classList.contains('mob')){bar.style.bottom=(nav.hidden?0:nav.offsetHeight)+18+'px';var cs=getComputedStyle(w);bar.style.left=cs.left;bar.style.right=cs.right;low+=44}
+  if(bar&&!document.body.classList.contains('mob')){bar.style.bottom=(nav.hidden?0:nav.offsetHeight)+18+'px';var cs=getComputedStyle(w);/* panels.js marks its own offsets important; keep those. */if(!bar.style.getPropertyPriority('left'))bar.style.left=cs.left;if(!bar.style.getPropertyPriority('right'))bar.style.right=cs.right;low+=44}
   w.style.bottom=low+'px';
   var unit=Math.floor(Math.min((w.clientWidth-28)/CW,(w.clientHeight-28)/CH));
   view.style.width=Math.max(1,unit)*zoom*CW+4+'px';

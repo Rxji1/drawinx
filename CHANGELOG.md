@@ -1,11 +1,18 @@
 # Changelog
 
+## 1.40.2 (2026-12-27)
+
+### Fixed
+
+- The bar under the canvas no longer slides under a widened color panel.
+
 ## 1.40.1 (2026-12-27)
 
 ### Fixed
 
 - The bar under the canvas can be scrolled sideways with the mouse wheel or by dragging it.
 - The bar under the canvas has room above and below its buttons, so its scrollbar no longer covers them.
+- Tap draw no longer flashes the canvas outline during a normal drag.
 
 ## 1.40.0 (2026-12-27)
 
