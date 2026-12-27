@@ -65,7 +65,7 @@
     win.style.width=pw+'px';pic.style.height=ph+'px';
     win.style.left=fit(box.x,0,w-pw)+'px';win.style.top=fit(box.y,0,h-ph-30)+'px';
   }
-  trace.onclick=function(){window.refTrace=!window.refTrace;trace.className=window.refTrace?'on':'';render()};
+  trace.onclick=function(){window.refTrace=!window.refTrace;trace.className=window.refTrace?'on':'';try{localStorage.setItem('pixel-editor-ref-trace',window.refTrace?'1':'0')}catch(e){}render()};
   shut.onclick=function(){$('refB').click()};
   win.addEventListener('pointerdown',function(e){
     if(drag||e.button||e.target.tagName==='BUTTON')return;

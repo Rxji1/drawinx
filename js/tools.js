@@ -140,7 +140,14 @@ button($('tools'),'Redo',function(){step(redo,undo)});
 
 // Hand tool: drag the canvas anywhere, even when it fits on screen. Double-click to center it again.
 (function(){
-  var w=$('wrap'),x=0,y=0,from=null;
+  var w=$('wrap'),x=0,y=0,from=null,KEY='pixel-editor-view';
+  try{var at=JSON.parse(localStorage.getItem(KEY));if(at&&isFinite(at.x)&&isFinite(at.y)){x=at.x;y=at.y}}catch(e){}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify({x:x,y:y}))}catch(e){}}
+  // Bring a saved position back in sight if the window is now smaller.
+  window.addEventListener('load',function(){
+    place();var v=view.getBoundingClientRect(),r=w.getBoundingClientRect();
+    x+=keep(0,v.left,v.right,r.left,r.right);y+=keep(0,v.top,v.bottom,r.top,r.bottom);place();
+  });
   function place(){view.style.position='relative';view.style.left=x+'px';view.style.top=y+'px'}
   // Some of the canvas always stays in sight.
   function keep(move,low,high,a,b){return Math.max(a-high+40,Math.min(move,b-low-40))}
@@ -156,6 +163,6 @@ button($('tools'),'Redo',function(){step(redo,undo)});
     y+=keep(e.clientY-from.y,v.top,v.bottom,r.top,r.bottom);
     from={x:e.clientX,y:e.clientY};place();
   });
-  ['pointerup','pointercancel','lostpointercapture'].forEach(function(t){w.addEventListener(t,function(){from=null})});
-  w.addEventListener('dblclick',function(){if(tool==='Pan'){x=y=0;place();w.scrollLeft=(w.scrollWidth-w.clientWidth)/2;w.scrollTop=(w.scrollHeight-w.clientHeight)/2}});
+  ['pointerup','pointercancel','lostpointercapture'].forEach(function(t){w.addEventListener(t,function(){if(from){from=null;save()}})});
+  w.addEventListener('dblclick',function(){if(tool==='Pan'){x=y=0;place();save();w.scrollLeft=(w.scrollWidth-w.clientWidth)/2;w.scrollTop=(w.scrollHeight-w.clientHeight)/2}});
 })();

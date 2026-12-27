@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.42.1 (2026-12-27)
+
+### Fixed
+
+- The canvas position, reference picture and Trace setting are saved between visits.
+
 ## 1.42.0 (2026-12-27)
 
 ### Added
