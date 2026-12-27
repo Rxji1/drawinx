@@ -1,4 +1,4 @@
-# Sprixel: handoff notes (v1.52.1, 2026-12-28)
+# Sprixel: handoff notes (v1.52.2, 2026-12-28)
 
 Read `instructions.md` (Chrome 76 rules, versioning, commit message format) and `CHANGELOG.md` first.
 

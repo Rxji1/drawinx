@@ -1,1 +1,1 @@
-var VERSION="1.52.1";
+var VERSION="1.52.2";

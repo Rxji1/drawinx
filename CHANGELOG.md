@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.52.2 (2026-12-28)
+
+### Changed
+
+- The floating layout’s menu is one labelled list.
+- The floating layout’s timeline shows only layers, frames and six actions.
+
 ## 1.52.1 (2026-12-28)
 
 ### Fixed
