@@ -637,10 +637,17 @@ body.float #pvGrip{z-index:6}
 /* Resizable bars. The toolbar fills more columns as it gets wider. */
 #fTools{flex-direction:row;flex-wrap:wrap;align-content:flex-start;justify-content:flex-start;height:451px}
 #fTools button{margin:0 4px 4px 0}
-.fGrip{position:fixed;z-index:9;width:18px;height:18px;box-sizing:border-box;touch-action:none;background:var(--sel);border:2px solid var(--shade)}
-.fGrip[hidden]{display:none}
-.fGrip.se{cursor:nwse-resize}.fGrip.ne{cursor:nesw-resize}.fGrip.ew{cursor:ew-resize}
-#fMenu.fsized .fTabs{flex:1}
-body.float.tlopen #frames.fsized{display:flex!important;flex-direction:column;max-width:none}
-body.float #frames.fsized #tl{flex:none}
-body.float #frames.fsized #grid{flex:1;height:auto;min-height:0;max-height:none}
+.fEdge{position:fixed;z-index:9;touch-action:none}
+.fEdge[hidden]{display:none}
+.fEdge.ew{cursor:ew-resize}.fEdge.ns{cursor:ns-resize}
+#fMenu.fw .fTabs{flex:1}
+body.float.tlopen #frames.fw{max-width:none}
+body.float.tlopen #frames.fh{display:flex!important;flex-direction:column}
+body.float #frames.fh #tl{flex:none}
+body.float #frames.fh #grid{flex:1 1 auto;height:auto;min-height:0;max-height:none}
+#fCol{overflow-x:hidden;overflow-y:auto}
+#fCol .pkbox{width:100%}#fCol #sv,#fCol #hue{width:100%}#fCol .pkbox #sv{height:100%}
+#fCol .fSw{width:100%}#fCol .fSw button{width:23%}#fCol button.wide{flex:none;width:100%}
+#fCol.fh .pkbox:first-child{flex:1 0 60px;height:auto;min-height:60px}
+#fCol.fh .pkbox:first-child #sv{position:absolute;top:0;left:0}
+#fStrip.fw{max-width:none}#fStrip.fw .fNums{flex:1;max-width:none}

@@ -1,37 +1,30 @@
 # Changelog
 
-## 1.55.0 (2026-12-28)
+## 1.54.0 (2026-12-28)
+
+### Added
+
+- The color picker and bottom bar can be resized in the floating layout.
+
+### Changed
+
+- Bars resize by dragging their edges, shown by the cursor, instead of by square handles.
+
+## 1.53.0 (2026-12-28)
 
 ### Added
 
 - Drag handles to resize the toolbar, timeline and sprite tab bar in the floating layout, with minimum sizes.
-
-## 1.52.5 (2026-12-28)
+- An arrow that collapses the brush options.
 
 ### Changed
 
 - Sprites show as tabs side by side in the floating layout, with rename and close on the open one.
 
-### Added
-
-- An arrow that collapses the brush options.
-
-### Fixed
-
-- The preview no longer starts underneath the color panel.
-
-## 1.52.4 (2026-12-28)
-
 ### Fixed
 
 - The canvas can be moved in the floating layout with the new hand button.
 - The preview window can be dragged and resized in the floating layout.
-
-## 1.52.3 (2026-12-28)
-
-### Fixed
-
-- The sprite name button in the floating layout opens a simple list instead of the classic tabs.
 
 ## 1.52.2 (2026-12-28)
 

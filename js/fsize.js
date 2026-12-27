@@ -1,55 +1,63 @@
-// Floating layout: drag handles that resize the toolbar, timeline and sprite tabs. Double-click resets.
+// Floating layout: drag a bar's edge to resize it. Each edge changes one direction; double-click resets it.
 (function(){
   var B=document.body,KEY='pixel-float-sizes',size={};
   if(B.classList.contains('mob')||!$('fTools'))return;
   try{size=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
   function save(){try{localStorage.setItem(KEY,JSON.stringify(size))}catch(e){}}
   function clamp(v,lo,hi){return Math.max(lo,Math.min(v,Math.max(lo,hi)))}
-  // x and y: which way it resizes. sx and sy: pixels of size per pixel dragged.
+  // edges: l, r, t, b. centered: the bar stays in the middle, so it grows on both sides at once.
   var BARS=[
-    {id:'fTools',x:1,y:1,minW:54,minH:94,sx:1,sy:1,maxW:function(){return 214},maxH:function(r){return innerHeight-r.top-8}},
-    // The timeline is centered and sits on the bottom, so its handle is at the top right.
-    {id:'frames',x:1,y:1,minW:280,minH:120,sx:2,sy:-1,top:true,maxW:function(){return innerWidth-40},maxH:function(r){return r.bottom-8}},
-    {id:'fMenu',x:1,y:0,minW:225,minH:0,sx:1,sy:0,maxW:function(){return innerWidth-290}}
+    {id:'fTools',edges:'rb',minW:54,maxW:function(){return 214},minH:94,maxH:function(r){return innerHeight-r.top-8}},
+    {id:'fMenu',edges:'r',minW:225,maxW:function(){return innerWidth-290}},
+    {id:'fCol',edges:'lb',minW:155,maxW:function(){return 300},minH:200,maxH:function(r){return innerHeight-r.top-8}},
+    {id:'frames',edges:'tlr',centered:true,minW:280,maxW:function(){return innerWidth-40},minH:120,maxH:function(r){return r.bottom-8}},
+    {id:'fStrip',edges:'lr',centered:true,minW:470,maxW:function(){return innerWidth-40}}
   ];
   function put(el,prop,v){el.style.setProperty(prop,v+'px','important')}
+  function side(edge){return edge==='l'||edge==='r'}
   function place(b){
-    var el=$(b.id),g=b.grip,float=B.classList.contains('float'),s=size[b.id];
+    var el=$(b.id),float=B.classList.contains('float'),s=float&&size[b.id]||{};
     var shown=float&&!B.classList.contains('clean')&&el.getBoundingClientRect().width>0;
-    if(shown&&s){
-      var r0=el.getBoundingClientRect();
-      if(b.x&&s.w)put(el,'width',clamp(s.w,b.minW,b.maxW(r0)));
-      if(b.y&&s.h)put(el,'height',clamp(s.h,b.minH,b.maxH(r0)));
-      el.classList.add('fsized');b.applied=true;
-    }else if(b.applied&&(!s||!float)){
-      el.style.removeProperty('width');el.style.removeProperty('height');el.classList.remove('fsized');b.applied=false;
+    if(shown){
+      var now=el.getBoundingClientRect();
+      [['w','width','fw',b.minW,b.maxW],['h','height','fh',b.minH,b.maxH]].forEach(function(d){
+        if(s[d[0]]){put(el,d[1],clamp(s[d[0]],d[3],d[4](now)));el.classList.add(d[2])}
+        else if(el.classList.contains(d[2])){el.style.removeProperty(d[1]);el.classList.remove(d[2])}
+      });
+    }else if(!float){
+      if(el.classList.contains('fw')){el.style.removeProperty('width');el.classList.remove('fw')}
+      if(el.classList.contains('fh')){el.style.removeProperty('height');el.classList.remove('fh')}
     }
-    g.hidden=!shown;
-    if(!shown)return;
     var r=el.getBoundingClientRect();
-    g.style.left=(r.right-9)+'px';
-    g.style.top=(b.y?(b.top?r.top-9:r.bottom-9):r.top+r.height/2-9)+'px';
+    Object.keys(b.grips).forEach(function(k){
+      var g=b.grips[k],st=g.style;g.hidden=!shown;
+      st.left=(side(k)?(k==='l'?r.left:r.right)-5:r.left)+'px';
+      st.top=(side(k)?r.top:(k==='t'?r.top:r.bottom)-5)+'px';
+      st.width=(side(k)?10:r.width)+'px';st.height=(side(k)?r.height:10)+'px';
+    });
     // The brush options move over when the toolbar gets wider.
-    if(b.id==='fTools')$('fOpts').style.left=(r.right+7)+'px';
+    if(shown&&b.id==='fTools')$('fOpts').style.left=(r.right+7)+'px';
   }
   function all(){BARS.forEach(place)}
   BARS.forEach(function(b){
-    var g=document.createElement('div'),drag=null;b.grip=g;
-    g.className='fGrip '+(b.x&&b.y?(b.top?'ne':'se'):'ew');g.title='Drag to resize, double-click to reset';B.appendChild(g);
-    g.onpointerdown=function(e){
-      if(e.button)return;
-      e.preventDefault();e.stopPropagation();g.setPointerCapture(e.pointerId);
-      var r=$(b.id).getBoundingClientRect();drag={x:e.clientX,y:e.clientY,w:r.width,h:r.height,r:r};
-    };
-    g.onpointermove=function(e){
-      if(!drag)return;
-      var s=size[b.id]||{};
-      if(b.x)s.w=clamp(drag.w+(e.clientX-drag.x)*b.sx,b.minW,b.maxW(drag.r));
-      if(b.y)s.h=clamp(drag.h+(e.clientY-drag.y)*b.sy,b.minH,b.maxH(drag.r));
-      size[b.id]=s;all();
-    };
-    g.onpointerup=g.onpointercancel=function(){if(drag){drag=null;save()}};
-    g.ondblclick=function(){delete size[b.id];save();all()};
+    b.grips={};
+    b.edges.split('').forEach(function(k){
+      var g=document.createElement('div'),drag=null,x=side(k),key=x?'w':'h';b.grips[k]=g;
+      g.className='fEdge '+(x?'ew':'ns');g.setAttribute('data-for',b.id+'-'+k);B.appendChild(g);
+      g.onpointerdown=function(e){
+        if(e.button)return;
+        e.preventDefault();e.stopPropagation();g.setPointerCapture(e.pointerId);
+        var r=$(b.id).getBoundingClientRect();drag={at:x?e.clientX:e.clientY,from:x?r.width:r.height,r:r};
+      };
+      g.onpointermove=function(e){
+        if(!drag)return;
+        var by=((x?e.clientX:e.clientY)-drag.at)*(k==='l'||k==='t'?-1:1)*(x&&b.centered?2:1),s=size[b.id]||{};
+        s[key]=clamp(drag.from+by,x?b.minW:b.minH,(x?b.maxW:b.maxH)(drag.r));
+        size[b.id]=s;all();
+      };
+      g.onpointerup=g.onpointercancel=function(){if(drag){drag=null;save()}};
+      g.ondblclick=function(){if(size[b.id])delete size[b.id][key];save();all()};
+    });
   });
   window.addEventListener('resize',all);
   document.addEventListener('click',function(){setTimeout(all,10)});
