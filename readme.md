@@ -1,52 +1,23 @@
 # Sprixel
 
-A browser-based pixel art and animation editor. No build step or dependencies.
+A pixel art and animation editor that runs in your browser. No build step, and you can install it to work offline.
 
-## Run
+## Features
 
-Open `index.html`, keeping the folders together. The in-app **Guide** and **Keys** buttons cover usage.
+- **Draw:** pencil, eraser, fill, line, shapes, dither, shading, text, custom brushes, symmetry and pixel-perfect mode
+- **Select and transform:** rectangle, lasso and magic wand, move, scale, rotate (RotSprite) and smooth upscaling
+- **Color:** color square or HSB sliders, palettes (including from images), grayscale mode, gradients and adjustments
+- **Layers:** opacity, blend modes, alpha lock and merging
+- **Animation:** frames, frame durations, onion skin, tags and linked cels
+- **Helpers:** tiled preview, wrap drawing, reference image and keyboard shortcuts
+- **Import and export:** PNG, GIF export, sprite sheets, JSON data and palette files
+- **Online:** cloud saves, view-only live share
 
-To install it as an offline app, host the folder over https, open it once, then choose **Install** or **Add to Home Screen**. This does not work from `file://`.
+## How it stands out
 
-## Structure
+- **Tap draw:** tap to start a stroke, move without holding the button, tap to finish. Handy on a trackpad.
+- **Made for modest hardware:** it targets Chrome 76, for older Chromebooks.
+- **Nothing to build:** open `index.html` and draw.
+- **Works on small screens:** it has its own phone layout.
 
-- `index.html`: markup and script order
-- `js/config.js`: app name and site URL
-- `css/style.css`: layout and themes
-- `fonts/`: bundled Silkscreen font and its license
-- `js/`: app scripts (`version.js` holds the version)
-- `js/share.js`: live share (view only); include in every source zip
-- `js/home.js`: start menu and workspaces
-- `js/cloud.js`, `js/pack.js`: cloud saves and their compressed format
-- `supabase-setup.sql`: storage bucket and access rules, run once in Supabase
-- `js/account.js`: sign up, log in, log out (Supabase Auth, publishable key only)
-- `js/loader.js`, `img/loading.gif`: loading screen
-- `sw.js`: offline cache
-- `CHANGELOG.md`: release history
-
-## Compatibility: Chrome 76 first
-
-The editor is used on a Chromebook with Chrome 76. Every change must work there; this comes before using newer features.
-
-- CSS: no flex `gap` (use margins), `:has()`, `:is()`, `:where()`, `inset` or `aspect-ratio`.
-- JavaScript: no `?.`, `??`, `||=`, `&&=`, `??=`, `.at()`, `replaceAll()`, `replaceChildren()`, `Promise.any()` or `structuredClone()`. One unsupported syntax error stops the whole script.
-- Check any other newer feature for Chrome 76 support before using it. If it is only cosmetic, make sure the app still looks right without it.
-- A test in a current browser does not prove Chrome 76 works; check on the Chromebook before release.
-- Grid `gap` is fine; only flex `gap` is missing in Chrome 76.
-
-## Making changes
-
-- Reuse existing code and handle edge cases: undo/redo, saving, selections, small screens.
-- Add new scripts to both `index.html` and `sw.js`.
-- Test in a browser before release.
-- Deliver a single-file `.html` (CSS and JS inlined) and a source `.zip`.
-
-## Versioning
-
-Versions are `MAJOR.MINOR.PATCH`:
-
-- **MAJOR**: older saved projects no longer open
-- **MINOR**: new features
-- **PATCH**: fixes and small tweaks
-
-For each release, update `js/version.js`, add a `CHANGELOG.md` entry, and name files `pixel-editor-vX.Y.Z`. Keep entries to one line per change under **Added**, **Changed**, **Fixed** or **Removed**.
+See [instructions.md](instructions.md) to run or change it, and [CHANGELOG.md](CHANGELOG.md) for what's new.

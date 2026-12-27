@@ -1,5 +1,50 @@
 # Changelog
 
+## Changes since 1.45.1
+
+- Color picker: Sliders mode for hue, saturation and brightness, with number boxes.
+- Shortcuts work again after using a number box, slider or menu.
+- Tap draw also works with Dither, Select, Lasso and Move.
+- Wrap drawing, palette from image, smooth upscale 2x and 3x, grayscale mode and palette conversion.
+- Rotate by angle uses RotSprite.
+- Renamed to Sprixel; `js/config.js` sets the app name and site URL.
+- Removed unused hosting and tool config files and the readme's deploying section.
+
+Line counts compare the readable source with 1.45.1 (this readme not counted).
+
+| File | Added | Removed |
+|---|---|---|
+| `.npmrc` (deleted) | 0 | 1 |
+| `CHANGELOG.md` | 60 | 0 |
+| `_headers` (deleted) | 0 | 3 |
+| `css/mobile.css` | 4 | 0 |
+| `css/style.css` | 19 | 0 |
+| `index.html` | 3 | 1 |
+| `js/account.js` | 1 | 1 |
+| `js/added2.js` | 10 | 3 |
+| `js/color.js` | 36 | 0 |
+| `js/config.js` (new) | 5 | 0 |
+| `js/controls.js` | 17 | 0 |
+| `js/extras.js` (new) | 107 | 0 |
+| `js/home.js` | 1 | 1 |
+| `js/taplock.js` | 10 | 10 |
+| `js/version.js` | 1 | 1 |
+| `manifest.webmanifest` | 2 | 2 |
+| `sw.js` | 1 | 1 |
+| `vercel.json` (deleted) | 0 | 1 |
+| **Total** | **277** | **25** |
+
+## 1.47.0 (2026-12-27)
+
+### Added
+
+- Wrap drawing, palette from image, smooth upscale 2x and 3x, grayscale mode and palette conversion.
+
+### Changed
+
+- Rotate by angle uses RotSprite.
+- Split the readme into readme.md and instructions.md.
+
 ## 1.46.6 (2026-12-27)
 
 ### Added
