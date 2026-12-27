@@ -50,3 +50,7 @@ body.mob #help{z-index:30;top:60px;left:8px;right:8px;max-height:75%;overflow:au
 body.mob .dock.host{top:84px;top:calc(84px + env(safe-area-inset-top,0px));bottom:auto;left:8px;right:8px}
 body.mob .dock.host.guest{left:auto;max-width:220px}
 body.mob.mmn .dock.host,body.mob.mtl .dock.host,body.mob.mcol .dock.host{display:none}
+body.mob #sv{height:108px}
+body.mob #hue{height:22px}
+body.mob #pkmode{height:28px;margin-bottom:6px}
+body.mob.mcol #pal{bottom:186px!important}

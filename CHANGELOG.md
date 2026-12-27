@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.46.0 (2026-12-27)
+
+### Added
+
+- The color picker can switch between the color square and hue, saturation and brightness sliders.
+
 ## 1.45.1 (2026-12-27)
 
 ### Fixed

@@ -42,3 +42,32 @@ function drag(el,fn){
 drag($('sv'),function(x,y){sat=x;val=1-y});
 drag($('hue'),function(x){h=Math.min(359,x*360)});
 $('color').onclick=function(){var p=$('picker');p.hidden=!p.hidden;document.body.classList.toggle('pk',!p.hidden);readColor();drawPicker();fit()};
+// Second picker mode: hue, saturation and brightness sliders. The choice is remembered.
+(function(){
+  var picker=$('picker'),KEY='pixel-editor-picker',mode='square';
+  try{if(localStorage.getItem(KEY)==='sliders')mode='sliders'}catch(e){}
+  var bar=document.createElement('div');bar.id='pkmode';picker.insertBefore(bar,picker.firstChild);
+  var tabs=['square','sliders'].map(function(m){
+    var b=document.createElement('button');b.type='button';b.textContent=m==='square'?'Square':'Sliders';bar.appendChild(b);
+    b.onclick=function(){mode=m;try{localStorage.setItem(KEY,m)}catch(e){}show();drawPicker()};return b;
+  });
+  var box=document.createElement('div');box.id='hsb';picker.appendChild(box);
+  var rows=[['Hue',359],['Saturation',100],['Brightness',100]].map(function(d,i){
+    var l=document.createElement('label'),out=document.createElement('output'),r=document.createElement('input');
+    l.textContent=d[0];l.appendChild(out);r.type='range';r.min=0;r.max=d[1];l.appendChild(r);box.appendChild(l);
+    r.oninput=function(){var v=+r.value;if(i===0)h=v;else if(i===1)sat=v/100;else val=v/100;setColor(hsv(h,sat,val));drawPicker()};
+    // Arrow keys move the slider only, not the selection or frame.
+    r.onkeydown=function(e){if(/^(Arrow|Home|End|Page)/.test(e.key))e.stopPropagation()};
+    return {r:r,out:out};
+  });
+  function ramp(el,stops){el.style.setProperty('--ramp','linear-gradient(to right,'+stops.join(',')+')')}
+  function sync(){
+    [Math.round(h),Math.round(sat*100),Math.round(val*100)].forEach(function(v,i){rows[i].r.value=v;rows[i].out.textContent=v+(i?'%':'°')});
+    ramp(rows[0].r,[0,60,120,180,240,300,359].map(function(a){return hsv(a,1,1)}));
+    ramp(rows[1].r,[hsv(h,0,val),hsv(h,1,val)]);
+    ramp(rows[2].r,['#000000',hsv(h,sat,1)]);
+  }
+  function show(){picker.classList.toggle('sliders',mode==='sliders');tabs.forEach(function(b,i){var on=(i?'sliders':'square')===mode;b.className=on?'on':'';b.setAttribute('aria-pressed',on)})}
+  var draw0=drawPicker;drawPicker=function(){draw0();sync()};
+  show();
+})();
