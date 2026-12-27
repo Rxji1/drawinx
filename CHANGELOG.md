@@ -1,32 +1,5 @@
 # Changelog
 
-## 1.54.0 (2026-12-28)
-
-### Added
-
-- The desktop layout fits phone screens. Colors open from the swatch in the options bar.
-
-### Fixed
-
-- Switching from the phone layout to the wide layout shows the new design.
-- The background around the canvas follows the theme.
-
-## 1.53.0 (2026-12-28)
-
-### Removed
-
-- The classic desktop layout, its switch and its resizable bars.
-
-### Fixed
-
-- A saved desktop layout choice no longer stops phones from getting the phone layout.
-
-## 1.52.1 (2026-12-28)
-
-### Changed
-
-- The menu in the canvas-first layout matches the new design.
-
 ## 1.52.0 (2026-12-28)
 
 ### Changed

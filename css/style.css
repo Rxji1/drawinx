@@ -483,6 +483,15 @@ body.mob #fxbar{display:none}
 #palbox select{flex:1;min-width:0;width:60px}
 #palbox button{width:auto;height:24px;margin:0 0 0 2px;padding:0 5px}
 #palbox button:last-child{width:100%;margin:3px 0 0}
+.grip{position:fixed;z-index:9;touch-action:none}
+.grip[hidden]{display:none}
+.grip.width{cursor:ew-resize}
+.grip.height{cursor:ns-resize}
+.grip::after{content:"";position:absolute;top:50%;left:50%;background:var(--ink);opacity:.45}
+.grip.width::after{width:2px;height:24px;margin:-12px 0 0 -1px}
+.grip.height::after{width:24px;height:2px;margin:-1px 0 0 -12px}
+.grip:hover,.grip.on{background:var(--sel);opacity:.7}
+.grip.limit{background:var(--danger)}
 #top .bar.sized{flex-wrap:wrap;align-content:center;overflow:auto}
 #tools.sized{display:flex;flex-direction:row;flex-wrap:wrap;align-content:flex-start;justify-content:center;overflow:auto;z-index:6}
 #pal.sized{overflow:auto;z-index:6}
@@ -533,10 +542,11 @@ body:not(.mob) #tools{overflow-x:hidden;overflow-y:auto}
 #log>div{max-height:60vh;overflow:auto;font-size:12px;line-height:1.5;margin-bottom:8px}
 #log h2{font-size:14px;margin:10px 0 4px}#log h3{font-size:12px;margin:6px 0 2px}#log p{margin:2px 0}
 /* Canvas-first layout */
-.f{display:none}
-body.float{background:var(--work,#c5ccc2)}
-body.float #wrap{left:0!important;right:0!important;top:130px!important;bottom:130px!important;background:var(--work,#c5ccc2)}
-body.float #tools,body.float #pal,body.float #picker,body.float #fxbar,body.float #frames,body.float #tabs,body.float #top .bar{display:none!important}
+.f,#fBack,#fClassic,#fTool{display:none}
+body:not(.float):not(.mob) #fBack{display:block;position:fixed;right:52px;bottom:24px;z-index:8}
+body.float{--bg:#c5ccc2;background:#c5ccc2}
+body.float #wrap{left:0!important;right:0!important;top:130px!important;bottom:130px!important;background:#c5ccc2}
+body.float #tools,body.float #pal,body.float #picker,body.float #fxbar,body.float #frames,body.float #tabs,body.float #top .bar,body.float .grip{display:none!important}
 body.float .f.panel{display:flex;position:fixed;z-index:7;box-sizing:border-box;padding:5px;background:var(--face);border:2px solid var(--shade);box-shadow:4px 4px 0 rgba(0,0,0,.15)}
 .f button{flex:none;display:flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:0;width:36px;height:36px;margin:0;padding:0;font:inherit;font-size:12px;white-space:nowrap;background:var(--light);color:var(--ink);border:2px solid var(--shade);border-radius:0;box-shadow:none;cursor:pointer}
 .f button.on{background:var(--sel);color:var(--seltx)}
@@ -563,6 +573,9 @@ body.float #fOpts button:nth-child(2){width:139px}body.float #fOpts button:nth-c
 body.float #fPop:not(:empty){display:flex;flex-direction:column;max-height:60vh;overflow:auto;z-index:11}
 body.float #fPop button{flex:none;width:130px;height:30px;margin-bottom:3px}
 body.float #status{background:transparent;border:0;pointer-events:none}
+body.float.menu #top .bar{display:flex!important;flex-wrap:wrap;position:fixed;z-index:10;left:13px;right:auto;top:72px;width:360px;height:auto;padding:5px;background:var(--face);border:2px solid var(--shade)}
+body.float #top .bar #fClassic,body.float #top .bar #fTool{display:inline-block;flex:none;width:auto;min-width:-webkit-max-content;min-width:max-content;padding:0 10px;white-space:nowrap}
+body.float #top .bar #nav,body.float #top .bar #mirror,body.float #top .bar #zout,body.float #top .bar #zlevel,body.float #top .bar #zin{display:none!important}
 body.float.tabsopen #tabs{display:flex!important;position:fixed!important;left:13px!important;top:72px!important;width:auto!important;z-index:10}
 body.float.morec #pal,body.float.morec #picker{display:block!important;position:fixed;z-index:8;left:auto!important;right:176px;width:150px}
 body.float.morec #picker{top:72px;bottom:auto;height:auto}
@@ -573,45 +586,6 @@ body.clean .f.panel{display:none!important}
 #fCol .pkbox{flex:none;width:140px;height:96px}
 #fCol .pkbox+.pkbox{height:17px;margin:7px 0 6px}
 #fCol .pkbox+.pkbox #hue{margin:0}
-body.float #fList,body.float #fSub{display:none}
-body.float.menu #fList,body.float.menu #fSub:not(:empty){display:block;z-index:10;width:214px;overflow:auto}
-#fList{left:13px;top:72px;max-height:calc(100vh - 85px)}
-#fSub{left:233px;max-height:calc(100vh - 16px)}
-body.float #fList button,body.float #fSub button{width:100%;height:32px;margin-bottom:4px;justify-content:flex-start;padding:0 10px;overflow:hidden}
-body.float #fList button:last-child,body.float #fSub button:last-child{margin-bottom:0}
-body.float #fOpts .narrow{display:none}
-@media (max-width:700px){
-body.float #fMenu{left:8px;top:8px;width:150px}
-body.float #fMenu button:nth-child(2){width:56px}
-body.float #fRight{right:8px;top:8px;width:198px}
-body.float #fRight button:nth-child(3){width:48px}body.float #fRight button:nth-child(4){width:56px}
-body.float #fOpts{left:8px;right:8px;top:64px;width:auto}
-body.float #fOpts button{width:auto!important;flex:1 1 auto;margin-right:3px;font-size:10px;white-space:normal}
-body.float #fOpts .narrow{display:block;flex:0 0 32px;width:32px!important;margin:0}
-body.float #fTools{left:8px;top:119px;max-height:calc(100vh - 190px)}
-body.float #wrap{left:66px!important;right:4px!important;top:119px!important;bottom:150px!important}
-body.float #fCol{display:none}
-body.float.colopen #fCol{display:flex;right:8px;top:119px;max-height:calc(100vh - 130px);overflow:auto;z-index:8}
-body.float.morec #pal,body.float.morec #picker{right:8px}
-body.float #fStrip{left:8px;right:8px;bottom:8px;transform:none;max-width:none}
-body.float #fStrip .play{width:40px}body.float #fStrip .fps{width:56px}body.float #fStrip .layer{width:70px}body.float #fStrip .layers{width:36px}
-body.float .fNums{flex:1;min-width:36px}
-body.float #preview{right:8px!important;bottom:68px!important;width:90px!important;height:70px!important}
-body.float.menu #fList{left:8px;width:170px}
-body.float.menu #fSub:not(:empty){left:auto;right:8px;width:200px}
-body.float.tlopen #frames{left:8px!important;right:8px!important;bottom:66px;max-width:none}
-}
-/* Short screens, such as a phone on its side: two columns of tools. */
-@media (max-height:560px){
-body.float #fTools{width:94px;height:auto;max-height:calc(100vh - 140px);flex-direction:row;flex-wrap:wrap;align-content:flex-start}
-body.float #fTools button{margin-bottom:4px}
-body.float #wrap{left:240px!important;right:258px!important;top:4px!important;bottom:64px!important}
-body.float #fOpts{left:auto;right:8px;top:64px;width:108px;height:auto;flex-direction:column}
-body.float #fOpts button{width:100%!important;flex:none;height:32px;margin:0 0 4px;font-size:10px}
-body.float #fOpts .narrow{display:block;margin:0}
-body.float #fCol{display:none}
-body.float.colopen #fCol{display:flex;right:124px;top:64px;max-height:calc(100vh - 72px);overflow:auto;z-index:8}
-body.float #fStrip{bottom:8px}
-body.float #preview{display:none}
-}
-@media (max-width:700px){body.float #fMenu button:nth-child(2){font-size:10px}}
+#fCol .pkbox{flex:none;width:140px;height:96px}
+#fCol .pkbox+.pkbox{height:17px;margin:7px 0 6px}
+#fCol .pkbox+.pkbox #hue{margin:0}
