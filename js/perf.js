@@ -1,1 +1,8 @@
-(function(){var e=render,n=0;render=function(){n||(n=requestAnimationFrame(function(){n=0,e()}))},window.paintNow=e})();
+// Loaded last: many render() calls within one screen frame become a single redraw.
+(function(){
+  var paintNow=render,queued=0;
+  render=function(){
+    if(!queued)queued=requestAnimationFrame(function(){queued=0;paintNow()});
+  };
+  window.paintNow=paintNow;
+})();

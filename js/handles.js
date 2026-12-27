@@ -1,1 +1,126 @@
-(function(){var r=null,E=!1,W=6,q=[[0,0],[.5,0],[1,0],[0,.5],[1,.5],[0,1],[.5,1],[1,1]];function L(){return tool==="Select"&&sel&&!timer&&(sel.w>1||sel.h>1)}function R(){function t(n,a,i,e){return Math.max(5,Math.min(e-5,(n+a*i)*S+(i-.5)*2*W))}return q.map(function(n){return{h:n,x:t(sel.x,sel.w,n[0],view.width),y:t(sel.y,sel.h,n[1],view.height)}})}function N(){var t=(sel.x+sel.w/2)*S,n=sel.y*S,a=(sel.y+sel.h)*S,i=n-28,e=n;return i<8&&(i=a+28,e=a),i>view.height-8&&(i=n+28,e=n),{x:Math.max(8,Math.min(view.width-8,t)),y:i,edge:e}}function B(){var t=N();g.fillStyle="#000",g.fillRect(t.x-2,Math.min(t.y,t.edge),4,Math.abs(t.edge-t.y)),g.beginPath(),g.arc(t.x,t.y,8,0,7),g.fill(),g.fillStyle="#fff",g.beginPath(),g.arc(t.x,t.y,5,0,7),g.fill()}var G=render;render=function(){G(),L()&&(R().forEach(function(t){g.fillStyle="#000",g.fillRect(t.x-5,t.y-5,10,10),g.fillStyle="#fff",g.fillRect(t.x-3,t.y-3,6,6)}),B())};function H(t){var n=view.getBoundingClientRect(),a=view.width/(n.width-4);return{x:(t.clientX-n.left-2)*a,y:(t.clientY-n.top-2)*a,k:a}}function U(t){var n=H(t),a=Math.round((n.x-r.from.x)/S),i=Math.round((n.y-r.from.y)/S),e=r.h,l=r.w,s=r.hh,f=r.x,x=r.y,h=l,o=s,d;if(r.skew)e[0]===.5?(h=l+Math.abs(a),f+=Math.min(0,a),d=function(M,m){var D=(m+.5)/s;return[Math.floor(M+.5+Math.min(0,a)-a*(e[1]?D:1-D)),m]}):(o=s+Math.abs(i),x+=Math.min(0,i),d=function(M,m){var D=(M+.5)/l;return[M,Math.floor(m+.5+Math.min(0,i)-i*(e[0]?D:1-D))]});else{if(e[0]!==.5&&(h=Math.max(1,l+(e[0]?a:-a))),e[1]!==.5&&(o=Math.max(1,s+(e[1]?i:-i))),t.shiftKey&&e[0]!==.5&&e[1]!==.5){var v=Math.max(h/l,o/s);h=Math.max(1,Math.round(l*v)),o=Math.max(1,Math.round(s*v))}h=Math.min(h,CW*2),o=Math.min(o,CH*2),e[0]===0&&(f+=l-h),e[1]===0&&(x+=s-o),d=function(M,m){return[Math.floor((M+.5)*l/h),Math.floor((m+.5)*s/o)]}}var p=document.createElement("canvas");p.width=h,p.height=o;for(var b=p.getContext("2d").createImageData(h,o),w=new Uint8Array(h*o),u=0;u<o;u++)for(var y=0;y<h;y++){var c=d(y,u);if(!(c[0]<0||c[1]<0||c[0]>=l||c[1]>=s)){for(var C=(u*h+y)*4,I=(c[1]*l+c[0])*4,k=0;k<4;k++)b.data[C+k]=r.data[I+k];w[u*h+y]=r.mask?r.mask[c[1]*l+c[0]]:1}}p.getContext("2d").putImageData(b,0,0),r.f.pix=p,sel.w=h,sel.h=o,sel.mask=r.mask||r.skew?w:null,place(r.f,f,x),render()}function O(t){var n=H(t),a=r.turn,i=(Math.atan2(n.y-a.cy*S,n.x-a.cx*S)-r.start)*180/Math.PI,e=r.deg0+i;e=t.shiftKey?Math.round(e/15)*15:Math.round(e),e=(e%360+360)%360;var l=e*Math.PI/180,s=Math.cos(l),f=Math.sin(l),x=a.w,h=a.h,o=Math.max(1,Math.ceil(Math.abs(x*s)+Math.abs(h*f)-1e-6)),d=Math.max(1,Math.ceil(Math.abs(x*f)+Math.abs(h*s)-1e-6)),v=document.createElement("canvas");v.width=o,v.height=d;for(var p=v.getContext("2d").createImageData(o,d),b=new Uint8Array(o*d),w=0;w<d;w++)for(var u=0;u<o;u++){var y=u+.5-o/2,c=w+.5-d/2,C=Math.floor(y*s+c*f+x/2),I=Math.floor(c*s-y*f+h/2);if(!(C<0||I<0||C>=x||I>=h)){for(var k=(w*o+u)*4,M=(I*x+C)*4,m=0;m<4;m++)p.data[k+m]=a.data[M+m];b[w*o+u]=a.data[M+3]?1:0}}v.getContext("2d").putImageData(p,0,0),a.deg=e,a.pix=v,r.f.pix=v,sel.w=o,sel.h=d,sel.mask=b,a.x=Math.round(a.cx-o/2),a.y=Math.round(a.cy-d/2),place(r.f,a.x,a.y),render(),$("status").textContent="Rotated "+e+" degrees"}var P=$("wrap").parentNode;P.addEventListener("pointerdown",function(t){if(!(t.button!==0||!L()||t.target!==view&&t.target!==$("wrap"))){var n=H(t),a=N();if(Math.abs(a.x-n.x)<=11*n.k&&Math.abs(a.y-n.y)<=11*n.k){t.stopImmediatePropagation(),t.preventDefault();var i=lift(),e=i.turn&&i.turn.pix===i.pix?i.turn:null;e?(e.cx+=sel.x-e.x,e.cy+=sel.y-e.y):e=i.turn={w:sel.w,h:sel.h,cx:sel.x+sel.w/2,cy:sel.y+sel.h/2,deg:0,pix:i.pix,x:sel.x,y:sel.y,data:i.pix.getContext("2d").getImageData(0,0,sel.w,sel.h).data},save(),r={f:i,turn:e,deg0:e.deg,start:Math.atan2(n.y-e.cy*S,n.x-e.cx*S)},view.setPointerCapture(t.pointerId);return}var l=R().filter(function(f){return Math.abs(f.x-n.x)<=8*n.k&&Math.abs(f.y-n.y)<=8*n.k})[0];if(l){t.stopImmediatePropagation(),t.preventDefault();var s=lift();save(),r={f:s,h:l.h,from:n,x:sel.x,y:sel.y,w:sel.w,hh:sel.h,mask:sel.mask,data:s.pix.getContext("2d").getImageData(0,0,sel.w,sel.h).data,skew:(t.ctrlKey||t.metaKey||E)&&(l.h[0]===.5||l.h[1]===.5)},view.setPointerCapture(t.pointerId),U(t)}}},!0),P.addEventListener("pointermove",function(t){r&&(t.stopImmediatePropagation(),(r.turn?O:U)(t))},!0);function A(t){r&&(t.stopImmediatePropagation(),r=null,ui())}P.addEventListener("pointerup",A,!0),P.addEventListener("pointercancel",A,!0);var K=document.createElement("button");K.textContent="Skew mode",K.onclick=function(){E=!E,this.className=E?"on":"",tool="Select",ui()},$("flipH").parentNode.appendChild(K),GUIDE[0][1].push(["Stretch and skew","Select an area, then drag a handle. Drag the round knob to rotate; Shift snaps to 15 degrees. Shift on a corner keeps proportions. Ctrl or Cmd on a side handle skews; on touch, use Edit > Skew mode."])})();
+// Drag handles around a selection: stretch, or skew (Ctrl/Cmd on a side handle, or Skew mode).
+(function(){
+  var job=null,skewMode=false,OUT=6;
+  var HANDLES=[[0,0],[.5,0],[1,0],[0,.5],[1,.5],[0,1],[.5,1],[1,1]];
+  function shown(){return tool==='Select'&&sel&&!timer&&(sel.w>1||sel.h>1)}
+  // Handle centers in canvas pixels, just outside the box so dragging inside still moves it.
+  function points(){
+    function at(start_,size,t,max){return Math.max(5,Math.min(max-5,(start_+size*t)*S+(t-.5)*2*OUT))}
+    return HANDLES.map(function(h){return {h:h,x:at(sel.x,sel.w,h[0],view.width),y:at(sel.y,sel.h,h[1],view.height)}});
+  }
+  // The round knob that rotates sits above the box, or below it when there is no room above.
+  function knob(){
+    var x=(sel.x+sel.w/2)*S,top=sel.y*S,bottom=(sel.y+sel.h)*S,y=top-28,edge=top;
+    if(y<8){y=bottom+28;edge=bottom}
+    if(y>view.height-8){y=top+28;edge=top}
+    return {x:Math.max(8,Math.min(view.width-8,x)),y:y,edge:edge};
+  }
+  function drawKnob(){
+    var k=knob();
+    g.fillStyle='#000';g.fillRect(k.x-2,Math.min(k.y,k.edge),4,Math.abs(k.edge-k.y));
+    g.beginPath();g.arc(k.x,k.y,8,0,7);g.fill();
+    g.fillStyle='#fff';g.beginPath();g.arc(k.x,k.y,5,0,7);g.fill();
+  }
+  var draw=render;
+  render=function(){
+    draw();
+    if(!shown())return;
+    points().forEach(function(p){g.fillStyle='#000';g.fillRect(p.x-5,p.y-5,10,10);g.fillStyle='#fff';g.fillRect(p.x-3,p.y-3,6,6)});
+    drawKnob();
+  };
+  function local(e){
+    var r=view.getBoundingClientRect(),k=view.width/(r.width-4);
+    return {x:(e.clientX-r.left-2)*k,y:(e.clientY-r.top-2)*k,k:k};
+  }
+  // Always resamples the original pixels, so dragging back and forth loses nothing.
+  function apply(e){
+    var p=local(e),dx=Math.round((p.x-job.from.x)/S),dy=Math.round((p.y-job.from.y)/S),h=job.h,w0=job.w,h0=job.hh;
+    var x=job.x,y=job.y,W=w0,H=h0,src;
+    if(job.skew){
+      if(h[0]===.5){
+        W=w0+Math.abs(dx);x+=Math.min(0,dx);
+        src=function(i,j){var t=(j+.5)/h0;return [Math.floor(i+.5+Math.min(0,dx)-dx*(h[1]?t:1-t)),j]};
+      }else{
+        H=h0+Math.abs(dy);y+=Math.min(0,dy);
+        src=function(i,j){var t=(i+.5)/w0;return [i,Math.floor(j+.5+Math.min(0,dy)-dy*(h[0]?t:1-t))]};
+      }
+    }else{
+      if(h[0]!==.5)W=Math.max(1,w0+(h[0]?dx:-dx));
+      if(h[1]!==.5)H=Math.max(1,h0+(h[1]?dy:-dy));
+      if(e.shiftKey&&h[0]!==.5&&h[1]!==.5){var k=Math.max(W/w0,H/h0);W=Math.max(1,Math.round(w0*k));H=Math.max(1,Math.round(h0*k))}
+      W=Math.min(W,CW*2);H=Math.min(H,CH*2);
+      if(h[0]===0)x+=w0-W;if(h[1]===0)y+=h0-H;
+      src=function(i,j){return [Math.floor((i+.5)*w0/W),Math.floor((j+.5)*h0/H)]};
+    }
+    var q=document.createElement('canvas');q.width=W;q.height=H;
+    var out=q.getContext('2d').createImageData(W,H),mask=new Uint8Array(W*H);
+    for(var j=0;j<H;j++)for(var i=0;i<W;i++){
+      var s=src(i,j);
+      if(s[0]<0||s[1]<0||s[0]>=w0||s[1]>=h0)continue;
+      var a=(j*W+i)*4,b=(s[1]*w0+s[0])*4;
+      for(var c=0;c<4;c++)out.data[a+c]=job.data[b+c];
+      mask[j*W+i]=job.mask?job.mask[s[1]*w0+s[0]]:1;
+    }
+    q.getContext('2d').putImageData(out,0,0);
+    job.f.pix=q;sel.w=W;sel.h=H;sel.mask=job.mask||job.skew?mask:null;
+    place(job.f,x,y);render();
+  }
+  // Turns the selection around its center. Every angle is sampled from the unrotated pixels,
+  // also on a second drag, so turning it repeatedly loses nothing. No new colors are made.
+  function turn(e){
+    var p=local(e),o=job.turn,d=(Math.atan2(p.y-o.cy*S,p.x-o.cx*S)-job.start)*180/Math.PI;
+    var deg=job.deg0+d;
+    deg=e.shiftKey?Math.round(deg/15)*15:Math.round(deg);
+    deg=((deg%360)+360)%360;
+    var r=deg*Math.PI/180,c=Math.cos(r),s=Math.sin(r),w=o.w,h=o.h;
+    var W=Math.max(1,Math.ceil(Math.abs(w*c)+Math.abs(h*s)-1e-6)),H=Math.max(1,Math.ceil(Math.abs(w*s)+Math.abs(h*c)-1e-6));
+    var q=document.createElement('canvas');q.width=W;q.height=H;
+    var out=q.getContext('2d').createImageData(W,H),mask=new Uint8Array(W*H);
+    for(var y=0;y<H;y++)for(var x=0;x<W;x++){
+      var u=x+.5-W/2,v=y+.5-H/2,X=Math.floor(u*c+v*s+w/2),Y=Math.floor(v*c-u*s+h/2);
+      if(X<0||Y<0||X>=w||Y>=h)continue;
+      var a=(y*W+x)*4,b=(Y*w+X)*4;
+      for(var n=0;n<4;n++)out.data[a+n]=o.data[b+n];
+      mask[y*W+x]=o.data[b+3]?1:0;
+    }
+    q.getContext('2d').putImageData(out,0,0);
+    o.deg=deg;o.pix=q;job.f.pix=q;sel.w=W;sel.h=H;sel.mask=mask;
+    o.x=Math.round(o.cx-W/2);o.y=Math.round(o.cy-H/2);
+    place(job.f,o.x,o.y);render();
+    $('status').textContent='Rotated '+deg+' degrees';
+  }
+  var top_=$('wrap').parentNode;
+  top_.addEventListener('pointerdown',function(e){
+    if(e.button!==0||!shown()||(e.target!==view&&e.target!==$('wrap')))return;
+    var p=local(e),k=knob();
+    if(Math.abs(k.x-p.x)<=11*p.k&&Math.abs(k.y-p.y)<=11*p.k){
+      e.stopImmediatePropagation();e.preventDefault();
+      var fl=lift();
+      // Carry on from the earlier turn if the pixels have not been changed since.
+      var o=fl.turn&&fl.turn.pix===fl.pix?fl.turn:null;
+      if(!o)o=fl.turn={w:sel.w,h:sel.h,cx:sel.x+sel.w/2,cy:sel.y+sel.h/2,deg:0,pix:fl.pix,
+        x:sel.x,y:sel.y,
+        data:fl.pix.getContext('2d').getImageData(0,0,sel.w,sel.h).data};
+      else{o.cx+=sel.x-o.x;o.cy+=sel.y-o.y}  // follow a move, without rounding drift
+      save();
+      job={f:fl,turn:o,deg0:o.deg,start:Math.atan2(p.y-o.cy*S,p.x-o.cx*S)};
+      view.setPointerCapture(e.pointerId);return;
+    }
+    var hit=points().filter(function(q){return Math.abs(q.x-p.x)<=8*p.k&&Math.abs(q.y-p.y)<=8*p.k})[0];
+    if(!hit)return;
+    e.stopImmediatePropagation();e.preventDefault();
+    var f=lift();save();
+    job={f:f,h:hit.h,from:p,x:sel.x,y:sel.y,w:sel.w,hh:sel.h,mask:sel.mask,
+      data:f.pix.getContext('2d').getImageData(0,0,sel.w,sel.h).data,
+      skew:(e.ctrlKey||e.metaKey||skewMode)&&(hit.h[0]===.5||hit.h[1]===.5)};
+    view.setPointerCapture(e.pointerId);apply(e);
+  },true);
+  top_.addEventListener('pointermove',function(e){if(job){e.stopImmediatePropagation();(job.turn?turn:apply)(e)}},true);
+  function end(e){if(job){e.stopImmediatePropagation();job=null;ui()}}
+  top_.addEventListener('pointerup',end,true);top_.addEventListener('pointercancel',end,true);
+
+  var b=document.createElement('button');b.textContent='Skew mode';
+  b.onclick=function(){skewMode=!skewMode;this.className=skewMode?'on':'';tool='Select';ui()};
+  $('flipH').parentNode.appendChild(b);
+  GUIDE[0][1].push(['Stretch and skew','Select an area, then drag a handle. Drag the round knob to rotate; Shift snaps to 15 degrees. Shift on a corner keeps proportions. Ctrl or Cmd on a side handle skews; on touch, use Edit > Skew mode.']);
+})();

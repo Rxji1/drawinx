@@ -1,1 +1,29 @@
-function formDialog(c){document.querySelectorAll("details[open]").forEach(function(e){e.open=!1});var r=document.activeElement,n=document.createElement("dialog"),a={},u=!1,i=null;n.className="dlg"+(c.side?" side":""),n.innerHTML='<h2></h2><p class="msg"></p><div class="fx"></div><p class="err" role="alert"></p><div class="row"><button type="button" class="no">Cancel</button><button type="button" class="ok"></button></div>';var v=n.children[2],d=n.children[3];n.children[0].textContent=c.title,n.children[1].textContent=c.hint||"",n.querySelector(".ok").textContent=c.okText||"OK",c.fields.forEach(function(e){var l=document.createElement("label"),t,s=e.type==="range"||e.type==="number";l.textContent=e.label+" ",e.type==="select"?(t=document.createElement("select"),e.opts.forEach(function(f){t.add(new Option(f[1],f[0]))}),t.value=e.value):(t=document.createElement("input"),t.type=e.type==="check"?"checkbox":e.type,s&&(t.min=e.min,t.max=e.max),e.type==="text"&&(t.maxLength=24),e.type==="check"?t.checked=!!e.value:t.value=e.value),l.appendChild(t),v.appendChild(l),i=i||t;function p(){a[e.k]=e.type==="check"?t.checked:s?+t.value:t.value,e.type==="range"&&(l.dataset.v=t.value)}p(),t.oninput=t.onchange=function(){p(),d.textContent="",c.live&&c.live(a)}});function o(e){if(!u){if(e&&c.check){var l=c.check(a);if(l){d.textContent=l;return}}u=!0,n.close(),n.remove(),r&&r.focus&&r.focus(),e?c.ok(a):c.cancel&&c.cancel(a)}}n.querySelector(".ok").onclick=function(){o(!0)},n.querySelector(".no").onclick=function(){o(!1)},n.addEventListener("cancel",function(e){e.preventDefault(),o(!1)}),n.addEventListener("keydown",function(e){e.key==="Enter"&&e.target.tagName!=="BUTTON"&&(e.preventDefault(),o(!0))}),document.body.appendChild(n),n.showModal(),c.live&&c.live(a),i?i.focus():n.querySelector(".ok").focus()}
+// Generic small form dialog. opts: title, hint, fields[], side, live(p), check(p)->error, ok(p), cancel(p), okText
+function formDialog(o){
+  document.querySelectorAll('details[open]').forEach(function(m){m.open=false});
+  var back=document.activeElement,d=document.createElement('dialog'),p={},done=false,first=null;
+  d.className='dlg'+(o.side?' side':'');
+  d.innerHTML='<h2></h2><p class="msg"></p><div class="fx"></div><p class="err" role="alert"></p><div class="row"><button type="button" class="no">Cancel</button><button type="button" class="ok"></button></div>';
+  var box=d.children[2],err=d.children[3];
+  d.children[0].textContent=o.title;d.children[1].textContent=o.hint||'';
+  d.querySelector('.ok').textContent=o.okText||'OK';
+  o.fields.forEach(function(f){
+    var l=document.createElement('label'),i,num=f.type==='range'||f.type==='number';l.textContent=f.label+' ';
+    if(f.type==='select'){i=document.createElement('select');f.opts.forEach(function(x){i.add(new Option(x[1],x[0]))});i.value=f.value}
+    else{i=document.createElement('input');i.type=f.type==='check'?'checkbox':f.type;if(num){i.min=f.min;i.max=f.max}if(f.type==='text')i.maxLength=24;
+      if(f.type==='check')i.checked=!!f.value;else i.value=f.value}
+    l.appendChild(i);box.appendChild(l);first=first||i;
+    function read(){p[f.k]=f.type==='check'?i.checked:num?+i.value:i.value;if(f.type==='range')l.dataset.v=i.value}
+    read();i.oninput=i.onchange=function(){read();err.textContent='';if(o.live)o.live(p)};
+  });
+  function end(ok){
+    if(done)return;
+    if(ok&&o.check){var m=o.check(p);if(m){err.textContent=m;return}}
+    done=true;d.close();d.remove();if(back&&back.focus)back.focus();
+    if(ok)o.ok(p);else if(o.cancel)o.cancel(p);
+  }
+  d.querySelector('.ok').onclick=function(){end(true)};d.querySelector('.no').onclick=function(){end(false)};
+  d.addEventListener('cancel',function(e){e.preventDefault();end(false)});
+  d.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.tagName!=='BUTTON'){e.preventDefault();end(true)}});
+  document.body.appendChild(d);d.showModal();if(o.live)o.live(p);if(first)first.focus();else d.querySelector('.ok').focus();
+}

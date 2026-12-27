@@ -1,1 +1,59 @@
-function holdOf(e){return Math.max.apply(null,e.map(function(t){return t.hold||0}))||1}function setHold(e,t){e.forEach(function(n){n.hold=t})}$("hold").onchange=function(){save(),setHold(frames[cur],+this.value),autosave()},$("newP").onclick=function(){dlg({title:"Start a new project?",text:"The canvas will be cleared. Undo can bring the old art back.",ok:"Start new",danger:!0},function(){stop(),save(),sel=null,layers=[{name:"Layer 1",show:!0}],tags=[],slices=[],frames=[[blank()]],cur=layer=0,ui()})},$("delC").onclick=function(){var e=mine.indexOf(color);if(e<0){$("status").textContent="Pick one of your saved colors first";return}mine.splice(e,1),document.querySelector('.sw[title="'+color+'"]').remove();try{localStorage.setItem("pixel-pal",JSON.stringify(mine))}catch{}};var replacing=!1;$("rep").onclick=function(){replacing=!replacing,this.className=replacing?"on":"",$("status").textContent=replacing?"Choose the new color, then tap the pixel color to replace":""},$("wrap").addEventListener("pointerdown",function(e){if(!(!replacing||e.target!==view||timer)){e.stopPropagation();var t=pos(e),n=cel().getImageData(t.x,t.y,1,1).data;if(n[3]){save(),sel=null;var o=[1,3,5].map(function(r){return parseInt(color.slice(r,r+2),16)});frames.forEach(function(r){r.forEach(function(i){for(var l=i.getContext("2d"),s=l.getImageData(0,0,CW,CH),c=s.data,a=0;a<c.length;a+=4)c[a+3]&&c[a]===n[0]&&c[a+1]===n[1]&&c[a+2]===n[2]&&(c[a]=o[0],c[a+1]=o[1],c[a+2]=o[2]);l.putImageData(s,0,0)})}),$("rep").click(),ui()}}},!0),$("impS").onclick=function(){$("sheetF").click()},$("sheetF").onchange=function(){var e=this.files[0];if(this.value="",!!e){var t=new Image;t.onload=function(){var n=t.height,o=t.width/n;if(URL.revokeObjectURL(t.src),o%1||o>256){$("status").textContent="Sheet must be one row of square frames";return}stop(),save(),sel=null;for(var r=0;r<o;r++){var i=layers.map(function(){return blank()}),l=i[layer].getContext("2d");l.imageSmoothingEnabled=!1,l.drawImage(t,r*n,0,n,n,0,0,Math.min(CW,CH),Math.min(CW,CH)),frames.push(i)}cur=frames.length-o,ui()},t.src=URL.createObjectURL(e)}};var pinch=0;function gap(e){return Math.hypot(e[0].clientX-e[1].clientX,e[0].clientY-e[1].clientY)}$("wrap").addEventListener("touchstart",function(e){e.touches.length===2&&(pinch=gap(e.touches),grab=null,start&&(start=null,tool!=="Select"&&step(undo,redo)))},{passive:!0}),$("wrap").addEventListener("touchmove",function(e){if(!(e.touches.length!==2||!pinch)){e.preventDefault();var t=gap(e.touches),n=e.touches;(t>pinch*1.4||t<pinch/1.4)&&(setZoom(t>pinch?zoom*2:zoom/2,(n[0].clientX+n[1].clientX)/2,(n[0].clientY+n[1].clientY)/2),pinch=t)}},{passive:!1});
+function holdOf(f){return Math.max.apply(null,f.map(function(c){return c.hold||0}))||1}
+function setHold(f,h){f.forEach(function(c){c.hold=h})}
+$('hold').onchange=function(){save();setHold(frames[cur],+this.value);autosave()};
+$('newP').onclick=function(){
+  dlg({title:'Start a new project?',text:'The canvas will be cleared. Undo can bring the old art back.',ok:'Start new',danger:true},function(){
+    stop();save();sel=null;layers=[{name:'Layer 1',show:true}];tags=[];slices=[];frames=[[blank()]];cur=layer=0;ui();
+  });
+};
+$('delC').onclick=function(){
+  var i=mine.indexOf(color);
+  if(i<0){$('status').textContent='Pick one of your saved colors first';return}
+  mine.splice(i,1);document.querySelector('.sw[title="'+color+'"]').remove();
+  try{localStorage.setItem('pixel-pal',JSON.stringify(mine))}catch(e){}
+};
+var replacing=false;
+$('rep').onclick=function(){replacing=!replacing;this.className=replacing?'on':'';$('status').textContent=replacing?'Choose the new color, then tap the pixel color to replace':''};
+$('wrap').addEventListener('pointerdown',function(e){
+  if(!replacing||e.target!==view||timer)return;
+  e.stopPropagation();
+  var p=pos(e),old=cel().getImageData(p.x,p.y,1,1).data;
+  if(!old[3])return;
+  save();sel=null;
+  var to=[1,3,5].map(function(i){return parseInt(color.slice(i,i+2),16)});
+  frames.forEach(function(f){f.forEach(function(c){
+    var x=c.getContext('2d'),img=x.getImageData(0,0,CW,CH),d=img.data;
+    for(var i=0;i<d.length;i+=4)if(d[i+3]&&d[i]===old[0]&&d[i+1]===old[1]&&d[i+2]===old[2]){d[i]=to[0];d[i+1]=to[1];d[i+2]=to[2]}
+    x.putImageData(img,0,0);
+  })});
+  $('rep').click();ui();
+},true);
+$('impS').onclick=function(){$('sheetF').click()};
+$('sheetF').onchange=function(){
+  var f=this.files[0];this.value='';if(!f)return;
+  var img=new Image();
+  img.onload=function(){
+    var t=img.height,count=img.width/t;URL.revokeObjectURL(img.src);
+    if(count%1||count>256){$('status').textContent='Sheet must be one row of square frames';return}
+    stop();save();sel=null;
+    for(var i=0;i<count;i++){
+      var fr=layers.map(function(){return blank()}),x=fr[layer].getContext('2d');
+      x.imageSmoothingEnabled=false;x.drawImage(img,i*t,0,t,t,0,0,Math.min(CW,CH),Math.min(CW,CH));frames.push(fr);
+    }
+    cur=frames.length-count;ui();
+  };
+  img.src=URL.createObjectURL(f);
+};
+var pinch=0;
+function gap(t){return Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY)}
+$('wrap').addEventListener('touchstart',function(e){
+  if(e.touches.length!==2)return;
+  pinch=gap(e.touches);grab=null;
+  if(start){start=null;if(tool!=='Select')step(undo,redo)}
+},{passive:true});
+$('wrap').addEventListener('touchmove',function(e){
+  if(e.touches.length!==2||!pinch)return;
+  e.preventDefault();
+  var d=gap(e.touches),t=e.touches;
+  if(d>pinch*1.4||d<pinch/1.4){setZoom(d>pinch?zoom*2:zoom/2,(t[0].clientX+t[1].clientX)/2,(t[0].clientY+t[1].clientY)/2);pinch=d}
+},{passive:false});

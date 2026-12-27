@@ -1,1 +1,22 @@
-(function(){var e=!1,t=document.createElement("button");try{e=localStorage.getItem("pixel-nocol")==="1"}catch{}var a="########/#.#....#/###....#/#.#....#/###....#/#.#....#/###....#/########";t.id="colbar",t.type="button",$("zin").parentNode.insertBefore(t,$("zin").nextSibling),ACT.colbar=["",a];function n(){document.body.classList.toggle("nocol",e),t.className=e?"":"on",t.setAttribute("aria-pressed",!e),ACT.colbar[0]=(e?"Show":"Hide")+" color panel (K)",paintBar(),fit()}t.onclick=function(){e=!e;try{localStorage.setItem("pixel-nocol",e?"1":"0")}catch{}n()},document.addEventListener("keydown",function(o){o.key.toLowerCase()!=="k"||o.ctrlKey||o.metaKey||o.altKey||/^(SELECT|INPUT|TEXTAREA)$/.test(o.target.tagName)||document.querySelector("dialog[open]")||t.click()}),GUIDE[0][1].push(["Hide the color panel","The panel button beside zoom in the top bar, or press K."]),n()})();
+// Show or hide the color sidebar (palette and picker). Remembered between visits.
+(function(){
+  var hidden=false,b=document.createElement('button');
+  try{hidden=localStorage.getItem('pixel-nocol')==='1'}catch(e){}
+  var art='########/#.#....#/###....#/#.#....#/###....#/#.#....#/###....#/########';
+  b.id='colbar';b.type='button';
+  $('zin').parentNode.insertBefore(b,$('zin').nextSibling);
+  ACT.colbar=['',art];
+  function apply(){
+    document.body.classList.toggle('nocol',hidden);
+    b.className=hidden?'':'on';b.setAttribute('aria-pressed',!hidden);
+    ACT.colbar[0]=(hidden?'Show':'Hide')+' color panel (K)';
+    paintBar();fit();
+  }
+  b.onclick=function(){hidden=!hidden;try{localStorage.setItem('pixel-nocol',hidden?'1':'0')}catch(e){}apply()};
+  document.addEventListener('keydown',function(e){
+    if(e.key.toLowerCase()!=='k'||e.ctrlKey||e.metaKey||e.altKey||/^(SELECT|INPUT|TEXTAREA)$/.test(e.target.tagName)||document.querySelector('dialog[open]'))return;
+    b.click();
+  });
+  GUIDE[0][1].push(['Hide the color panel','The panel button beside zoom in the top bar, or press K.']);
+  apply();
+})();

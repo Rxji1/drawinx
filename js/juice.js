@@ -1,1 +1,54 @@
-(function(){var l=!0,r=[],o=null,v=0,u=!1,w=220;try{var g=localStorage.getItem("pixel-juice");l=g?g==="1":!matchMedia("(prefers-reduced-motion: reduce)").matches}catch{}var e=document.createElement("canvas"),a=e.getContext("2d");e.id="juice",e.style.cssText="position:fixed;pointer-events:none;z-index:1;display:none",document.body.appendChild(e);function c(){v||(v=requestAnimationFrame(y))}function y(t){if(v=0,r=r.filter(function(i){return t-i.t<w}),!l||timer||!r.length&&!o){e.style.display="none";return}var n=view.getBoundingClientRect(),d=$("wrap").getBoundingClientRect();if((e.width!==view.width||e.height!==view.height)&&(e.width=view.width,e.height=view.height),e.style.cssText+=";display:block;left:"+(n.left+2)+"px;top:"+(n.top+2)+"px;width:"+(n.width-4)+"px;height:"+(n.height-4)+"px",e.style.clipPath="inset("+Math.max(0,d.top-n.top-2)+"px "+Math.max(0,n.right-2-d.right)+"px "+Math.max(0,n.bottom-2-d.bottom)+"px "+Math.max(0,d.left-n.left-2)+"px)",a.clearRect(0,0,e.width,e.height),o){var h=+$("brush").value,p=h>>1,x=mirrorAll(o.x-p+h-1,o.y-p+h-1);a.globalAlpha=.5,a.fillStyle=color,mirrorAll(o.x-p,o.y-p).forEach(function(i,s){a.fillRect(Math.min(i[0],x[s][0])*S,Math.min(i[1],x[s][1])*S,h*S,h*S)})}r.forEach(function(i){var s=Math.max(0,(t-i.t)/w),m=Math.sin(s*Math.PI)*S*.35;a.globalAlpha=(1-s)*.85,a.fillStyle=i.erase?"#ffffff":i.color,a.fillRect(i.x*S-m,i.y*S-m,S+m*2,S+m*2)}),a.globalAlpha=1,r.length&&c()}var E=plot;plot=function(t,n){E(t,n),!(!l||!u||t<0||n<0||t>=CW||n>=CH)&&(r.push({x:t,y:n,t:performance.now(),color,erase:tool==="Eraser"}),r.length>150&&r.shift(),c())},view.addEventListener("pointerdown",function(){u=!0},!0),window.addEventListener("pointerup",function(){u=!1}),window.addEventListener("pointercancel",function(){u=!1}),view.addEventListener("pointermove",function(t){o=tool==="Pencil"&&!t.buttons&&t.pointerType!=="touch"?pos(t):null,c()}),view.addEventListener("pointerdown",function(){o=null,c()}),view.addEventListener("pointerleave",function(){o=null,c()});var f=document.createElement("button");f.textContent="Brush effects",f.className=l?"on":"",f.onclick=function(){l=!l,this.className=l?"on":"";try{localStorage.setItem("pixel-juice",l?"1":"0")}catch{}c()},$("pp").parentNode.appendChild(f),GUIDE[0][1].push(["Brush effects","Draw menu. Pixels pop as you paint and the cursor previews your color. They never change the art."])})();
+// Brush effects: new pixels pop and fade, and the cursor previews the color. Drawn on an overlay, so the art is never touched.
+(function(){
+  var on=true,pops=[],ghost=null,queued=0,drawing=false,LIFE=220;
+  try{var saved=localStorage.getItem('pixel-juice');on=saved?saved==='1':!matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
+  var fx=document.createElement('canvas'),x=fx.getContext('2d');
+  fx.id='juice';fx.style.cssText='position:fixed;pointer-events:none;z-index:1;display:none';
+  document.body.appendChild(fx);
+
+  function wake(){if(!queued)queued=requestAnimationFrame(frame)}
+  function frame(now){
+    queued=0;
+    pops=pops.filter(function(p){return now-p.t<LIFE});
+    if(!on||timer||(!pops.length&&!ghost)){fx.style.display='none';return}
+    var r=view.getBoundingClientRect(),w=$('wrap').getBoundingClientRect();
+    if(fx.width!==view.width||fx.height!==view.height){fx.width=view.width;fx.height=view.height}
+    fx.style.cssText+=';display:block;left:'+(r.left+2)+'px;top:'+(r.top+2)+'px;width:'+(r.width-4)+'px;height:'+(r.height-4)+'px';
+    // Keep the overlay inside the visible canvas area when zoomed and scrolled.
+    fx.style.clipPath='inset('+Math.max(0,w.top-r.top-2)+'px '+Math.max(0,r.right-2-w.right)+'px '+Math.max(0,r.bottom-2-w.bottom)+'px '+Math.max(0,w.left-r.left-2)+'px)';
+    x.clearRect(0,0,fx.width,fx.height);
+    if(ghost){
+      var n=+$('brush').value,o=n>>1,far=mirrorAll(ghost.x-o+n-1,ghost.y-o+n-1);
+      x.globalAlpha=.5;x.fillStyle=color;
+      mirrorAll(ghost.x-o,ghost.y-o).forEach(function(q,k){x.fillRect(Math.min(q[0],far[k][0])*S,Math.min(q[1],far[k][1])*S,n*S,n*S)});
+    }
+    pops.forEach(function(p){
+      var k=Math.max(0,(now-p.t)/LIFE),grow=Math.sin(k*Math.PI)*S*.35;
+      x.globalAlpha=(1-k)*.85;x.fillStyle=p.erase?'#ffffff':p.color;
+      x.fillRect(p.x*S-grow,p.y*S-grow,S+grow*2,S+grow*2);
+    });
+    x.globalAlpha=1;
+    if(pops.length)wake();
+  }
+
+  var plot_=plot;
+  plot=function(px,py){
+    plot_(px,py);
+    if(!on||!drawing||px<0||py<0||px>=CW||py>=CH)return;
+    pops.push({x:px,y:py,t:performance.now(),color:color,erase:tool==='Eraser'});
+    if(pops.length>150)pops.shift();
+    wake();
+  };
+  // Capture runs before the stroke's first dot.
+  view.addEventListener('pointerdown',function(){drawing=true},true);
+  window.addEventListener('pointerup',function(){drawing=false});
+  window.addEventListener('pointercancel',function(){drawing=false});
+  view.addEventListener('pointermove',function(e){ghost=tool==='Pencil'&&!e.buttons&&e.pointerType!=='touch'?pos(e):null;wake()});
+  view.addEventListener('pointerdown',function(){ghost=null;wake()});
+  view.addEventListener('pointerleave',function(){ghost=null;wake()});
+
+  var b=document.createElement('button');b.textContent='Brush effects';b.className=on?'on':'';
+  b.onclick=function(){on=!on;this.className=on?'on':'';try{localStorage.setItem('pixel-juice',on?'1':'0')}catch(e){}wake()};
+  $('pp').parentNode.appendChild(b);
+  GUIDE[0][1].push(['Brush effects','Draw menu. Pixels pop as you paint and the cursor previews your color. They never change the art.']);
+})();

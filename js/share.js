@@ -1,1 +1,400 @@
-(function(){var Je="https://cdn.jsdelivr.net/npm/peerjs@1.3.2/dist/peerjs.min.js",Ze=[{urls:"stun:stun.l.google.com:19302"}];function Ce(r){return new Peer(r,{config:{iceServers:Ze,sdpSemantics:"unified-plan"}})}var ke="pxed-",b=null,g=[],I="",Se=null,Y=!1,oe=null,X="pixel-live",K="pixel-retry",Ee=0,Le=0;function S(r,i){try{return i===null?sessionStorage.removeItem(r):i!==void 0&&sessionStorage.setItem(r,i),sessionStorage.getItem(r)}catch{return null}}function J(r){$("status").textContent=r}function f(r,i,o){var a=document.createElement(r);return o&&(a.textContent=o),i.appendChild(a),a}function Ie(r,i){if(window.Peer)return r();var o=f("script",document.head);o.src=Je,o.onload=r,o.onerror=function(){o.remove(),i()}}var W=null,ae=document.createElement("canvas"),Z=null;function Te(r,i,o,a){return ae.width=o,ae.height=a,ae.getContext("2d").drawImage(W,r,i,o,a,0,0,o,a),{w:W.width,h:W.height,x:r,y:i,url:ae.toDataURL()}}function Ge(){g.slice().forEach(function(r){var i=r.peerConnection,o=i&&i.iceConnectionState;if(o!=="disconnected"&&o!=="failed"&&o!=="closed"){r.lost=0;return}r.lost?Date.now()-r.lost>6e3&&r.close():r.lost=Date.now()})}var le=0,ue="";function Qe(r){if(g.length){if(r.type==="pointerleave"||r.type==="pointercancel"||r.type==="pointerup"&&r.pointerType==="touch"){le=0;return}var i=pos(r),o=tool==="Pencil"||tool==="Eraser"?+$("brush").value:1,a=color;if(tool==="Picker"&&i.x>=0&&i.y>=0&&i.x<CW&&i.y<CH){var u=cel().getImageData(i.x,i.y,1,1).data;u[3]&&(a="#"+[0,1,2].map(function(h){return(256+u[h]).toString(16).slice(1)}).join(""))}le=[i.x-(o>>1),i.y-(o>>1),o,a]}}["pointermove","pointerdown","pointerup","pointerleave","pointercancel"].forEach(function(r){view.addEventListener(r,Qe,!0)});function _e(){var r=le&&le.slice(0,4).concat(tool),i=JSON.stringify(r);i!==ue&&(ue=i,g.forEach(function(o){var a=o.dataChannel;(!a||a.bufferedAmount<=65536)&&o.send({at:r})}))}var de="";function Ye(){var r=0,i=!timer&&sel,o=window.lassoPath&&lassoPath();i&&(r=[i.x,i.y,i.w,i.h,i.mask?Array.prototype.map.call(i.mask,function(h){return h?1:0}).join(""):0,tool==="Select"&&(i.w>1||i.h>1)?1:0]);var a={s:r,l:o?o.map(function(h){return[h.x,h.y]}):0,x:!timer&&mirror?(CW+axis.x)/2:-1,y:!timer&&window.sym&&sym()?(CH+axis.y)/2:-1},u=JSON.stringify(a);u!==de&&(de=u,g.forEach(function(h){h.send({ui:a})}))}var he=0;window.shareSoon=function(){he||(he=setTimeout(function(){he=0,I&&Ne()},0))};var Re=0;function Xe(){var r=$("stage"),i=0;if(r){if(Date.now()-Re<100)return;Re=Date.now()}g.forEach(function(o){if(!(o.editor||!o.open||!r&&!o.pg)){var a=o.dataChannel;r&&a&&a.bufferedAmount>65536||(r&&!i&&(i=r.toDataURL()),o.pg=!!r,o.send({pg:i}))}})}function Ne(){if(Ge(),_e(),Ye(),!!g.length){Date.now()-Le>2e3&&(Le=Date.now(),g.forEach(function(p){p.open&&p.send({ping:1})})),Xe(),(!W||W.width!==CW||W.height!==CH)&&(W=blank(CW,CH),Z=null);var r=W.getContext("2d");r.clearRect(0,0,CW,CH),paint(r,timer?shown:cur,1);var i=new Uint32Array(r.getImageData(0,0,CW,CH).data.buffer),o=CW,a=CH,u=-1,h=-1,v,C,N;for(v=0;v<i.length;v++)(!Z||i[v]!==Z[v])&&(C=v%CW,N=(v-C)/CW,C<o&&(o=C),C>u&&(u=C),N<a&&(a=N),N>h&&(h=N));var z=!Z,E=u<0?null:Te(o,a,u-o+1,h-a+1),m=null;Z=i,E&&timer&&(E.play=!0),g.forEach(function(p){if(!p.editor){var O=p.dataChannel;if(O&&O.bufferedAmount>65536){p.stale=!0;return}p.stale||z?(p.stale=!1,p.send(m||(m=Te(0,0,CW,CH)))):E&&p.send(E)}})}}function ve(){oe&&(oe.textContent="Viewers: "+g.length)}function pe(r){r||S(X,null),r||g.forEach(function(o){o.open&&o.send({bye:1})}),Voice.end(),Collab.end(),clearInterval(Se);var i=b;i&&setTimeout(function(){i.destroy()},300),b=null,g=[],I="",Z=null,Y=!1,$("share").className="",J("Sharing stopped")}function Me(){var r=f("dialog",document.body),i=document.activeElement;r.className="dlg",f("h2",r,"Live share"),f("p",r,"Anyone with this link can watch and ask to edit. Keep this tab open.");var o=f("input",r);o.readOnly=!0,o.value=I,o.style.width="100%",oe=f("p",r),ve();var a=f("div",r);a.className="row";function u(){oe=null,r.close(),r.remove(),i&&i.focus&&i.focus()}f("button",a,"Copy link").onclick=function(){var h=this;o.select();function v(){h.textContent="Copied"}function C(){document.execCommand("copy")&&v()}navigator.clipboard?navigator.clipboard.writeText(I).then(v,C):C()},f("button",a,"Stop sharing").onclick=function(){u(),pe()},f("button",a,"Close").onclick=u,r.addEventListener("cancel",function(h){h.preventDefault(),u()}),r.showModal(),o.select()}function et(){if(I)return Me();if(!Y){if(!/^https?:$/.test(location.protocol))return J("Live share needs the online version");Ae("")}}function Ae(r){var i="";try{i=localStorage.getItem("pixel-share-name")||""}catch{}formDialog({title:"Live share",hint:r||"Name your link, or leave it blank for a random one. Anyone who guesses the name can watch.",okText:"Start sharing",fields:[{k:"n",label:"Link name",type:"text",value:i}],check:function(o){return/^$|^[a-z0-9]([a-z0-9-]{1,22})[a-z0-9]$/i.test(o.n.trim())?"":"Use 3 to 24 letters, numbers or hyphens, starting and ending with a letter or number."},ok:function(o){var a=o.n.trim().toLowerCase();try{localStorage.setItem("pixel-share-name",a)}catch{}ge(a||Math.random().toString(36).slice(2,10))}})}function ge(r,i){if(Y||I)return;Y=!0,J("Starting live share...");function o(){if(pe(i),i&&Ee-- >0){J("Restarting live share..."),setTimeout(ge,3e3,r,!0);return}S(X,null),J("Live share could not connect")}Ie(function(){try{b=Ce(ke+r)}catch{return o()}b.on("open",function(){I||(I=location.href.split("#")[0]+"#view="+r,Y=!1,$("share").className="on",Se=setInterval(Ne,40),J("Sharing"),S(X,r),i||Me())}),b.on("connection",function(a){a.on("open",function(){Voice.host(b,a),Collab.host(a),a.stale=!0,g.push(a),de=ue="",ve()});function u(){g=g.filter(function(h){return h!==a}),ve()}a.on("close",u),a.on("error",u),a.on("data",function(h){h&&h.voice==="bye"&&a.close()})}),b.on("disconnected",function(){b&&!b.destroyed&&I&&b.reconnect()}),b.on("error",function(a){I||(a&&a.type==="unavailable-id"&&!i?(pe(),Ae("That name is in use. Pick another, or wait a minute and try again.")):o())})},o)}if(window.addEventListener("pagehide",function(){b&&b.destroy()}),!/^#view=/.test(location.hash)&&S(X)){var De=function(){Ee=30,ge(S(X),!0)};window.whenLoaded?whenLoaded(De):setTimeout(De,0)}function tt(r){var i=f("div",document.body);i.className="vw";var o=f("header",i),a=f("p",o);f("i",a);var u=f("span",a,"Connecting...");u.setAttribute("role","status");var h=f("small",a,r+" \xB7 view only"),v;function C(){v&&v.open&&v.send({voice:"bye"})}window.addEventListener("pagehide",C);var N=f("button",o);o.insertBefore(N,a),N.onclick=function(){S(K,null),C(),setTimeout(function(){location.href=location.href.split("#")[0]},200)},window.draw(N,"...#..../..##..../.#######/########/.#######/..##..../...#..../........","Leave");var z=f("div",i);z.className="stage";var E=f("div",z);E.className="card";var m=f("canvas",E),p=f("p",E,"Waiting for the host\u2019s drawing.");m.setAttribute("aria-label","Shared sprite");var O=[];function We(){var n=O[0],t=new Image;t.onload=function(){var e=m.width===n.w&&m.height===n.h;e||(m.width=n.w,m.height=n.h,D.width=n.w*8,D.height=n.h*8,F=[]);var l=m.getContext("2d"),c=e&&!n.play&&!nt&&l.getImageData(n.x,n.y,t.width,t.height).data;l.clearRect(n.x,n.y,t.width,t.height),l.drawImage(t,n.x,n.y),c&&(t.width<n.w||t.height<n.h)&&(n.pw=t.width,rt(n,c,l.getImageData(n.x,n.y,t.width,t.height).data)),He()},t.onerror=He,t.src=n.url}function He(){O.shift(),O.length&&We()}m.hidden=!0;var ee=f("button",E,"Retry");ee.hidden=!0,ee.onclick=function(){location.reload()};var H=f("footer",i);H.className="dock",H.hidden=!0;var me=f("div",H);me.className="px pill vzoom";var x=0,M=0,te=0,L=1,fe=0,A=f("div",E),D=f("canvas",A),F=[],ce=0,nt=matchMedia("(prefers-reduced-motion: reduce)").matches;A.className="shot",A.insertBefore(m,D),D.className="fx";var T=f("b",A),j=0;T.className="mark",T.hidden=!0;var Q=f("canvas",T),Fe="";Q.width=Q.height=26;function it(n){if(n===Fe||!ICONS.hasOwnProperty(n))return;Fe=n;var t=Q.getContext("2d"),e=ICONS[n].split("/"),l={Pencil:[1,22],Eraser:[4,22],Fill:[23,17],Picker:[1,22]}[n];function c(s,y,k){t.fillStyle=k,e.forEach(function(V,R){for(var d=0;d<8;d++)V[d]==="#"&&t.fillRect(1+s+d*3,1+y+R*3,3,3)})}t.clearRect(0,0,26,26),[[-1,0],[1,0],[0,-1],[0,1],[-1,-1],[1,1],[-1,1],[1,-1]].forEach(function(s){c(s[0],s[1],"#fff")}),c(0,0,"#000"),Q.style.left=l?"calc(50% - "+l[0]+"px)":"100%",Q.style.top=l?"calc(50% - "+l[1]+"px)":"100%",Q.title=n}function $e(){T.hidden=!j||!x,!T.hidden&&(T.style.left=j[0]*L+"px",T.style.top=j[1]*L+"px",T.style.width=T.style.height=j[2]*L+"px",T.style.background=j[3],it(String(j[4])))}var w=f("canvas",A),P=null;w.className="fx";function qe(){var n=w.getContext("2d"),t=8;if((w.width!==x*t||w.height!==M*t)&&(w.width=x*t,w.height=M*t),n.clearRect(0,0,w.width,w.height),!(!P||!x)){var e=P.s;if(e&&e[2]>0&&e[3]>0&&e[2]<=256&&e[3]<=256){for(var l=typeof e[4]=="string"?e[4]:0,c=function(d,_){return d>=0&&_>=0&&d<e[2]&&_<e[3]&&(!l||l[_*e[2]+d]==="1")},s=0;s<e[3];s++)for(var y=0;y<e[2];y++)if(c(y,s)){var k=(e[0]+y)*t,V=(e[1]+s)*t;l&&(n.fillStyle="rgba(255,255,255,.28)",n.fillRect(k,V,t,t)),[[!c(y,s-1),k,V,t,0],[!c(y,s+1),k,V+t-2,t,0],[!c(y-1,s),k,V,0,t],[!c(y+1,s),k+t-2,V,0,t]].forEach(function(d){d[0]&&(n.fillStyle="#fff",n.fillRect(d[1],d[2],d[3]||2,d[4]||2),n.fillStyle="#000",n.fillRect(d[1],d[2],d[3]/2||2,d[4]/2||2))})}e[5]&&[[0,0],[.5,0],[1,0],[0,.5],[1,.5],[0,1],[.5,1],[1,1]].forEach(function(d){var _=Math.max(4,Math.min(w.width-4,(e[0]+e[2]*d[0])*t)),Ke=Math.max(4,Math.min(w.height-4,(e[1]+e[3]*d[1])*t));n.fillStyle="#000",n.fillRect(_-4,Ke-4,8,8),n.fillStyle="#fff",n.fillRect(_-2,Ke-2,4,4)})}n.fillStyle="rgba(255,255,255,.6)",Array.isArray(P.l)&&P.l.forEach(function(d){n.fillRect(d[0]*t,d[1]*t,t,t)}),n.fillStyle="#ff004d";var R;if(P.x>=0)for(R=0;R<w.height;R+=8)n.fillRect(P.x*t-1,R,2,5);if(P.y>=0)for(R=0;R<w.width;R+=8)n.fillRect(R,P.y*t-1,5,2)}}function ze(n){ce=0,F=F.filter(function(l){return n-l.t<220});var t=D.getContext("2d"),e=8;t.clearRect(0,0,D.width,D.height),F.forEach(function(l){var c=Math.max(0,(n-l.t)/220),s=Math.sin(c*Math.PI)*e*.35;t.globalAlpha=(1-c)*.85,t.fillStyle=l.c,t.fillRect(l.x*e-s,l.y*e-s,e+s*2,e+s*2),t.globalAlpha=(1-c)*.7,t.fillStyle="#fff",t.fillRect(l.x*e+e*.2,l.y*e+e*.2,e*.25,e*.25)}),F.length&&(ce=requestAnimationFrame(ze))}function rt(n,t,e){var l=[],c,s;for(c=0;c<e.length;c+=4){for(s=0;s<4&&t[c+s]===e[c+s];s++);s<4&&l.push(c/4)}l.length>150||(l.forEach(function(y){var k=y*4;F.push({x:n.x+y%n.pw,y:n.y+Math.floor(y/n.pw),t:performance.now(),c:e[k+3]?"rgb("+e[k]+","+e[k+1]+","+e[k+2]+")":"#fff"})}),F=F.slice(-150),ce||(ce=requestAnimationFrame(ze)))}function ot(){var n=getComputedStyle(z),t=Math.min((z.clientWidth-28)/x,(z.clientHeight-parseFloat(n.paddingTop)-parseFloat(n.paddingBottom)-8)/M);return t>=1?Math.floor(t):Math.max(t,.1)}function B(){x&&(L=te||ot(),m.style.width=D.style.width=x*L+"px",m.style.height=D.style.height=M*L+"px",w.style.width=x*L+"px",w.style.height=M*L+"px",qe(),$e(),Oe.textContent=Math.round(L*10)/10+"x",at.className=te?"":"on")}function se(n){x&&(te=Math.max(1,Math.min(64,n>0?Math.floor(L)+1:Math.ceil(L)-1)),B())}function we(n,t,e){var l=f("button",me,n);return l.setAttribute("aria-label",t),l.onclick=e,l}we("-","Zoom out",function(){se(-1)});var Oe=f("span",me);Oe.className="zoom",we("+","Zoom in",function(){se(1)});var at=we("Fit","Fit to screen",function(){te=0,B()});function je(n,t,e){var l=f("button",o);return l.onclick=e,window.draw(l,n,t),l}je("########/#..#####/#..#####/#..#####/#..#####/#..#####/#..#####/########","Change backdrop",function(){i.classList.remove("bg"+fe),fe=(fe+1)%3,i.classList.add("bg"+fe)}),i.requestFullscreen&&je("###..###/#......#/#......#/......../......../#......#/#......#/###..###","Toggle full screen",function(){document.fullscreenElement?document.exitFullscreen():i.requestFullscreen()}),window.addEventListener("resize",B),["keydown","keyup","paste"].forEach(function(n){window.addEventListener(n,function(t){window.guestEditing||(t.stopImmediatePropagation(),!(n!=="keydown"||t.ctrlKey||t.metaKey)&&(t.key==="+"||t.key==="="?se(1):t.key==="-"?se(-1):t.key==="0"&&(te=0,B())))},!0)});var U=f("img",E);U.className="game",U.alt="Playground test",U.hidden=!0;var ne=!1,q=!1,ye="library",be=0,Be=!1,xe=0;function lt(){be=Date.now(),!(!q||Be)&&(clearTimeout(xe),q=!1,S(K,20),A.hidden=!1,H.hidden=!1,p.hidden=!0,ee.hidden=!0,i.classList.remove("off"),i.classList.add("live"),u.textContent="Live, "+x+" \xD7 "+M,B())}setInterval(function(){!be||q||Date.now()-be<8e3||(window.guestEditing?location.reload():ie("Host not active","The host closed the app or lost the connection."))},1e3);var ft={library:"The sharing library did not load. Check your internet, then retry.",server:"Could not reach the sharing server. Check your internet, then retry.",host:"The host did not connect. Ask them to keep the editor open on screen. If it is, the network may be blocking a direct connection: try another Wi-Fi."};function ie(n,t){if(!q){q=!0,clearTimeout(Ve),i.classList.remove("live"),i.classList.add("off"),A.hidden=!0,U.hidden=!0,H.hidden=!0,u.textContent=n,p.textContent=t,p.hidden=!1,ee.hidden=!1,B();var e=+S(K);e>0&&(S(K,e-1),u.textContent="Reconnecting...",xe=setTimeout(function(){location.reload()},4e3))}}function Ue(){ie("Disconnected","The host may have stopped sharing.")}function re(n){if(n&&n.type==="peer-unavailable")return ie("Link not active","Ask the host for a new link.");ie("Could not connect",ft[ye])}var Ve=setTimeout(re,2e4);Ie(function(){if(!q){ye="server";var n;try{n=Ce(void 0)}catch{return re()}n.on("error",function(t){ne||re(t)}),n.on("open",function(){if(!(ne||q)){ye="host";var t=n.connect(ke+r,{reliable:!0});v=t,t.on("open",function(){Voice.guest(n,t,H),Collab.guest(t,H,i,function(e){h.textContent=r+" \xB7 "+e})}),t.on("data",function(e){if(e&&e.ping)return lt();if(e&&e.bye)return Be=!0,S(K,null),window.guestEditing?location.reload():ie("Host left","The host stopped sharing.");if(e&&e.pg!==void 0){var l=typeof e.pg=="string"&&e.pg.indexOf("data:image/png;base64,")===0;l&&(U.src=e.pg),U.hidden=!l,A.hidden=l;return}if(e&&e.ui)return P=e.ui,qe();if(e&&e.at!==void 0){var c=e.at;return j=c&&typeof c[0]=="number"&&typeof c[1]=="number"&&c[2]>=1&&c[2]<=128&&/^#[0-9a-f]{3,8}$/i.test(c[3])?c:0,$e()}if(!(!e||typeof e.url!="string"||e.url.indexOf("data:image/png;base64,")!==0||!(e.w>=1&&e.w<=512&&e.h>=1&&e.h<=512))){ne||S(K,20),ne=!0,q=!1,A.hidden=!U.hidden,clearTimeout(xe),clearTimeout(Ve);var s=x!==e.w||M!==e.h;x=e.w,M=e.h,m.hidden=!1,O.push(e)===1&&We(),p.hidden=!0,ee.hidden=!0,H.hidden=!1,i.classList.remove("off"),i.classList.add("live"),(s||u.textContent.indexOf("Live"))&&(u.textContent="Live, "+x+" \xD7 "+M,B())}}),t.on("close",Ue),t.on("error",function(){ne?Ue():re()})}})}},re)}var G=document.createElement("button");G.id="share",G.textContent="Share",G.title="Live share: let others watch",G.style.cssText="width:auto;padding:0 10px",G.onclick=et,document.querySelector("#top .bar").insertBefore(G,$("status")),GUIDE[1][1].push(["Share","Makes a link, with a name you can choose, that lets others watch your current frame live. They only watch unless you allow them to edit your sprite with the full editor. Approved viewers can join voice chat. Needs the online version."]);var Pe=/^#view=([\w-]+)$/.exec(location.hash);Pe&&tt(Pe[1]),window.addEventListener("hashchange",function(){/^#view=/.test(location.hash)&&location.reload()})})();
+// Live share: the host sends pictures of the current frame over WebRTC. Guests only watch unless the host
+// lets them draw (see collab.js).
+// Written without newer syntax so it runs on Chrome 76.
+(function(){
+  var LIB='https://cdn.jsdelivr.net/npm/peerjs@1.3.2/dist/peerjs.min.js';
+  // STUN only finds a direct path. Some networks (often mobile data) block it and need a TURN relay.
+  // Add yours here, for both host and viewer: {urls:'turn:HOST:3478',username:'...',credential:'...'}
+  var ICE=[{urls:'stun:stun.l.google.com:19302'}];
+  function newPeer(id){return new Peer(id,{config:{iceServers:ICE,sdpSemantics:'unified-plan'}})}
+  // Keeps link names apart from other apps on the public sharing server.
+  var PRE='pxed-';
+  var peer=null,conns=[],link='',ticker=null,busy=false,count=null;
+  // A reload always closes the connection, so the tab remembers what to start again.
+  var LIVE='pixel-live',RETRY='pixel-retry',tries=0,pinged=0;
+  function note(key,v){try{if(v===null)sessionStorage.removeItem(key);else if(v!==undefined)sessionStorage.setItem(key,v);return sessionStorage.getItem(key)}catch(e){return null}}
+  function status(t){$('status').textContent=t}
+  function el(tag,parent,text){var n=document.createElement(tag);if(text)n.textContent=text;parent.appendChild(n);return n}
+  function load(done,fail){
+    if(window.Peer)return done();
+    var s=el('script',document.head);s.src=LIB;s.onload=done;s.onerror=function(){s.remove();fail()};
+  }
+  // Only the changed rectangle is sent, so updates can go out often without piling up.
+  var frame=null,part=document.createElement('canvas'),last=null;
+  function patch(x,y,w,h){
+    part.width=w;part.height=h;part.getContext('2d').drawImage(frame,x,y,w,h,0,0,w,h);
+    return {w:frame.width,h:frame.height,x:x,y:y,url:part.toDataURL()};
+  }
+  // A closed tab may never say goodbye, so drop connections that stay broken.
+  function prune(){
+    conns.slice().forEach(function(c){
+      var p=c.peerConnection,st=p&&p.iceConnectionState;
+      if(st!=='disconnected'&&st!=='failed'&&st!=='closed'){c.lost=0;return}
+      if(!c.lost)c.lost=Date.now();else if(Date.now()-c.lost>6000)c.close();
+    });
+  }
+  // Cursor position in art pixels, brush size and color. 0 means off the canvas.
+  var at=0,atSent='';
+  function track(e){
+    if(!conns.length)return;
+    if(e.type==='pointerleave'||e.type==='pointercancel'||(e.type==='pointerup'&&e.pointerType==='touch')){at=0;return}
+    var p=pos(e),n=tool==='Pencil'||tool==='Eraser'?+$('brush').value:1;
+    var c=color;
+    if(tool==='Picker'&&p.x>=0&&p.y>=0&&p.x<CW&&p.y<CH){
+      var d=cel().getImageData(p.x,p.y,1,1).data;
+      if(d[3])c='#'+[0,1,2].map(function(i){return (256+d[i]).toString(16).slice(1)}).join('');
+    }
+    at=[p.x-(n>>1),p.y-(n>>1),n,c];
+  }
+  ['pointermove','pointerdown','pointerup','pointerleave','pointercancel'].forEach(function(t){view.addEventListener(t,track,true)});
+  function point(){
+    var msg=at&&at.slice(0,4).concat(tool),key=JSON.stringify(msg);if(key===atSent)return;
+    atSent=key;
+    conns.forEach(function(c){var dc=c.dataChannel;if(!dc||dc.bufferedAmount<=65536)c.send({at:msg})});
+  }
+  // Things drawn only on the editor screen: selection, lasso trail and mirror guides.
+  var uiSent='';
+  function marks(){
+    var s=0,q=!timer&&sel,loop=window.lassoPath&&lassoPath();
+    if(q)s=[q.x,q.y,q.w,q.h,q.mask?Array.prototype.map.call(q.mask,function(v){return v?1:0}).join(''):0,tool==='Select'&&(q.w>1||q.h>1)?1:0];
+    var msg={s:s,l:loop?loop.map(function(p){return [p.x,p.y]}):0,x:!timer&&mirror?(CW+axis.x)/2:-1,y:!timer&&window.sym&&sym()?(CH+axis.y)/2:-1};
+    var key=JSON.stringify(msg);if(key===uiSent)return;
+    uiSent=key;conns.forEach(function(c){c.send({ui:msg})});
+  }
+  var soon=0;
+  window.shareSoon=function(){if(!soon)soon=setTimeout(function(){soon=0;if(link)tick()},0)};
+  var played=0;
+  function playing(){
+    var cv=$('stage'),url=0;
+    if(cv){
+      if(Date.now()-played<100)return;
+      played=Date.now();
+    }
+    conns.forEach(function(c){
+      if(c.editor||!c.open||(!cv&&!c.pg))return;
+      // A slow connection skips pictures instead of falling behind.
+      var dc=c.dataChannel;if(cv&&dc&&dc.bufferedAmount>65536)return;
+      if(cv&&!url)url=cv.toDataURL();
+      c.pg=!!cv;c.send({pg:url});
+    });
+  }
+  function tick(){
+    prune();
+    point();marks();
+    if(!conns.length)return;
+    if(Date.now()-pinged>2000){pinged=Date.now();conns.forEach(function(c){if(c.open)c.send({ping:1})})}
+    playing();
+    if(!frame||frame.width!==CW||frame.height!==CH){frame=blank(CW,CH);last=null}
+    var g=frame.getContext('2d');g.clearRect(0,0,CW,CH);paint(g,timer?shown:cur,1);
+    var now=new Uint32Array(g.getImageData(0,0,CW,CH).data.buffer),x0=CW,y0=CH,x1=-1,y1=-1,i,x,y;
+    for(i=0;i<now.length;i++)if(!last||now[i]!==last[i]){
+      x=i%CW;y=(i-x)/CW;
+      if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;
+    }
+    var full=!last,diff=x1<0?null:patch(x0,y0,x1-x0+1,y1-y0+1),all=null;
+    last=now;
+    if(diff&&timer)diff.play=true;
+    conns.forEach(function(c){
+      // Editors sync the sprite itself, so they need no pictures.
+      if(c.editor)return;
+      // A slow connection skips updates, then gets one whole frame when it catches up.
+      var dc=c.dataChannel;
+      if(dc&&dc.bufferedAmount>65536){c.stale=true;return}
+      if(c.stale||full){c.stale=false;c.send(all||(all=patch(0,0,CW,CH)))}else if(diff)c.send(diff);
+    });
+  }
+  function showCount(){if(count)count.textContent='Viewers: '+conns.length}
+  function stop(keep){
+    if(!keep)note(LIVE,null);
+    if(!keep)conns.forEach(function(c){if(c.open)c.send({bye:1})});
+    Voice.end();Collab.end();clearInterval(ticker);
+    // The short wait lets the goodbye leave first.
+    var old=peer;if(old)setTimeout(function(){old.destroy()},300);
+    peer=null;conns=[];link='';last=null;busy=false;$('share').className='';status('Sharing stopped');
+  }
+  function panel(){
+    var d=el('dialog',document.body),back=document.activeElement;d.className='dlg';
+    el('h2',d,'Live share');
+    el('p',d,'Anyone with this link can watch and ask to edit. Keep this tab open.');
+    var i=el('input',d);i.readOnly=true;i.value=link;i.style.width='100%';
+    count=el('p',d);showCount();
+    var row=el('div',d);row.className='row';
+    function close(){count=null;d.close();d.remove();if(back&&back.focus)back.focus()}
+    el('button',row,'Copy link').onclick=function(){
+      var b=this;i.select();
+      function ok(){b.textContent='Copied'}
+      function old(){if(document.execCommand('copy'))ok()}
+      if(navigator.clipboard)navigator.clipboard.writeText(link).then(ok,old);else old();
+    };
+    el('button',row,'Stop sharing').onclick=function(){close();stop()};
+    el('button',row,'Close').onclick=close;
+    d.addEventListener('cancel',function(e){e.preventDefault();close()});
+    d.showModal();i.select();
+  }
+  function host(){
+    if(link)return panel();
+    if(busy)return;
+    if(!/^https?:$/.test(location.protocol))return status('Live share needs the online version');
+    ask('');
+  }
+  function ask(note){
+    var name='';
+    try{name=localStorage.getItem('pixel-share-name')||''}catch(e){}
+    formDialog({title:'Live share',hint:note||'Name your link, or leave it blank for a random one. Anyone who guesses the name can watch.',okText:'Start sharing',
+      fields:[{k:'n',label:'Link name',type:'text',value:name}],
+      check:function(p){return /^$|^[a-z0-9]([a-z0-9-]{1,22})[a-z0-9]$/i.test(p.n.trim())?'':'Use 3 to 24 letters, numbers or hyphens, starting and ending with a letter or number.'},
+      ok:function(p){
+        var n=p.n.trim().toLowerCase();
+        try{localStorage.setItem('pixel-share-name',n)}catch(e){}
+        start(n||Math.random().toString(36).slice(2,10));
+      }});
+  }
+  function start(name,resume){
+    if(busy||link)return;
+    busy=true;status('Starting live share...');
+    function fail(){
+      stop(resume);
+      if(resume&&tries-->0){status('Restarting live share...');setTimeout(start,3000,name,true);return}
+      note(LIVE,null);status('Live share could not connect');
+    }
+    load(function(){
+      try{peer=newPeer(PRE+name)}catch(e){return fail()}
+      peer.on('open',function(){
+        if(link)return;
+        link=location.href.split('#')[0]+'#view='+name;busy=false;$('share').className='on';
+        ticker=setInterval(tick,40);status('Sharing');note(LIVE,name);if(!resume)panel();
+      });
+      peer.on('connection',function(c){
+        c.on('open',function(){Voice.host(peer,c);Collab.host(c);c.stale=true;conns.push(c);uiSent=atSent='';showCount()});
+        function drop(){conns=conns.filter(function(x){return x!==c});showCount()}
+        c.on('close',drop);c.on('error',drop);
+        c.on('data',function(d){if(d&&d.voice==='bye')c.close()});
+      });
+      peer.on('disconnected',function(){if(peer&&!peer.destroyed&&link)peer.reconnect()});
+      // Errors after the link exists (such as one viewer failing) must not end the session.
+      peer.on('error',function(e){
+        if(link)return;
+        if(e&&e.type==='unavailable-id'&&!resume){stop();ask('That name is in use. Pick another, or wait a minute and try again.')}else fail();
+      });
+    },fail);
+  }
+  // Frees the link name at once, so the reloaded page can take it again.
+  window.addEventListener('pagehide',function(){if(peer)peer.destroy()});
+  if(!/^#view=/.test(location.hash)&&note(LIVE)){
+    var again=function(){tries=30;start(note(LIVE),true)};
+    if(window.whenLoaded)whenLoaded(again);else setTimeout(again,0);
+  }
+  function watch(id){
+    var o=el('div',document.body);o.className='vw';
+    var top=el('header',o);
+    var info=el('p',top);el('i',info);var msg=el('span',info,'Connecting...');msg.setAttribute('role','status');
+    var role=el('small',info,id+' \u00b7 view only');
+    var conn;
+    function bye(){if(conn&&conn.open)conn.send({voice:'bye'})}
+    window.addEventListener('pagehide',bye);
+    // The short wait lets the goodbye go out before the page reloads.
+    var leave=el('button',top);top.insertBefore(leave,info);
+    leave.onclick=function(){note(RETRY,null);bye();setTimeout(function(){location.href=location.href.split('#')[0]},200)};
+    window.draw(leave,'...#..../..##..../.#######/########/.#######/..##..../...#..../........','Leave');
+    var stage=el('div',o);stage.className='stage';
+    var card=el('div',stage);card.className='card';
+    var img=el('canvas',card),help=el('p',card,'Waiting for the host\u2019s drawing.');
+    img.setAttribute('aria-label','Shared sprite');var queue=[];
+    // Patches are drawn strictly in the order they arrived.
+    function draw(){
+      var s=queue[0];
+      var im=new Image();
+      im.onload=function(){
+        var same=img.width===s.w&&img.height===s.h;
+        if(!same){img.width=s.w;img.height=s.h;fx.width=s.w*8;fx.height=s.h*8;pops=[]}
+        var g=img.getContext('2d'),old=same&&!s.play&&!calm&&g.getImageData(s.x,s.y,im.width,im.height).data;
+        g.clearRect(s.x,s.y,im.width,im.height);g.drawImage(im,s.x,s.y);
+        // A whole-frame resend is a catch-up, not a brush stroke.
+        if(old&&(im.width<s.w||im.height<s.h)){s.pw=im.width;pop(s,old,g.getImageData(s.x,s.y,im.width,im.height).data)}
+        next();
+      };
+      im.onerror=next;im.src=s.url;
+    }
+    function next(){queue.shift();if(queue.length)draw()}img.hidden=true;
+    var retry=el('button',card,'Retry');retry.hidden=true;retry.onclick=function(){location.reload()};
+    var dock=el('footer',o);dock.className='dock';dock.hidden=true;
+    var bar=el('div',dock);bar.className='px pill vzoom';
+    var w=0,h=0,zoom=0,k=1,bg=0;
+    // Same pop as the editor's brush, on a layer above the picture.
+    var holder=el('div',card),fx=el('canvas',holder),pops=[],queued=0,calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    holder.className='shot';holder.insertBefore(img,fx);fx.className='fx';
+    var mark=el('b',holder),spot=0;mark.className='mark';mark.hidden=true;
+    var tip=el('canvas',mark),shown='';tip.width=tip.height=26;
+    // The host's tool, drawn like the editor's own cursor. Its painting pixel sits on the brush square.
+    function toolIcon(name){
+      if(name===shown||!ICONS.hasOwnProperty(name))return;
+      shown=name;
+      var g=tip.getContext('2d'),rows=ICONS[name].split('/'),hot={Pencil:[1,22],Eraser:[4,22],Fill:[23,17],Picker:[1,22]}[name];
+      function stamp(dx,dy,col){g.fillStyle=col;rows.forEach(function(r,j){for(var i=0;i<8;i++)if(r[i]==='#')g.fillRect(1+dx+i*3,1+dy+j*3,3,3)})}
+      g.clearRect(0,0,26,26);
+      [[-1,0],[1,0],[0,-1],[0,1],[-1,-1],[1,1],[-1,1],[1,-1]].forEach(function(o){stamp(o[0],o[1],'#fff')});
+      stamp(0,0,'#000');
+      tip.style.left=hot?'calc(50% - '+hot[0]+'px)':'100%';tip.style.top=hot?'calc(50% - '+hot[1]+'px)':'100%';
+      tip.title=name;
+    }
+    function place(){
+      mark.hidden=!spot||!w;if(mark.hidden)return;
+      mark.style.left=spot[0]*k+'px';mark.style.top=spot[1]*k+'px';
+      mark.style.width=mark.style.height=spot[2]*k+'px';mark.style.background=spot[3];toolIcon(String(spot[4]));
+    }
+    var ov=el('canvas',holder),extra=null;ov.className='fx';
+    function marksDraw(){
+      var g=ov.getContext('2d'),S=8;
+      if(ov.width!==w*S||ov.height!==h*S){ov.width=w*S;ov.height=h*S}
+      g.clearRect(0,0,ov.width,ov.height);if(!extra||!w)return;
+      var q=extra.s;
+      if(q&&q[2]>0&&q[3]>0&&q[2]<=256&&q[3]<=256){
+        var m=typeof q[4]==='string'?q[4]:0,on=function(x,y){return x>=0&&y>=0&&x<q[2]&&y<q[3]&&(!m||m[y*q[2]+x]==='1')};
+        for(var y=0;y<q[3];y++)for(var x=0;x<q[2];x++)if(on(x,y)){
+          var X=(q[0]+x)*S,Y=(q[1]+y)*S;
+          if(m){g.fillStyle='rgba(255,255,255,.28)';g.fillRect(X,Y,S,S)}
+          [[!on(x,y-1),X,Y,S,0],[!on(x,y+1),X,Y+S-2,S,0],[!on(x-1,y),X,Y,0,S],[!on(x+1,y),X+S-2,Y,0,S]].forEach(function(e){
+            if(!e[0])return;
+            g.fillStyle='#fff';g.fillRect(e[1],e[2],e[3]||2,e[4]||2);
+            g.fillStyle='#000';g.fillRect(e[1],e[2],e[3]/2||2,e[4]/2||2);
+          });
+        }
+        if(q[5])[[0,0],[.5,0],[1,0],[0,.5],[1,.5],[0,1],[.5,1],[1,1]].forEach(function(p){
+          var X=Math.max(4,Math.min(ov.width-4,(q[0]+q[2]*p[0])*S)),Y=Math.max(4,Math.min(ov.height-4,(q[1]+q[3]*p[1])*S));
+          g.fillStyle='#000';g.fillRect(X-4,Y-4,8,8);g.fillStyle='#fff';g.fillRect(X-2,Y-2,4,4);
+        });
+      }
+      g.fillStyle='rgba(255,255,255,.6)';
+      if(Array.isArray(extra.l))extra.l.forEach(function(p){g.fillRect(p[0]*S,p[1]*S,S,S)});
+      g.fillStyle='#ff004d';var i;
+      if(extra.x>=0)for(i=0;i<ov.height;i+=8)g.fillRect(extra.x*S-1,i,2,5);
+      if(extra.y>=0)for(i=0;i<ov.width;i+=8)g.fillRect(i,extra.y*S-1,5,2);
+    }
+    function frame(now){
+      queued=0;pops=pops.filter(function(p){return now-p.t<220});
+      var g=fx.getContext('2d'),S=8;g.clearRect(0,0,fx.width,fx.height);
+      pops.forEach(function(p){
+        var q=Math.max(0,(now-p.t)/220),grow=Math.sin(q*Math.PI)*S*.35;
+        g.globalAlpha=(1-q)*.85;g.fillStyle=p.c;g.fillRect(p.x*S-grow,p.y*S-grow,S+grow*2,S+grow*2);
+        g.globalAlpha=(1-q)*.7;g.fillStyle='#fff';g.fillRect(p.x*S+S*.2,p.y*S+S*.2,S*.25,S*.25);
+      });
+      if(pops.length)queued=requestAnimationFrame(frame);
+    }
+    function pop(s,old,now){
+      var found=[],i,j;
+      for(i=0;i<now.length;i+=4){
+        for(j=0;j<4&&old[i+j]===now[i+j];j++);
+        if(j<4)found.push(i/4);
+      }
+      // Big changes are fills or frame switches, which do not pop in the editor either.
+      if(found.length>150)return;
+      found.forEach(function(n){
+        var i=n*4;pops.push({x:s.x+n%s.pw,y:s.y+Math.floor(n/s.pw),t:performance.now(),c:now[i+3]?'rgb('+now[i]+','+now[i+1]+','+now[i+2]+')':'#fff'});
+      });
+      pops=pops.slice(-150);
+      if(!queued)queued=requestAnimationFrame(frame);
+    }
+    function fit(){
+      var s=getComputedStyle(stage);
+      var n=Math.min((stage.clientWidth-28)/w,(stage.clientHeight-parseFloat(s.paddingTop)-parseFloat(s.paddingBottom)-8)/h);
+      return n>=1?Math.floor(n):Math.max(n,.1);
+    }
+    function size(){
+      if(!w)return;
+      k=zoom||fit();img.style.width=fx.style.width=w*k+'px';img.style.height=fx.style.height=h*k+'px';ov.style.width=w*k+'px';ov.style.height=h*k+'px';marksDraw();place();
+      level.textContent=Math.round(k*10)/10+'x';fitB.className=zoom?'':'on';
+    }
+    function step(d){if(w){zoom=Math.max(1,Math.min(64,d>0?Math.floor(k)+1:Math.ceil(k)-1));size()}}
+    function button(text,label,fn){var b=el('button',bar,text);b.setAttribute('aria-label',label);b.onclick=fn;return b}
+    button('-','Zoom out',function(){step(-1)});
+    var level=el('span',bar);level.className='zoom';
+    button('+','Zoom in',function(){step(1)});
+    var fitB=button('Fit','Fit to screen',function(){zoom=0;size()});
+    function round(art,label,fn){var b=el('button',top);b.onclick=fn;window.draw(b,art,label);return b}
+    round('########/#..#####/#..#####/#..#####/#..#####/#..#####/#..#####/########','Change backdrop',function(){o.classList.remove('bg'+bg);bg=(bg+1)%3;o.classList.add('bg'+bg)});
+    if(o.requestFullscreen)round('###..###/#......#/#......#/......../......../#......#/#......#/###..###','Toggle full screen',function(){
+      if(document.fullscreenElement)document.exitFullscreen();else o.requestFullscreen();
+    });
+    window.addEventListener('resize',size);
+    // Keep editor shortcuts from changing the viewer's own project behind the overlay.
+    ['keydown','keyup','paste'].forEach(function(t){window.addEventListener(t,function(e){
+      if(window.guestEditing)return;
+      e.stopImmediatePropagation();
+      if(t!=='keydown'||e.ctrlKey||e.metaKey)return;
+      if(e.key==='+'||e.key==='=')step(1);else if(e.key==='-')step(-1);else if(e.key==='0'){zoom=0;size()}
+    },true)});
+    var game=el('img',card);game.className='game';game.alt='Playground test';game.hidden=true;
+    var got=false,over=false,phase='library',beat=0,gone=false,again=0;
+    function alive(){
+      beat=Date.now();
+      if(!over||gone)return;
+      clearTimeout(again);over=false;note(RETRY,20);
+      holder.hidden=false;dock.hidden=false;help.hidden=true;retry.hidden=true;
+      o.classList.remove('off');o.classList.add('live');msg.textContent='Live, '+w+' \u00d7 '+h;size();
+    }
+    // Only hosts that send heartbeats are timed, so an older host is never dropped by mistake.
+    setInterval(function(){
+      if(!beat||over||Date.now()-beat<8000)return;
+      if(window.guestEditing)location.reload();else end('Host not active','The host closed the app or lost the connection.');
+    },1000);
+    var WHY={library:'The sharing library did not load. Check your internet, then retry.',
+      server:'Could not reach the sharing server. Check your internet, then retry.',
+      host:'The host did not connect. Ask them to keep the editor open on screen. If it is, the network may be blocking a direct connection: try another Wi-Fi.'};
+    function end(title,text){
+      if(over)return;over=true;clearTimeout(wait);o.classList.remove('live');o.classList.add('off');
+      holder.hidden=true;game.hidden=true;dock.hidden=true;msg.textContent=title;help.textContent=text;help.hidden=false;retry.hidden=false;size();
+      // After a session that was working, keep trying: the host may only be reloading.
+      var left=+note(RETRY);
+      if(left>0){note(RETRY,left-1);msg.textContent='Reconnecting...';again=setTimeout(function(){location.reload()},4000)}
+    }
+    function lost(){end('Disconnected','The host may have stopped sharing.')}
+    function failed(e){
+      if(e&&e.type==='peer-unavailable')return end('Link not active','Ask the host for a new link.');
+      end('Could not connect',WHY[phase]);
+    }
+    var wait=setTimeout(failed,20000);
+    load(function(){
+      if(over)return;
+      phase='server';
+      var p;try{p=newPeer(undefined)}catch(e){return failed()}
+      p.on('error',function(e){if(!got)failed(e)});
+      p.on('open',function(){
+        if(got||over)return;
+        phase='host';
+        var c=p.connect(PRE+id,{reliable:true});conn=c;
+        c.on('open',function(){Voice.guest(p,c,dock);Collab.guest(c,dock,o,function(t){role.textContent=id+' \u00b7 '+t})});
+        c.on('data',function(s){
+          if(s&&s.ping)return alive();
+          if(s&&s.bye){
+            gone=true;note(RETRY,null);
+            if(window.guestEditing)return location.reload();
+            return end('Host left','The host stopped sharing.');
+          }
+          if(s&&s.pg!==undefined){
+            var on=typeof s.pg==='string'&&s.pg.indexOf('data:image/png;base64,')===0;
+            if(on)game.src=s.pg;
+            game.hidden=!on;holder.hidden=on;return;
+          }
+          if(s&&s.ui){extra=s.ui;return marksDraw()}
+          if(s&&s.at!==undefined){
+            var a=s.at;
+            spot=a&&typeof a[0]==='number'&&typeof a[1]==='number'&&a[2]>=1&&a[2]<=128&&/^#[0-9a-f]{3,8}$/i.test(a[3])?a:0;
+            return place();
+          }
+          if(!s||typeof s.url!=='string'||s.url.indexOf('data:image/png;base64,')!==0||!(s.w>=1&&s.w<=512&&s.h>=1&&s.h<=512))return;
+          if(!got)note(RETRY,20);got=true;over=false;holder.hidden=!game.hidden;clearTimeout(again);clearTimeout(wait);
+          var resized=w!==s.w||h!==s.h;w=s.w;h=s.h;img.hidden=false;if(queue.push(s)===1)draw();help.hidden=true;retry.hidden=true;dock.hidden=false;
+          o.classList.remove('off');o.classList.add('live');if(resized||msg.textContent.indexOf('Live')){msg.textContent='Live, '+w+' \u00d7 '+h;size()}
+        });
+        c.on('close',lost);c.on('error',function(){if(got)lost();else failed()});
+      });
+    },failed);
+  }
+  var b=document.createElement('button');b.id='share';b.textContent='Share';b.title='Live share: let others watch';
+  b.style.cssText='width:auto;padding:0 10px';b.onclick=host;
+  document.querySelector('#top .bar').insertBefore(b,$('status'));
+  GUIDE[1][1].push(['Share','Makes a link, with a name you can choose, that lets others watch your current frame live. They only watch unless you allow them to edit your sprite with the full editor. Approved viewers can join voice chat. Needs the online version.']);
+  var m=/^#view=([\w-]+)$/.exec(location.hash);
+  if(m)watch(m[1]);
+  window.addEventListener('hashchange',function(){if(/^#view=/.test(location.hash))location.reload()});
+})();

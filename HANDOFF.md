@@ -1,4 +1,4 @@
-# Sprixel: handoff notes (v1.52.3, 2026-12-28)
+# Sprixel: handoff notes (v1.55.0, 2026-12-28)
 
 Read `instructions.md` (Chrome 76 rules, versioning, commit message format) and `CHANGELOG.md` first.
 
@@ -8,11 +8,14 @@ Read `instructions.md` (Chrome 76 rules, versioning, commit message format) and 
 - Each release so far: readable source zip, minified zip (to deploy), single-file `.html`.
 - Commit message: version, then one line per change.
 
-## State: 1.52.3
+## State: 1.55.0
 - Built on 1.52.0 (rebuilt from the 1.50.0 source; 1.53.0 and 1.54.x are dropped).
 - 1.52.1: the floating layout's canvas area follows the theme.
 - 1.52.2: simple labelled menu; timeline shows only layers, frames and six actions.
 - 1.52.3: the sprite name button opens a dropdown instead of the classic tabs.
+- 1.52.4: hand button moves the canvas; the preview drags and resizes again.
+- 1.52.5: sprite tabs side by side (replaces the 1.52.3 dropdown); brush options collapse.
+- 1.55.0: resizable toolbar, timeline and tab bar (`js/fsize.js`). 1.53.x and 1.54.x numbers skipped (dropped builds).
 - Owner's direction: keep the floating layout simple; dark only from a dark theme or the system setting.
 - OPEN BUG: the owner tested the timeline and reports it does not work. Symptom unknown; not reproduced in a current browser. Ask what happens and get the console errors.
 - OPEN BUG (older): on Chrome 76, 1.54.0 showed bare old controls and no canvas. Cause unknown.

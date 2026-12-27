@@ -1,1 +1,28 @@
-(function(){if(!window.indexedDB||/^#view=/.test(location.hash))return;var a="pixel-big",t=null,r=indexedDB.open("drawinx-big",1);function i(e){$("status").textContent=e}function s(){try{return localStorage.getItem(a)}catch{return null}}r.onupgradeneeded=function(){r.result.createObjectStore("s")},r.onsuccess=function(){if(t=r.result,!!s()){var e=t.transaction("s").objectStore("s").get("work");e.onsuccess=function(){e.result&&(function o(){if(!ready||!workspace.free())return setTimeout(o,200);workspace.load(e.result,function(n){i(n?"Autosave restored":"Could not restore the autosave")},!0)})()}}};var c=store,u=!!s();store=function(){c();var e=/Autosave off|too big to autosave/.test($("status").textContent);if(!e){if(s()&&!u)try{localStorage.removeItem(a)}catch{}return}var o=t&&workspace.read();if(o){var n=t.transaction("s","readwrite");n.objectStore("s").put(o,"work"),n.oncomplete=function(){try{localStorage.setItem(a,"1"),u=!1,i("Autosaved (large sprite)")}catch{}}}},window.bigRestored=function(){u=!1}})();
+// Sprites too big for localStorage are autosaved to IndexedDB instead.
+(function(){
+  if(!window.indexedDB||/^#view=/.test(location.hash))return;
+  var FLAG='pixel-big',db=null,open=indexedDB.open('drawinx-big',1);
+  function say(t){$('status').textContent=t}
+  function flag(){try{return localStorage.getItem(FLAG)}catch(e){return null}}
+  open.onupgradeneeded=function(){open.result.createObjectStore('s')};
+  open.onsuccess=function(){
+    db=open.result;
+    if(!flag())return;
+    var req=db.transaction('s').objectStore('s').get('work');
+    req.onsuccess=function(){
+      if(!req.result)return;
+      (function apply(){if(!ready||!workspace.free())return setTimeout(apply,200);workspace.load(req.result,function(ok){say(ok?'Autosave restored':'Could not restore the autosave')},true)})();
+    };
+  };
+  var store0=store,restoring=!!flag();
+  store=function(){
+    store0();
+    var failed=/Autosave off|too big to autosave/.test($('status').textContent);
+    if(!failed){if(flag()&&!restoring)try{localStorage.removeItem(FLAG)}catch(e){}return}
+    var all=db&&workspace.read();if(!all)return;
+    var t=db.transaction('s','readwrite');t.objectStore('s').put(all,'work');
+    t.oncomplete=function(){try{localStorage.setItem(FLAG,'1');restoring=false;say('Autosaved (large sprite)')}catch(e){}};
+  };
+  // Until the big save has been loaded back, a small placeholder must not clear the flag.
+  window.bigRestored=function(){restoring=false};
+})();
