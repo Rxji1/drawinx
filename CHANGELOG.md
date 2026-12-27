@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.52.3 (2026-12-28)
+
+### Fixed
+
+- The sprite name button in the floating layout opens a simple list instead of the classic tabs.
+
 ## 1.52.2 (2026-12-28)
 
 ### Changed
