@@ -70,6 +70,8 @@
   // Used by the start menu to move whole sets of tabs in and out.
   window.workspace={
     free:free,go:go,
+    // Opens a blank sprite in a new tab, keeping the current one.
+    add:function(name,w,h){if(!free())return false;add(name,w,h);draw();return true},
     read:function(){
       if(!free())return null;
       return {at:at,list:tabs.map(function(t,i){return {name:t.name,data:i===at?pack():t.data}})};

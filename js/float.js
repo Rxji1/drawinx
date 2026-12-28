@@ -8,7 +8,7 @@
   var on=!B.classList.contains('mob'),list=null; // off while the phone layout shows
   var PEN='M3 13v-3l7-7 3 3-7 7zM8 5l3 3';
   var ICON={Pencil:PEN,Eraser:'M6 13l-3-3 6-7 4 4-5 6zM6 13h7',Fill:'M8 2l6 6-6 6-6-6z',Line:'M3 13L13 3',Rect:'M2 4h12v8H2z',
-    Ellipse:'M8 3a5 5 0 1 0 .1 0z',Picker:PEN,Dither:'M7 2h2M7 14h2M2 8h2M12 8h2',Move:'M8 2v12M2 8h12',Text:'M3 3h10M8 3v11',
+    Ellipse:'M8 3a5 5 0 1 0 .1 0z',Picker:'M11 2l3 3-2 2-3-3zM8 3l5 5M9 6l-6 6v1h1l6-6',Dither:'M7 2h2M7 14h2M2 8h2M12 8h2',Move:'M8 2v12M2 8h12',Text:'M3 3h10M8 3v11',
     Pan:'M5 9V4M8 8V2M11 8V4M14 10V7M14 9l-2 5H6L2 9l1-1 2 2'};
   function orig(name){return $('tools').querySelector('[data-name="'+name+'"]')}
 
@@ -42,8 +42,10 @@
   btn(tl,'+','New sprite',function(){close();var b=$('tabs').querySelectorAll(':scope>button');if(b.length)b[b.length-1].click()});
   btn(tr,icon('M14 8H3M7 4L3 8l4 4'),'Undo',function(){orig('Undo').click()});
   btn(tr,icon('M2 8h11M9 4l4 4-4 4'),'Redo',function(){orig('Redo').click()});
-  var zoomB=btn(tr,'','Reset zoom',function(){setZoom(1)});
-  btn(tr,'Share','Share',function(){var s=$('share');if(s)s.click()},'on');
+  btn(tr,'\u2212','Zoom out',function(){setZoom(zoom/2)}).id='fOut';
+  var zoomB=btn(tr,'','Reset zoom',function(){setZoom(1)});zoomB.id='fZoom';
+  btn(tr,'+','Zoom in',function(){setZoom(zoom*2)}).id='fIn';
+  btn(tr,'Share','Share',function(){var s=$('share');if(s)s.click()},'on').id='fShare';
   var toolB=Object.keys(ICON).map(function(n){var b=btn(tools,icon(ICON[n]),n,function(){orig(n).click();sync()});b.dataset.tool=n;return b});
 
   function brush(d){var s=$('brush'),n=s.options.length;s.selectedIndex=(s.selectedIndex+d+n)%n;s.dispatchEvent(new Event('change'));sync()}
@@ -111,7 +113,7 @@
     bot.textContent='';
     btn(bot,timer?'\u25a0':'\u25b6','Play or stop (Space)',function(){$('play').click()},'on play');
     var fps=$('fps');
-    var f=btn(bot,'FPS '+fps.value,'Frames per second',function(){drop(f,Array.prototype.map.call(fps.options,function(o){return [o.value,function(){fps.value=o.value;sync()},o.value===fps.value]}))},'fps');
+    var f=btn(bot,'FPS '+fps.value,'Frames per second',function(){drop(f,['2','4','7','12','24'].map(function(v){return [v,function(){fps.value=v;fps.onchange();sync()},v===fps.value]}))},'fps');
     var l=btn(bot,'','Layer',function(){drop(l,layers.map(function(x,n){return [x.name,function(){layer=n;ui()},n===layer]}).reverse())},'layer');
     l.textContent=layers[layer].name+' \u25be';
     var nums=el('div','fNums',bot);

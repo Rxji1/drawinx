@@ -549,13 +549,13 @@ body.float #tools,body.float #pal,body.float #picker,body.float #fxbar,body.floa
 body.float .f.panel{display:flex;position:fixed;z-index:7;box-sizing:border-box;padding:5px;background:var(--face);border:2px solid var(--shade);box-shadow:4px 4px 0 rgba(0,0,0,.15)}
 .f button{flex:none;display:flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:0;width:36px;height:36px;margin:0;padding:0;font:inherit;font-size:12px;white-space:nowrap;background:var(--light);color:var(--ink);border:2px solid var(--shade);border-radius:0;box-shadow:none;cursor:pointer}
 .f button.on{background:var(--sel);color:var(--seltx)}
-#fMenu{left:13px;top:13px;height:51px;max-width:calc(100vw - 290px)}
+#fMenu{left:13px;top:13px;height:51px;max-width:calc(100vw - 366px)}
 #fMenu>button{margin-right:5px}#fMenu>button:last-child{margin:0}
 .fTabs{display:flex;position:relative;min-width:0;overflow-x:auto;margin-right:5px}
 .fTabs button{width:28px;margin-right:3px}
 .fTabs button.name{width:auto;min-width:80px;max-width:160px;padding:0 10px;overflow:hidden;display:block;line-height:32px}
-#fRight{right:13px;top:13px;width:243px;height:51px;justify-content:space-between}
-#fRight button:nth-child(3){width:64px}#fRight button:nth-child(4){width:80px}
+#fRight{right:13px;top:13px;width:319px;height:51px;justify-content:space-between}
+#fRight #fZoom{width:64px}#fRight #fShare{width:80px}
 #fTools{left:13px;top:72px;width:54px;height:448px;max-height:calc(100vh - 80px);flex-direction:column;justify-content:space-between;overflow:auto}
 #fOpts{left:74px;top:72px;height:47px}
 body.float #fOpts button{height:32px;width:80px;margin-right:6px}

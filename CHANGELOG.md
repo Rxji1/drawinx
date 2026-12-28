@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.56.0 (2026-12-28)
+
+### Added
+
+- Import GIF, in the Sprite menu, opens an animation as a new sprite.
+- Zoom in and zoom out buttons in the floating layout.
+
+### Changed
+
+- The color picker tool has its own eyedropper icon.
+
+### Fixed
+
+- The FPS button in the bottom bar opens its list again.
+
 ## 1.55.0 (2026-12-28)
 
 ### Added
