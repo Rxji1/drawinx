@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.54.5 (2026-12-28)
+
+### Fixed
+
+- The sprite tab bar, timeline and bottom bar can't be made narrower than their contents.
+
 ## 1.54.4 (2026-12-28)
 
 ### Fixed

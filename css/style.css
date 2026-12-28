@@ -652,3 +652,5 @@ body.float #frames.fh #grid{flex:1 1 auto;height:auto;min-height:0;max-height:no
 /* Tool buttons stay centered at any toolbar width. */
 body.float #fTools{display:grid;grid-template-columns:repeat(auto-fill,36px);grid-auto-rows:36px;grid-gap:4px;justify-content:center;align-content:start}
 body.float #fTools button{margin:0}
+/* Centered bars are as wide as their contents, not limited to half the screen. */
+body.float #fStrip{width:-webkit-max-content;width:max-content}

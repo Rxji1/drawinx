@@ -8,12 +8,25 @@
   // edges: l, r, t, b. centered: the bar stays in the middle, so it grows on both sides at once.
   var BARS=[
     {id:'fTools',edges:'rb',minW:54,maxW:function(){return 214},minH:94,maxH:function(r){return innerHeight-r.top-8}},
-    {id:'fMenu',edges:'r',minW:225,maxW:function(){return innerWidth-290}},
+    {id:'fMenu',edges:'r',minW:0,fit:true,maxW:function(){return innerWidth-290}},
     {id:'fCol',edges:'lb',minW:155,maxW:function(){return 300},minH:200,maxH:function(r){return innerHeight-r.top-8}},
-    {id:'frames',edges:'tlr',centered:true,minW:280,maxW:function(){return innerWidth-40},minH:120,maxH:function(r){return r.bottom-8}},
-    {id:'fStrip',edges:'lr',centered:true,minW:470,maxW:function(){return innerWidth-40}}
+    {id:'frames',edges:'tlr',centered:true,minW:0,fit:true,maxW:function(){return innerWidth-40},minH:120,maxH:function(r){return r.bottom-8}},
+    {id:'fStrip',edges:'lr',centered:true,minW:0,fit:true,maxW:function(){return innerWidth-40}}
   ];
   function put(el,prop,v){el.style.setProperty(prop,v+'px','important')}
+  // The width a bar's contents need. Scroll positions inside the bar are kept.
+  function content(el){
+    var width=el.style.getPropertyValue('width'),was=el.classList.contains('fw');
+    var kept=Array.prototype.filter.call(el.querySelectorAll('*'),function(c){return c.scrollLeft||c.scrollTop}).map(function(c){return [c,c.scrollLeft,c.scrollTop]});
+    el.classList.remove('fw');el.style.setProperty('width','max-content','important');
+    var w=Math.ceil(el.getBoundingClientRect().width);
+    if(width)put(el,'width',parseFloat(width));else el.style.removeProperty('width');
+    el.classList.toggle('fw',was);
+    kept.forEach(function(k){k[0].scrollLeft=k[1];k[0].scrollTop=k[2]});
+    return w;
+  }
+  // Never narrower than the contents, unless the screen itself is.
+  function least(b,r){return b.fit?Math.min(content($(b.id)),b.maxW(r)):b.minW}
   function side(edge){return edge==='l'||edge==='r'}
   function place(b){
     var el=$(b.id),float=B.classList.contains('float'),s=float&&size[b.id]||{};
@@ -21,7 +34,7 @@
     if(shown){
       var now=el.getBoundingClientRect();
       [['w','width','fw',b.minW,b.maxW],['h','height','fh',b.minH,b.maxH]].forEach(function(d){
-        if(s[d[0]]){put(el,d[1],clamp(s[d[0]],d[3],d[4](now)));el.classList.add(d[2])}
+        if(s[d[0]]){put(el,d[1],clamp(s[d[0]],d[0]==='w'?least(b,now):d[3],d[4](now)));el.classList.add(d[2])}
         else if(el.classList.contains(d[2])){el.style.removeProperty(d[1]);el.classList.remove(d[2])}
       });
     }else if(!float){
@@ -60,12 +73,12 @@
       g.onpointerdown=function(e){
         if(e.button)return;
         e.preventDefault();e.stopPropagation();g.setPointerCapture(e.pointerId);
-        var r=$(b.id).getBoundingClientRect();drag={at:x?e.clientX:e.clientY,from:x?r.width:r.height,r:r};
+        var r=$(b.id).getBoundingClientRect();drag={at:x?e.clientX:e.clientY,from:x?r.width:r.height,r:r,min:x?least(b,r):b.minH};
       };
       g.onpointermove=function(e){
         if(!drag)return;
         var by=((x?e.clientX:e.clientY)-drag.at)*(k==='l'||k==='t'?-1:1)*(x&&b.centered?2:1),s=size[b.id]||{};
-        s[key]=clamp(drag.from+by,x?b.minW:b.minH,(x?b.maxW:b.maxH)(drag.r));
+        s[key]=clamp(drag.from+by,drag.min,(x?b.maxW:b.maxH)(drag.r));
         size[b.id]=s;all();
       };
       g.onpointerup=g.onpointercancel=function(){if(drag){drag=null;save()}};
