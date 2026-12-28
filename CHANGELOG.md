@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.58.1 (2026-12-28)
+
+### Changed
+
+- The color picker palette scrolls without a scrollbar.
+
+## 1.58.0 (2026-12-28)
+
+### Changed
+
+- Palette from image keeps exact pixel art colors, keeps small accents in photos, merges near-copies and sorts by hue.
+- The color picker shows the whole palette in a scrolling list.
+
 ## 1.57.0 (2026-12-28)
 
 ### Added

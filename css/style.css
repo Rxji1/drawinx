@@ -666,3 +666,8 @@ body:not(.mob) .fSw button.on{box-shadow:0 0 0 2px var(--ink)!important}
 body.mob .fold{display:none}
 body.float.shut-fMenu #fMenu,body.float.shut-fRight #fRight,body.float.shut-fTools #fTools,body.float.shut-fCol #fCol,body.float.shut-fStrip #fStrip{display:none!important}
 #gridOver{position:absolute;pointer-events:none;z-index:1}
+/* The picker's palette scrolls. A fixed basis keeps a long palette from stretching the panel. */
+#fCol .fSw{flex:0 0 141px;height:141px;min-height:0;overflow-x:hidden;overflow-y:auto;justify-content:flex-start;padding:2px 0 0;box-sizing:border-box;touch-action:pan-y;overscroll-behavior:contain}
+#fCol .fSw button{flex:none;width:22%;height:28px;margin:0 1.5% 5px}
+#fCol.fh .fSw{flex:1 1 141px;height:auto}
+#fCol.fh .pkbox:first-child{flex:0 0 96px}

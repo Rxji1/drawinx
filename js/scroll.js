@@ -48,7 +48,8 @@
     bars=bars.filter(function(b){if(document.contains(b.el))return true;b.t.remove();b.r.remove();return false});
     Array.prototype.forEach.call(document.body.getElementsByTagName('*'),function(el){
       var x=el.scrollWidth>el.clientWidth+1,y=el.scrollHeight>el.clientHeight+1;
-      if(!x&&!y||!el.clientWidth)return;
+      // The picker palette scrolls without a bar, so no swatch is covered.
+      if(!x&&!y||!el.clientWidth||el.className==='fSw')return;
       var c=getComputedStyle(el);
       if(x&&/auto|scroll/.test(c.overflowX)&&!has(el,'x'))make(el,'x');
       if(y&&/auto|scroll/.test(c.overflowY)&&!has(el,'y'))make(el,'y');

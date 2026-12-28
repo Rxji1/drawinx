@@ -69,15 +69,14 @@
   var sv=$('sv').parentNode,hue=$('hue').parentNode,home=$('picker'),swatches=el('div','fSw',col);
   btn(col,'More colors','All colors and palettes',function(){var v=!B.classList.contains('morec');close();B.classList.toggle('morec',v)},'wide');
 
-  var MOCK='000000 45455c a3a7c2 ffffff 1d2b53 2456a6 29adff a8e6ff 008751 00e436 ffa300 ffec27 b8002e ff004d ff77a8 ffccaa'.split(' ').map(function(h){return '#'+h});
+  // Every color of the current palette, in a list that scrolls.
   function drawSwatches(){
-    var src=$('pal').querySelectorAll('.sw');swatches.textContent='';
-    // The mockup's 16 colors when the palette has them all, else the first 16.
-    var all=Array.prototype.slice.call(src),pick=MOCK.map(function(h){return all.filter(function(s){return s.title.toLowerCase()===h})[0]}).filter(Boolean);
-    (pick.length===16?pick:all.slice(0,16)).forEach(function(s){
+    var at=swatches.scrollTop;swatches.textContent='';
+    Array.prototype.forEach.call($('pal').querySelectorAll('.sw'),function(s){
       var b=btn(swatches,'',s.title,function(){s.click();drawSwatches()},s.className.indexOf(' on')>0?'on':'');
       b.style.background=s.style.background||s.style.backgroundColor;
     });
+    swatches.scrollTop=at;
   }
   // The other tools can be put on the toolbar with the + button. The choice is remembered.
   var MORE={Select:'M3 6V3h3M10 3h3v3M13 10v3h-3M6 13H3v-3',Oval:'M6 3h4M13 6v4M10 13H6M3 10V6',

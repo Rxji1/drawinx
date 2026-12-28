@@ -1,4 +1,4 @@
-# Sprixel: handoff notes (v1.54.0, 2026-12-28)
+# Sprixel: handoff notes (v1.58.1, 2026-12-28)
 
 Read `instructions.md` (Chrome 76 rules, versioning, commit message format) and `CHANGELOG.md` first.
 
@@ -8,7 +8,9 @@ Read `instructions.md` (Chrome 76 rules, versioning, commit message format) and 
 - Each release so far: readable source zip, minified zip (to deploy), single-file `.html`.
 - Commit message: version, then one line per change.
 
-## State: 1.57.0
+## State: 1.58.1
+- 1.58.1: no scrollbar on the picker palette (skipped in js/scroll.js). Not tested on Chrome 76.
+- 1.58.0: smarter image palette (`imagePalette` in js/extras.js), scrolling picker palette. Not tested on Chrome 76.
 - 1.57.0: js/desk.js (shortcuts, trackpad, tooltips, folding bars, grid overlay, guide). TURN relay added for calls, untested across devices. Not tested on Chrome 76.
 - 1.56.0: GIF import (js/gifin.js), zoom buttons, eyedropper icon. Not tested on Chrome 76.
 - 1.55.0: + button adds the other tools to the toolbar (saved in pixel-float-tools). Not tested on Chrome 76.
