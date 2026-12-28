@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.54.6 (2026-12-28)
+
+### Fixed
+
+- The toolbar, color picker and timeline can't be made shorter than their contents.
+
 ## 1.54.5 (2026-12-28)
 
 ### Fixed

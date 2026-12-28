@@ -7,34 +7,37 @@
   function clamp(v,lo,hi){return Math.max(lo,Math.min(v,Math.max(lo,hi)))}
   // edges: l, r, t, b. centered: the bar stays in the middle, so it grows on both sides at once.
   var BARS=[
-    {id:'fTools',edges:'rb',minW:54,maxW:function(){return 214},minH:94,maxH:function(r){return innerHeight-r.top-8}},
+    {id:'fTools',edges:'rb',minW:54,maxW:function(){return 214},maxH:function(r){return innerHeight-r.top-8}},
     {id:'fMenu',edges:'r',minW:0,fit:true,maxW:function(){return innerWidth-290}},
-    {id:'fCol',edges:'lb',minW:155,maxW:function(){return 300},minH:200,maxH:function(r){return innerHeight-r.top-8}},
-    {id:'frames',edges:'tlr',centered:true,minW:0,fit:true,maxW:function(){return innerWidth-40},minH:120,maxH:function(r){return r.bottom-8}},
+    {id:'fCol',edges:'lb',minW:155,maxW:function(){return 300},fillH:true,maxH:function(r){return innerHeight-r.top-8}},
+    {id:'frames',edges:'tlr',centered:true,minW:0,fit:true,maxW:function(){return innerWidth-40},maxH:function(r){return r.bottom-8}},
     {id:'fStrip',edges:'lr',centered:true,minW:0,fit:true,maxW:function(){return innerWidth-40}}
   ];
   function put(el,prop,v){el.style.setProperty(prop,v+'px','important')}
-  // The width a bar's contents need. Scroll positions inside the bar are kept.
-  function content(el){
-    var width=el.style.getPropertyValue('width'),was=el.classList.contains('fw');
+  // The width or height a bar's contents need. Scroll positions inside the bar are kept.
+  function content(el,prop,cls,on){
+    var old=el.style.getPropertyValue(prop),was=el.classList.contains(cls);
     var kept=Array.prototype.filter.call(el.querySelectorAll('*'),function(c){return c.scrollLeft||c.scrollTop}).map(function(c){return [c,c.scrollLeft,c.scrollTop]});
-    el.classList.remove('fw');el.style.setProperty('width','max-content','important');
-    var w=Math.ceil(el.getBoundingClientRect().width);
-    if(width)put(el,'width',parseFloat(width));else el.style.removeProperty('width');
-    el.classList.toggle('fw',was);
+    var top=el.scrollTop;
+    el.classList.toggle(cls,on);el.style.setProperty(prop,prop==='width'?'max-content':'auto','important');
+    var v=Math.ceil(el.getBoundingClientRect()[prop]);
+    if(old)put(el,prop,parseFloat(old));else el.style.removeProperty(prop);
+    el.classList.toggle(cls,was);el.scrollTop=top;
     kept.forEach(function(k){k[0].scrollLeft=k[1];k[0].scrollTop=k[2]});
-    return w;
+    return v;
   }
-  // Never narrower than the contents, unless the screen itself is.
-  function least(b,r){return b.fit?Math.min(content($(b.id)),b.maxW(r)):b.minW}
+  // Never smaller than the contents, unless the screen itself is.
+  function least(b,r){return b.fit?Math.min(content($(b.id),'width','fw',false),b.maxW(r)):b.minW}
+  // fillH: a part of the bar stretches, so measure it at its smallest (the color square).
+  function lowest(b,r){return Math.min(content($(b.id),'height','fh',!!b.fillH),b.maxH(r))}
   function side(edge){return edge==='l'||edge==='r'}
   function place(b){
     var el=$(b.id),float=B.classList.contains('float'),s=float&&size[b.id]||{};
     var shown=float&&!B.classList.contains('clean')&&el.getBoundingClientRect().width>0;
     if(shown){
       var now=el.getBoundingClientRect();
-      [['w','width','fw',b.minW,b.maxW],['h','height','fh',b.minH,b.maxH]].forEach(function(d){
-        if(s[d[0]]){put(el,d[1],clamp(s[d[0]],d[0]==='w'?least(b,now):d[3],d[4](now)));el.classList.add(d[2])}
+      [['w','width','fw',b.maxW],['h','height','fh',b.maxH]].forEach(function(d){
+        if(s[d[0]]){put(el,d[1],clamp(s[d[0]],d[0]==='w'?least(b,now):lowest(b,now),d[3](now)));el.classList.add(d[2])}
         else if(el.classList.contains(d[2])){el.style.removeProperty(d[1]);el.classList.remove(d[2])}
       });
     }else if(!float){
@@ -73,7 +76,7 @@
       g.onpointerdown=function(e){
         if(e.button)return;
         e.preventDefault();e.stopPropagation();g.setPointerCapture(e.pointerId);
-        var r=$(b.id).getBoundingClientRect();drag={at:x?e.clientX:e.clientY,from:x?r.width:r.height,r:r,min:x?least(b,r):b.minH};
+        var r=$(b.id).getBoundingClientRect();drag={at:x?e.clientX:e.clientY,from:x?r.width:r.height,r:r,min:x?least(b,r):lowest(b,r)};
       };
       g.onpointermove=function(e){
         if(!drag)return;

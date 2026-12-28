@@ -8,7 +8,8 @@ Read `instructions.md` (Chrome 76 rules, versioning, commit message format) and 
 - Each release so far: readable source zip, minified zip (to deploy), single-file `.html`.
 - Commit message: version, then one line per change.
 
-## State: 1.54.5
+## State: 1.54.6
+- 1.54.6: resizable bars take their minimum height from their contents. Not tested on Chrome 76.
 - 1.54.5: resizable bars take their minimum width from their contents. Not tested on Chrome 76.
 - 1.54.4: the floating layout follows the phone/wide switch. Not tested on a real phone.
 - 1.54.3: removed the Classic layout switch; desktop is always floating. Phones keep their layout.
