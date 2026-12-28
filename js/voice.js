@@ -97,7 +97,8 @@
     });
   }
   function attach(call){
-    var id=call.peer;
+    var id=call.peer,pc=call.peerConnection;
+    if(pc)pc.addEventListener('iceconnectionstatechange',function(){if(pc.iceConnectionState==='failed'){note('Could not connect the audio. This network may be blocking calls.');show(true)}});
     call.on('stream',function(stream){
       if(!allowed[id])return call.close();
       if(people[id]){people[id].audio.srcObject=stream;return}

@@ -5,7 +5,8 @@
   var LIB='https://cdn.jsdelivr.net/npm/peerjs@1.3.2/dist/peerjs.min.js';
   // STUN only finds a direct path. Some networks (often mobile data) block it and need a TURN relay.
   // Add yours here, for both host and viewer: {urls:'turn:HOST:3478',username:'...',credential:'...'}
-  var ICE=[{urls:'stun:stun.l.google.com:19302'}];
+  // TURN relays the call when two devices cannot reach each other directly. These are PeerJS's free ones.
+  var ICE=[{urls:'stun:stun.l.google.com:19302'},{urls:['turn:eu-0.turn.peerjs.com:3478','turn:us-0.turn.peerjs.com:3478'],username:'peerjs',credential:'peerjsp'}].concat(window.ICE_SERVERS||[]);
   function newPeer(id){return new Peer(id,{config:{iceServers:ICE,sdpSemantics:'unified-plan'}})}
   // Keeps link names apart from other apps on the public sharing server.
   var PRE='pxed-';

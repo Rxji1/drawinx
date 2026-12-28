@@ -8,7 +8,8 @@ Read `instructions.md` (Chrome 76 rules, versioning, commit message format) and 
 - Each release so far: readable source zip, minified zip (to deploy), single-file `.html`.
 - Commit message: version, then one line per change.
 
-## State: 1.56.0
+## State: 1.57.0
+- 1.57.0: js/desk.js (shortcuts, trackpad, tooltips, folding bars, grid overlay, guide). TURN relay added for calls, untested across devices. Not tested on Chrome 76.
 - 1.56.0: GIF import (js/gifin.js), zoom buttons, eyedropper icon. Not tested on Chrome 76.
 - 1.55.0: + button adds the other tools to the toolbar (saved in pixel-float-tools). Not tested on Chrome 76.
 - 1.54.6: resizable bars take their minimum height from their contents. Not tested on Chrome 76.

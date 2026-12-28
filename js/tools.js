@@ -148,6 +148,7 @@ button($('tools'),'Redo',function(){step(redo,undo)});
     place();var v=view.getBoundingClientRect(),r=w.getBoundingClientRect();
     x+=keep(0,v.left,v.right,r.left,r.right);y+=keep(0,v.top,v.bottom,r.top,r.bottom);place();
   });
+  window.panBy=function(dx,dy){var v=view.getBoundingClientRect(),r=w.getBoundingClientRect();x+=keep(dx,v.left,v.right,r.left,r.right);y+=keep(dy,v.top,v.bottom,r.top,r.bottom);place();save()};
   function place(){view.style.position='relative';view.style.left=x+'px';view.style.top=y+'px'}
   // Some of the canvas always stays in sight.
   function keep(move,low,high,a,b){return Math.max(a-high+40,Math.min(move,b-low-40))}

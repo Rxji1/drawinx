@@ -7,8 +7,9 @@
   function icon(d){return '<svg viewBox="0 0 16 16" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="'+d+'"/></svg>'}
   var on=!B.classList.contains('mob'),list=null; // off while the phone layout shows
   var PEN='M3 13v-3l7-7 3 3-7 7zM8 5l3 3';
-  var ICON={Pencil:PEN,Eraser:'M6 13l-3-3 6-7 4 4-5 6zM6 13h7',Fill:'M8 2l6 6-6 6-6-6z',Line:'M3 13L13 3',Rect:'M2 4h12v8H2z',
-    Ellipse:'M8 3a5 5 0 1 0 .1 0z',Picker:'M11 2l3 3-2 2-3-3zM8 3l5 5M9 6l-6 6v1h1l6-6',Dither:'M7 2h2M7 14h2M2 8h2M12 8h2',Move:'M8 2v12M2 8h12',Text:'M3 3h10M8 3v11',
+  var ICON={Pencil:PEN,Eraser:'M6 13l-4-4 7-7 5 5-6 6zM5 6l5 5M6 13h9',Fill:'M7 2l6 6-5 5-6-6zM2 7h11M14 10c1 2 1 3 0 3s-1-1 0-3',Line:'M3 13L13 3',Rect:'M2 4h12v8H2z',
+    Ellipse:'M8 3a5 5 0 1 0 .1 0z',Picker:'M11 2l3 3-2 2-3-3zM8 3l5 5M9 6l-6 6v1h1l6-6',Dither:'M3 3h2M9 3h2M6 6h2M12 6h2M3 9h2M9 9h2M6 12h2M12 12h2',
+    Move:'M8 1v14M1 8h14M6 3l2-2 2 2M6 13l2 2 2-2M3 6L1 8l2 2M13 6l2 2-2 2',Text:'M3 4V2h10v2M8 2v12M6 14h4',
     Pan:'M5 9V4M8 8V2M11 8V4M14 10V7M14 9l-2 5H6L2 9l1-1 2 2'};
   function orig(name){return $('tools').querySelector('[data-name="'+name+'"]')}
 

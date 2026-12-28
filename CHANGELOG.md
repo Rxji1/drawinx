@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.57.0 (2026-12-28)
+
+### Added
+
+- Layer, flip and merge shortcuts, with shortcuts shown in tooltips.
+- Two-finger canvas movement and steadier pinch zoom.
+- Collapsible bars.
+- A guide to every tool and menu command.
+
+### Changed
+
+- Flat buttons on desktop and clearer tool icons.
+
+### Fixed
+
+- Pixel grid lines no longer go missing with screen scaling.
+- Voice calls can use a relay between different devices.
+
 ## 1.56.0 (2026-12-28)
 
 ### Added

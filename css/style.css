@@ -656,3 +656,13 @@ body.float #fTools button{margin:0}
 body.float #fStrip{width:-webkit-max-content;width:max-content}
 /* The toolbar is as tall as its buttons until it is resized. */
 body.float #fTools:not(.fh){height:auto}
+/* Flat buttons everywhere on desktop, matching the floating bars. */
+body:not(.mob) button:not(.sw){box-shadow:none!important}
+body:not(.mob) button:not(.sw):not(.fold){border:2px solid var(--shade)}
+body:not(.mob) .sw:not(.on){box-shadow:none}
+body:not(.mob) #grid button{border:0}
+body:not(.mob) .fSw button.on{box-shadow:0 0 0 2px var(--ink)!important}
+.fold{position:fixed;z-index:8;min-width:18px;height:18px;padding:0 4px;font:inherit;font-size:10px;line-height:14px;background:var(--face);color:var(--ink);border:2px solid var(--shade);cursor:pointer}
+body.mob .fold{display:none}
+body.float.shut-fMenu #fMenu,body.float.shut-fRight #fRight,body.float.shut-fTools #fTools,body.float.shut-fCol #fCol,body.float.shut-fStrip #fStrip{display:none!important}
+#gridOver{position:absolute;pointer-events:none;z-index:1}

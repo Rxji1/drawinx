@@ -7,7 +7,7 @@ function render(){
   if(onion&&!timer&&cur>0){g.globalAlpha=.3;paint(g,cur-1,S);g.globalAlpha=1}
   paint(g,i,S);
   var pv=$('preview'),px=pv.getContext('2d'),pk=Math.max(1,Math.floor(128/Math.max(CW,CH)));if(pv.width!==CW*pk||pv.height!==CH*pk){pv.width=CW*pk;pv.height=CH*pk}px.imageSmoothingEnabled=false;px.clearRect(0,0,pv.width,pv.height);paint(px,i,pk);if(window.placePreview)placePreview();
-  if(grid&&S>=4){g.fillStyle=bgGrid();g.beginPath();for(var k=S;k<view.width;k+=S){g.rect(k,0,1,view.height);g.rect(0,k,view.width,1)}g.fill()}
+  
   if(sel&&!timer){
     if(sel.mask){
       var m=sel.mask,w=sel.w,h=sel.h;
