@@ -81,26 +81,21 @@ var HINTS={
   b.onclick=function(){
     document.querySelectorAll('details[open]').forEach(function(m){m.open=false});
     var back=document.activeElement,d=document.createElement('dialog');d.className='dlg guide';
-    var h=document.createElement('h2');h.textContent='Guide (v'+VERSION+')';d.appendChild(h);
-    var x=document.createElement('button');x.type='button';x.textContent='\u00d7';x.className='gx';x.setAttribute('aria-label','Close guide');d.appendChild(x);d.insertBefore(x,h);
+    var win=document.createElement('div');win.className='gwin';d.appendChild(win);
+    var h=document.createElement('h2');h.textContent='Guide (v'+VERSION+')';win.appendChild(h);
+    var x=document.createElement('button');x.type='button';x.textContent='\u00d7';x.className='gx';x.setAttribute('aria-label','Close guide');win.insertBefore(x,h);
     var body=document.createElement('div');body.className='gbody';
     GUIDE.forEach(function(s,i){
       var det=document.createElement('details'),sum=document.createElement('summary');sum.textContent=s[0];det.appendChild(sum);det.open=i===0;
       s[1].forEach(function(it){var p=document.createElement('p'),n=document.createElement('b');n.textContent=it[0]+' ';p.appendChild(n);p.appendChild(document.createTextNode(it[1]));det.appendChild(p)});
       body.appendChild(det);
     });
-    d.appendChild(body);
-    var row=document.createElement('div');row.className='row';var c=document.createElement('button');c.textContent='Close';row.appendChild(c);d.appendChild(row);
-    // Center in whole pixels, so the pixel font stays sharp. Repeated when the height or window changes.
-    function center(){
-      d.style.left=Math.max(0,Math.round((document.documentElement.clientWidth-d.offsetWidth)/2))+'px';
-      d.style.top=Math.max(0,Math.round((window.innerHeight-d.offsetHeight)/2))+'px';
-    }
-    d.addEventListener('toggle',center,true);window.addEventListener('resize',center);
-    function close(){window.removeEventListener('resize',center);d.close();d.remove();if(back&&back.focus)back.focus()}
+    win.appendChild(body);
+    var row=document.createElement('div');row.className='row';var c=document.createElement('button');c.textContent='Close';row.appendChild(c);win.appendChild(row);
+    function close(){d.close();d.remove();if(back&&back.focus)back.focus()}
     c.onclick=close;x.onclick=close;d.addEventListener('cancel',function(e){e.preventDefault();close()});
     d.addEventListener('mousedown',function(e){if(e.target===d)close()});
-    document.body.appendChild(d);d.showModal();center();c.focus();
+    document.body.appendChild(d);d.showModal();c.focus();
   };
 })();
 GUIDE[0][1].splice(7,0,['Magic wand (W)','Click to select the connected area of the same color on the current layer. Effects, Flip, Rotate, Delete and moving then work on just that shape. Click an empty area to select the background.']);

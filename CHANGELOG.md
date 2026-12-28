@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.60.1 (2026-12-29)
+
+### Fixed
+
+- Guide window opens in the center instead of sticking to the bottom.
+
 ## 1.60.0 (2026-12-29)
 
 ### Added

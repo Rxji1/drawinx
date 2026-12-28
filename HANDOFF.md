@@ -9,6 +9,7 @@ Read `instructions.md` (Chrome 76 rules, versioning, commit message format) and 
 - Commit message: version, then one line per change.
 
 ## State: 1.58.2
+- 1.60.1: the Guide dialog is full screen with a centered inner box (`.gwin`). Not tested on Chrome 76.
 - 1.58.2: Ctrl-click/Ctrl-drag stand in for Alt on Chromebook (ChromeOS remaps Alt-click). Not tested on a Chromebook.
 - 1.58.1: no scrollbar on the picker palette (skipped in js/scroll.js). Not tested on Chrome 76.
 - 1.58.0: smarter image palette (`imagePalette` in js/extras.js), scrolling picker palette. Not tested on Chrome 76.

@@ -139,8 +139,6 @@ body,button,select{font-size:11px}
 #grid td.name button:first-child{width:36px}
 #grid td.name button:first-child canvas{width:20px;height:20px}
 #grid td.name button:nth-child(2){min-width:92px;font-size:12px}
-.dlg.guide{width:440px;max-width:calc(100vw - 24px);max-height:86vh;display:flex;flex-direction:column}
-.dlg.guide[open]{display:flex}
 .dlg .gbody{overflow:auto;margin:0 -4px 10px;padding:0 4px;min-height:0}
 .dlg .gbody details{border-bottom:1px solid var(--shade)}
 .dlg .gbody summary{cursor:pointer;padding:7px 2px;font-size:12px}
@@ -411,8 +409,6 @@ input[type=color]::-webkit-color-swatch{border:0;border-radius:0}
 #fpsL>button:disabled::before,#fpsL>button:disabled::after{opacity:.35}
 #fps{box-sizing:border-box;width:36px;height:26px;margin:0 2px;padding:0;text-align:center;font:inherit;font-size:11px;background:var(--light);color:var(--ink);border:2px solid var(--shade);border-radius:0}
 
-/* Guide: placed by guide.js, because some browsers leave this dialog stuck to an edge. */
-.dlg.guide{position:fixed;margin:0;right:auto;bottom:auto}
 
 /* Drawing together: the host's requests list and the viewer's tool row. */
 .collab{position:fixed;top:44px;left:8px;right:8px;max-width:340px;margin:auto;z-index:101;padding:4px 8px;background:var(--face);color:var(--ink);border:2px solid var(--shade)}
@@ -672,8 +668,11 @@ body.float.shut-fMenu #fMenu,body.float.shut-fRight #fRight,body.float.shut-fToo
 #fCol.fh .fSw{flex:1 1 141px;height:auto}
 #fCol.fh .pkbox:first-child{flex:0 0 96px}
 
-/* Guide: plain block layout with a capped list, so Close stays on screen without relying on flex shrinking (Chrome 76). */
-.dlg.guide,.dlg.guide[open]{display:block;height:auto;max-height:calc(100vh - 16px);overflow:auto;box-sizing:border-box}
+/* Guide: the dialog covers the screen and .gwin is centered inside it, because Chrome 76 can misplace a dialog's own box.
+   .gwin is a plain block with a capped list, so Close stays on screen without relying on flex shrinking. */
+.dlg.guide{position:fixed;top:0;right:0;bottom:0;left:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:transparent;box-shadow:none}
+.dlg.guide[open]{display:flex}
+.gwin{box-sizing:border-box;width:440px;max-width:calc(100% - 24px);max-height:calc(100% - 16px);margin:auto;overflow:auto;padding:14px;background:var(--face);border:2px solid var(--shade);border-radius:3px;box-shadow:0 6px 0 rgba(0,0,0,.18)}
 .dlg.guide .gbody{max-height:60vh;overflow:auto}
 .dlg.guide .gx{float:right;width:32px;height:32px;margin:0}
 
