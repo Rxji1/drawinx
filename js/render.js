@@ -1,4 +1,6 @@
-function paint(x,f,size){var ga=x.globalAlpha,gc=x.globalCompositeOperation;layers.forEach(function(l,n){if(l.show){x.globalAlpha=ga*(l.op==null?100:l.op)/100;x.globalCompositeOperation=l.blend||'source-over';x.drawImage(frames[f][n],0,0,CW*size,CH*size)}});x.globalAlpha=ga;x.globalCompositeOperation=gc}
+function paint(x,f,size){var ga=x.globalAlpha,gc=x.globalCompositeOperation;layers.forEach(function(l,n){if(l.show){x.globalAlpha=ga*(l.op==null?100:l.op)/100;x.globalCompositeOperation=l.blend||'source-over';var src=frames[f][n],b=n;if(l.clip){while(b&&layers[b].clip)b--;if(!layers[b].show)return;src=clipped(src,frames[f][b])}x.drawImage(src,0,0,CW*size,CH*size)}});x.globalAlpha=ga;x.globalCompositeOperation=gc}
+var clipPad=document.createElement('canvas');
+function clipped(top,base){var c=clipPad;c.width=CW;c.height=CH;var x=c.getContext('2d');x.drawImage(top,0,0);x.globalCompositeOperation='destination-in';x.drawImage(base,0,0);return c}
 function cel(){return frames[cur][layer].getContext('2d')}
 function render(){
   var i=timer?shown:cur;

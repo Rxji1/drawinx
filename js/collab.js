@@ -22,7 +22,7 @@
   function read(c){return new Uint32Array(image(c).data.buffer)}
   function info(){
     return {w:CW,h:CH,fps:+$('fps').value,tags:tags,slices:slices,
-      layers:layers.map(function(l){return {id:l.id,name:l.name,show:l.show,op:l.op,blend:l.blend,locked:l.locked,group:l.group}}),
+      layers:layers.map(function(l){return {id:l.id,name:l.name,show:l.show,op:l.op,blend:l.blend,clip:l.clip,locked:l.locked,group:l.group}}),
       frames:frames.map(function(f){return {id:f.fid,hold:holdOf(f),links:f.map(function(c){return c.link||0})}})};
   }
   function pack32(a){var out=[],i=0,j;while(i<a.length){for(j=i+1;j<a.length&&a[j]===a[i];j++);out.push(j-i,a[i]);i=j}return out}

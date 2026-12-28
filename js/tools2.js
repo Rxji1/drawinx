@@ -15,7 +15,7 @@
   // Dithering brush: checkerboard of the main and second color.
   var gaps=false,plot0=plot;
   plot=function(x,y){
-    if(tool!=='Dither'||!((x+y)&1))return plot0(x,y);
+    if(tool!=='Dither'||!window.ditherMain||ditherMain(x,y))return plot0(x,y);
     if(gaps)return;
     var main=color;color=$('backC').style.backgroundColor;plot0(x,y);color=main;
   };

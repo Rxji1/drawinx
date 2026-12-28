@@ -33,7 +33,7 @@ $('flipH').onclick=function(){turn([-1,0,0,1,CW,0])};
 $('flipV').onclick=function(){turn([1,0,0,-1,0,CH])};
 $('rot').onclick=function(){turn([0,1,-1,0,Math.round((CW+CH)/2),Math.round((CH-CW)/2)])};
 $('ren').onclick=function(){dlg({title:'Rename layer',value:layers[layer].name,type:'text',max:30,ok:'Rename'},function(v){save();layers[layer].name=v;ui()})};
-$('dup').onclick=function(){stop();save();layers.splice(layer+1,0,{name:layers[layer].name+' copy',show:layers[layer].show,op:layers[layer].op,blend:layers[layer].blend});frames.forEach(function(f){f.splice(layer+1,0,copy(f[layer]))});layer++;ui()};
+$('dup').onclick=function(){stop();save();layers.splice(layer+1,0,{name:layers[layer].name+' copy',show:layers[layer].show,op:layers[layer].op,blend:layers[layer].blend,clip:layers[layer].clip});frames.forEach(function(f){f.splice(layer+1,0,copy(f[layer]))});layer++;ui()};
 function swap(a,i,j){var t=a[i];a[i]=a[j];a[j]=t}
 function moveLayer(d){var j=layer+d;if(j<0||j>=layers.length)return;stop();save();swap(layers,layer,j);frames.forEach(function(f){swap(f,layer,j)});layer=j;ui()}
 $('up').onclick=function(){moveLayer(1)};$('down').onclick=function(){moveLayer(-1)};
@@ -42,7 +42,7 @@ $('fl').onclick=function(){moveFrame(-1)};$('fr').onclick=function(){moveFrame(1
 $('merge').onclick=function(){
   if(!layer)return;
   if(!layers[layer].show||!layers[layer-1].show){$('status').textContent='Show both layers before merging';return}
-  stop();save();var L=layers[layer];frames.forEach(function(f){var x=f[layer-1].getContext('2d');x.globalAlpha=(L.op==null?100:L.op)/100;x.globalCompositeOperation=L.blend||'source-over';x.drawImage(f[layer],0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';f.splice(layer,1)});layers.splice(layer,1);layer--;ui();
+  stop();save();var L=layers[layer];frames.forEach(function(f){var x=f[layer-1].getContext('2d');x.globalAlpha=(L.op==null?100:L.op)/100;x.globalCompositeOperation=L.blend||'source-over';var b=layer;while(b&&layers[b].clip)b--;x.drawImage(L.clip?clipped(f[layer],f[b]):f[layer],0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';f.splice(layer,1)});layers.splice(layer,1);layer--;ui();
 };
 var mine=[];
 function swatch(c){var b=button($('pal'),'',function(){setColor(c);readColor();drawPicker()});b.className='sw';b.title=c;b.style.background=c;b.setAttribute('aria-label',c)}

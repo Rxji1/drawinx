@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.60.0 (2026-12-29)
+
+### Added
+
+- Aseprite (.ase, .aseprite) import.
+- Clipping masks.
+- 13 dither patterns.
+
 ## 1.59.5 (2026-12-28)
 
 ### Changed

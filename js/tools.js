@@ -12,7 +12,7 @@ function trimUndo(){
     if(bytes>2e8&&undo.length-i>3){undo.splice(0,i);return}
   }
 }
-function snap(){return {w:CW,h:CH,list:frames.map(function(f){var a=f.map(shot);a.fid=f.fid;return a}),tags:tags.map(function(t){return {name:t.name,a:t.a,b:t.b,dir:t.dir}}),layers:layers.map(function(l){return {id:l.id,name:l.name,show:l.show,op:l.op,blend:l.blend,locked:l.locked,group:l.group}}),cur:cur,layer:layer,slices:slices.map(function(s){return Object.assign({},s)})}}
+function snap(){return {w:CW,h:CH,list:frames.map(function(f){var a=f.map(shot);a.fid=f.fid;return a}),tags:tags.map(function(t){return {name:t.name,a:t.a,b:t.b,dir:t.dir}}),layers:layers.map(function(l){return {id:l.id,name:l.name,show:l.show,op:l.op,blend:l.blend,clip:l.clip,locked:l.locked,group:l.group}}),cur:cur,layer:layer,slices:slices.map(function(s){return Object.assign({},s)})}}
 function save(){if(sel)sel.f=null;undo.push(snap());if(undo.length>50)undo.shift();redo=[];strokes++;trimUndo()}
 function step(from,to){
   if(!from.length||start)return;
