@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.59.5 (2026-12-28)
+
+### Changed
+
+- The live share call button floats like the other panels.
+
+### Fixed
+
+- The host sees the request when a viewer asks to draw.
+
 ## 1.59.4 (2026-12-28)
 
 ### Fixed

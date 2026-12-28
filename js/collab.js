@@ -137,9 +137,9 @@
   function place(){
     if(!box)return;
     var asking=box.querySelectorAll('[data-ask]').length;
-    var home=document.body.classList.contains('mob')?document.body:document.querySelector('#top .bar');
+    var home=document.body; // the floating layout hides extra buttons in the top bar
     if(chip.parentNode!==home){
-      if(home===document.body)home.appendChild(chip);else home.insertBefore(chip,$('share').nextSibling);
+      home.appendChild(chip);
     }
     chip.textContent=asking?asking+' asking':guests.length+' drawing';
     chip.className='collabchip'+(asking?' ask':'');

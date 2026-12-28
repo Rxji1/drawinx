@@ -676,3 +676,13 @@ body.float.shut-fMenu #fMenu,body.float.shut-fRight #fRight,body.float.shut-fToo
 .dlg.guide,.dlg.guide[open]{display:block;height:auto;max-height:calc(100vh - 16px);overflow:auto;box-sizing:border-box}
 .dlg.guide .gbody{max-height:60vh;overflow:auto}
 .dlg.guide .gx{float:right;width:32px;height:32px;margin:0}
+
+/* Live share: the call button and draw requests float like the other panels. */
+body:not(.mob)>.collabchip{position:fixed;z-index:101;top:14px;left:50%;transform:translateX(-50%);height:36px;box-shadow:4px 4px 0 rgba(0,0,0,.15)}
+body.float .dock.host{left:auto;right:13px;bottom:13px}
+body.float .dock.host .pill{-webkit-clip-path:none;clip-path:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding:5px;background:var(--face);border:2px solid var(--shade);box-shadow:4px 4px 0 rgba(0,0,0,.15)}
+body.float .dock.host .pill::before,body.float .dock.host .pill::after{display:none}
+body.float .dock.host .pill button{height:36px;min-width:36px;margin:0 2px;background:var(--light);color:var(--ink);border:2px solid var(--shade);border-radius:0;box-shadow:none}
+body.float .dock.host .pill button.on,body.float .dock.host .pill button.primary{background:var(--sel);color:var(--seltx)}
+body.float .dock.host .pill button.warn,body.float .dock.host .pill button.danger{background:#b8453b;color:#fff}
+body:not(.mob)>.collabchip.ask{background:var(--sel);color:var(--seltx)}
