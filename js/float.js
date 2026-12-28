@@ -83,14 +83,25 @@
     Wand:'M3 13l7-7M11 2v3M9 3.5h4M13 9v3M4 3h3',Lasso:'M8 3c8 0 8 8 0 8S0 3 8 3M5 11c-2 2 1 2 0 4',Shade:'M3 3h10v10H3zM3 13L13 3M8 13l5-5'};
   var pins=[];try{pins=JSON.parse(localStorage.getItem('pixel-float-tools'))||[]}catch(e){}
   if(!Array.isArray(pins))pins=[];
-  Object.keys(MORE).forEach(function(n){
-    if(!orig(n))return;
-    var b=btn(tools,icon(MORE[n]),n,function(){orig(n).click();sync()});b.dataset.tool=n;toolB.push(b);
-  });
+  // Read from the real tool list each time, so tools added by later scripts can be pinned too.
+  function extra(){return Array.prototype.map.call($('tools').children,function(b){return b.dataset.name}).filter(function(n){return n&&!ICON[n]&&!/^(Undo|Redo)$/.test(n)})}
+  function pixels(n){
+    if(MORE[n])return icon(MORE[n]);
+    var d='';(ICONS[n]||'').split('/').forEach(function(row,y){row.split('').forEach(function(c,x){if(c==='#')d+='M'+x*2+' '+y*2+'h2v2h-2z'})});
+    return '<svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor"><path d="'+d+'"/></svg>';
+  }
+  function addExtra(){
+    extra().forEach(function(n){
+      if(toolB.some(function(b){return b.dataset.tool===n}))return;
+      var b=btn(tools,pixels(n),n,function(){orig(n).click();sync()});b.dataset.tool=n;b.dataset.extra='1';toolB.push(b);
+      if($('fAdd'))tools.insertBefore(b,$('fAdd'));
+    });
+    showPins();
+  }
   var add=btn(tools,'+','Add or remove tools',function(){addList()});add.id='fAdd';
-  function showPins(){toolB.forEach(function(b){var n=b.dataset.tool;if(MORE[n])b.style.display=pins.indexOf(n)<0?'none':''})}
+  function showPins(){toolB.forEach(function(b){var n=b.dataset.tool;if(b.dataset.extra)b.style.display=pins.indexOf(n)<0?'none':''})}
   function addList(){
-    drop(add,Object.keys(MORE).filter(orig).map(function(n){
+    addExtra();drop(add,extra().map(function(n){
       var has=pins.indexOf(n)>=0;
       return [(has?'\u2713 ':'+ ')+n,function(){
         if(has)pins.splice(pins.indexOf(n),1);else pins.push(n);
@@ -100,9 +111,10 @@
     }));
     if(list===add)pop.style.left=tools.getBoundingClientRect().right+7+'px';
   }
-  showPins();
+  addExtra();
 
   function sync(){
+    addExtra();
     if(!on)return;
     zoomB.textContent=zoom*100+'%';
     toolB.forEach(function(b){b.className=b.dataset.tool===tool?'on':''});

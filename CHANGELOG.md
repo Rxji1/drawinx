@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.59.1 (2026-12-28)
+
+### Fixed
+
+- The + button lists every extra tool, so new tools can be pinned to the toolbar.
+
 ## 1.59.0 (2026-12-28)
 
 ### Added
