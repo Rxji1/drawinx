@@ -64,23 +64,7 @@
     });
   }
 
-  // The grid is drawn at screen resolution. Drawn inside the small canvas, Windows scaling dropped lines.
-  var over=document.createElement('canvas'),was='';over.id='gridOver';$('wrap').appendChild(over);
-  function lines(){
-    var w=view.clientWidth,h=view.clientHeight,d=window.devicePixelRatio||1,show=grid&&w/CW>=4;
-    over.style.display=show?'block':'none';if(!show)return;
-    over.style.left=view.offsetLeft+view.clientLeft+'px';over.style.top=view.offsetTop+view.clientTop+'px';
-    var color=bgGrid(),key=[w,h,d,CW,CH,color].join();if(key===was)return;was=key;
-    over.style.width=w+'px';over.style.height=h+'px';over.width=Math.round(w*d);over.height=Math.round(h*d);
-    var x=over.getContext('2d'),t=Math.max(1,Math.floor(d));x.fillStyle=color;
-    for(var i=1;i<CW;i++)x.fillRect(Math.round(i*over.width/CW),0,t,over.height);
-    for(var j=1;j<CH;j++)x.fillRect(0,Math.round(j*over.height/CH),over.width,t);
-  }
-  var render0=render;render=function(){render0.apply(this,arguments);lines()};
-  var fit0=fit;fit=function(){fit0();lines()};
-  $('wrap').addEventListener('pointermove',function(){if(tool==='Pan')lines()});
-  window.addEventListener('resize',lines);
-  setInterval(function(){folds();lines()},250);
+  setInterval(folds,250);
   document.addEventListener('click',function(){setTimeout(folds,20)});
 
   // Guide: every tool and menu command.

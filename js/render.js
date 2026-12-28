@@ -6,6 +6,13 @@ function render(){
   bgPaint(g,S);
   if(onion&&!timer&&cur>0){g.globalAlpha=.3;paint(g,cur-1,S);g.globalAlpha=1}
   paint(g,i,S);
+  // Pixel grid: part of the redraw, and at least one screen pixel thick so scaling cannot drop lines.
+  if(grid&&view.clientWidth/CW>=4){
+    var t=Math.max(1,Math.ceil(view.width/(view.clientWidth*Math.min(1,window.devicePixelRatio||1))));
+    g.fillStyle=bgGrid();
+    for(var a_=1;a_<CW;a_++)g.fillRect(Math.round(a_*view.width/CW),0,t,view.height);
+    for(var b_=1;b_<CH;b_++)g.fillRect(0,Math.round(b_*view.height/CH),view.width,t);
+  }
   var pv=$('preview'),px=pv.getContext('2d'),pk=Math.max(1,Math.floor(128/Math.max(CW,CH)));if(pv.width!==CW*pk||pv.height!==CH*pk){pv.width=CW*pk;pv.height=CH*pk}px.imageSmoothingEnabled=false;px.clearRect(0,0,pv.width,pv.height);paint(px,i,pk);if(window.placePreview)placePreview();
   
   if(sel&&!timer){

@@ -195,3 +195,4 @@
     ['Radial, cycling, beads, tilemap','Draw menu: radial symmetry. Frame menu: color cycling. Export menu: bead pattern and tilemap.']);
   ui();
 })();
+var fitNoGrid=fit;fit=function(){fitNoGrid.apply(this,arguments);if(grid)render()};

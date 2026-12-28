@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.59.3 (2026-12-28)
+
+### Fixed
+
+- Pixel grid lines show again (1.59.2 erased them on each redraw).
+
+## 1.59.2 (2026-12-28)
+
+### Fixed
+
+- Pixel grid lines are drawn on the canvas itself, for Chromebooks where they did not show.
+
 ## 1.59.1 (2026-12-28)
 
 ### Fixed
