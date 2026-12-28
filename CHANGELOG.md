@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.59.0 (2026-12-28)
+
+### Added
+
+- Curve, contour, spray and jumble tools.
+- Radial symmetry.
+- Color cycling with preview and frame creation.
+- Bead pattern export.
+- Basic tilemap editor with PNG and JSON export.
+
 ## 1.58.2 (2026-12-28)
 
 ### Fixed
