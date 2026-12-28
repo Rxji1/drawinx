@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.59.4 (2026-12-28)
+
+### Fixed
+
+- Guide window keeps its Close button on screen, has a close button at the top and stays centered.
+
 ## 1.59.3 (2026-12-28)
 
 ### Fixed

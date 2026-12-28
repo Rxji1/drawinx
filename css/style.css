@@ -671,3 +671,8 @@ body.float.shut-fMenu #fMenu,body.float.shut-fRight #fRight,body.float.shut-fToo
 #fCol .fSw button{flex:none;width:22%;height:28px;margin:0 1.5% 5px}
 #fCol.fh .fSw{flex:1 1 141px;height:auto}
 #fCol.fh .pkbox:first-child{flex:0 0 96px}
+
+/* Guide: plain block layout with a capped list, so Close stays on screen without relying on flex shrinking (Chrome 76). */
+.dlg.guide,.dlg.guide[open]{display:block;height:auto;max-height:calc(100vh - 16px);overflow:auto;box-sizing:border-box}
+.dlg.guide .gbody{max-height:60vh;overflow:auto}
+.dlg.guide .gx{float:right;width:32px;height:32px;margin:0}

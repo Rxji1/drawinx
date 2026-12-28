@@ -82,6 +82,7 @@ var HINTS={
     document.querySelectorAll('details[open]').forEach(function(m){m.open=false});
     var back=document.activeElement,d=document.createElement('dialog');d.className='dlg guide';
     var h=document.createElement('h2');h.textContent='Guide (v'+VERSION+')';d.appendChild(h);
+    var x=document.createElement('button');x.type='button';x.textContent='\u00d7';x.className='gx';x.setAttribute('aria-label','Close guide');d.appendChild(x);d.insertBefore(x,h);
     var body=document.createElement('div');body.className='gbody';
     GUIDE.forEach(function(s,i){
       var det=document.createElement('details'),sum=document.createElement('summary');sum.textContent=s[0];det.appendChild(sum);det.open=i===0;
@@ -97,7 +98,7 @@ var HINTS={
     }
     d.addEventListener('toggle',center,true);window.addEventListener('resize',center);
     function close(){window.removeEventListener('resize',center);d.close();d.remove();if(back&&back.focus)back.focus()}
-    c.onclick=close;d.addEventListener('cancel',function(e){e.preventDefault();close()});
+    c.onclick=close;x.onclick=close;d.addEventListener('cancel',function(e){e.preventDefault();close()});
     d.addEventListener('mousedown',function(e){if(e.target===d)close()});
     document.body.appendChild(d);d.showModal();center();c.focus();
   };
