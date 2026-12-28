@@ -6,8 +6,14 @@
   function save(){try{localStorage.setItem(KEY,JSON.stringify(size))}catch(e){}}
   function clamp(v,lo,hi){return Math.max(lo,Math.min(v,Math.max(lo,hi)))}
   // edges: l, r, t, b. centered: the bar stays in the middle, so it grows on both sides at once.
+  // Width that fits every toolbar button on screen: more columns when one is too tall.
+  function columns(r){
+    var n=Array.prototype.filter.call($('fTools').children,function(c){return c.style.display!=='none'}).length;
+    var rows=Math.max(1,Math.floor((innerHeight-r.top-18)/40));
+    return Math.min(214,Math.max(54,Math.ceil(n/rows)*40+10));
+  }
   var BARS=[
-    {id:'fTools',edges:'rb',minW:54,maxW:function(){return 214},maxH:function(r){return innerHeight-r.top-8}},
+    {id:'fTools',edges:'rb',minW:54,need:columns,maxW:function(){return 214},maxH:function(r){return innerHeight-r.top-8}},
     {id:'fMenu',edges:'r',minW:0,fit:true,maxW:function(){return innerWidth-290}},
     {id:'fCol',edges:'lb',minW:155,maxW:function(){return 300},fillH:true,maxH:function(r){return innerHeight-r.top-8}},
     {id:'frames',edges:'tlr',centered:true,minW:0,fit:true,maxW:function(){return innerWidth-40},maxH:function(r){return r.bottom-8}},
@@ -27,7 +33,7 @@
     return v;
   }
   // Never smaller than the contents, unless the screen itself is.
-  function least(b,r){return b.fit?Math.min(content($(b.id),'width','fw',false),b.maxW(r)):b.minW}
+  function least(b,r){return b.need?b.need(r):b.fit?Math.min(content($(b.id),'width','fw',false),b.maxW(r)):b.minW}
   // fillH: a part of the bar stretches, so measure it at its smallest (the color square).
   function lowest(b,r){return Math.min(content($(b.id),'height','fh',!!b.fillH),b.maxH(r))}
   function side(edge){return edge==='l'||edge==='r'}
@@ -37,7 +43,8 @@
     if(shown){
       var now=el.getBoundingClientRect();
       [['w','width','fw',b.maxW],['h','height','fh',b.maxH]].forEach(function(d){
-        if(s[d[0]]){put(el,d[1],clamp(s[d[0]],d[0]==='w'?least(b,now):lowest(b,now),d[3](now)));el.classList.add(d[2])}
+        var set=s[d[0]]||(d[0]==='w'&&b.need&&b.need(now)>b.minW&&b.minW);
+        if(set){put(el,d[1],clamp(set,d[0]==='w'?least(b,now):lowest(b,now),d[3](now)));el.classList.add(d[2])}
         else if(el.classList.contains(d[2])){el.style.removeProperty(d[1]);el.classList.remove(d[2])}
       });
     }else if(!float){

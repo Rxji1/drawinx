@@ -76,6 +76,30 @@
       b.style.background=s.style.background||s.style.backgroundColor;
     });
   }
+  // The other tools can be put on the toolbar with the + button. The choice is remembered.
+  var MORE={Select:'M3 6V3h3M10 3h3v3M13 10v3h-3M6 13H3v-3',Oval:'M6 3h4M13 6v4M10 13H6M3 10V6',
+    Wand:'M3 13l7-7M11 2v3M9 3.5h4M13 9v3M4 3h3',Lasso:'M8 3c8 0 8 8 0 8S0 3 8 3M5 11c-2 2 1 2 0 4',Shade:'M3 3h10v10H3zM3 13L13 3M8 13l5-5'};
+  var pins=[];try{pins=JSON.parse(localStorage.getItem('pixel-float-tools'))||[]}catch(e){}
+  if(!Array.isArray(pins))pins=[];
+  Object.keys(MORE).forEach(function(n){
+    if(!orig(n))return;
+    var b=btn(tools,icon(MORE[n]),n,function(){orig(n).click();sync()});b.dataset.tool=n;toolB.push(b);
+  });
+  var add=btn(tools,'+','Add or remove tools',function(){addList()});add.id='fAdd';
+  function showPins(){toolB.forEach(function(b){var n=b.dataset.tool;if(MORE[n])b.style.display=pins.indexOf(n)<0?'none':''})}
+  function addList(){
+    drop(add,Object.keys(MORE).filter(orig).map(function(n){
+      var has=pins.indexOf(n)>=0;
+      return [(has?'\u2713 ':'+ ')+n,function(){
+        if(has)pins.splice(pins.indexOf(n),1);else pins.push(n);
+        try{localStorage.setItem('pixel-float-tools',JSON.stringify(pins))}catch(e){}
+        showPins();window.dispatchEvent(new Event('resize'));addList();
+      },has?'on':''];
+    }));
+    if(list===add)pop.style.left=tools.getBoundingClientRect().right+7+'px';
+  }
+  showPins();
+
   function sync(){
     if(!on)return;
     zoomB.textContent=zoom*100+'%';
@@ -117,7 +141,7 @@
   new MutationObserver(drawTabs).observe($('tabs'),{childList:true});drawTabs();
   var ui0=ui;ui=function(){ui0();sync()};
   new MutationObserver(function(){zoomB.textContent=zoom*100+'%'}).observe($('zlevel'),{childList:true});
-  window.addEventListener('pointerdown',function(e){if(on&&!e.target.closest('#fPop,#fMenu,#top .bar,#pal,#picker,#fCol,dialog'))close()},true);
+  window.addEventListener('pointerdown',function(e){if(on&&!e.target.closest('#fPop,#fAdd,#fMenu,#top .bar,#pal,#picker,#fCol,dialog'))close()},true);
   document.addEventListener('click',function(){setTimeout(sync,0)});
   window.addEventListener('keyup',sync);
   window.addEventListener('keydown',function(e){

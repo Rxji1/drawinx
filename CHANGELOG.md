@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.55.0 (2026-12-28)
+
+### Added
+
+- A + button on the toolbar to add or remove Select, Oval, Wand, Lasso and Shade.
+
 ## 1.54.6 (2026-12-28)
 
 ### Fixed
