@@ -4,7 +4,7 @@
 
 ### Fixed
 
-- Guide window opens in the center instead of sticking to the bottom.
+- Guide and Changelog windows open in the center instead of sticking to the bottom.
 
 ## 1.60.0 (2026-12-29)
 

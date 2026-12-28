@@ -4,7 +4,8 @@
   btn.id='logB';$('openFile').parentNode.insertBefore(btn,$('openFile').nextSibling);
   draw(btn,'######../#....#../#.##.#../#....#../#.##.#../#....#../######../........','Changelog');
   box.id='log';close.textContent='Close';close.onclick=function(){box.close()};
-  box.appendChild(list);box.appendChild(close);document.body.appendChild(box);
+  var win=document.createElement('div');win.appendChild(list);win.appendChild(close);box.appendChild(win);document.body.appendChild(box);
+  box.onmousedown=function(e){if(e.target===box)box.close()};
   function add(tag,text){var e=document.createElement(tag);e.textContent=text.replace(/`/g,'');list.appendChild(e)}
   function show(md){
     list.textContent='';var on=false;
