@@ -43,7 +43,7 @@
   };
   // A locked layer cannot be changed from the canvas.
   window.addEventListener('pointerdown',function(e){
-    if(e.target!==view||!layers[layer].locked||e.altKey||/^(Picker|Pan|Select|Wand|Lasso)$/.test(tool))return;
+    if(e.target!==view||!layers[layer].locked||e.altKey||e.ctrlKey||e.metaKey||/^(Picker|Pan|Select|Wand|Lasso)$/.test(tool))return;
     e.preventDefault();e.stopImmediatePropagation();$('status').textContent=layers[layer].name+' is locked';
   },true);
   // Keyboard and menu edits respect the lock too.

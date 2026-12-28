@@ -30,7 +30,7 @@
 
   // Shortcuts in tooltips, added as the pointer reaches a button.
   var KEYS={Pencil:'B',Eraser:'E',Fill:'G',Line:'L',Rect:'R',Ellipse:'C',Picker:'I',Dither:'D',Move:'V',Text:'T',Pan:'P',Select:'M',Wand:'W',Shade:'J',Lasso:'Q',
-    Undo:'Ctrl+Z',Redo:'Ctrl+Y','Zoom in':'Ctrl+=','Zoom out':'Ctrl+-','Reset zoom':'Ctrl+0','Add frame':'N',addL:'Shift+N',ren:'F2',merge:'Ctrl+E',dup:'Ctrl+J',
+    Undo:'Ctrl+Z',Redo:'Ctrl+Y','Zoom in':'Ctrl+=','Zoom out':'Ctrl+-','Reset zoom':'Ctrl+0','Add frame':'N',addL:'Shift+N',ren:'Shift+R',merge:'Ctrl+E',dup:'Ctrl+J',
     up:'Ctrl+]',down:'Ctrl+[',flipH:'Shift+H',flipV:'Shift+V',saveFile:'Ctrl+S',openFile:'Ctrl+O',onion:'O',nav:'H'};
   document.addEventListener('mouseover',function(e){
     var b=e.target.closest('button');if(!b)return;
@@ -91,7 +91,7 @@
   section('Menu: Edit','Flip H (Shift+H):Mirrors left to right.|Flip V (Shift+V):Mirrors top to bottom.|Rotate:Turns 90 degrees.|Brush:Pencil and eraser size; [ and ] also work.|Invert selection:Selects everything else.|Expand, Contract:Grows or shrinks the selection.|Border selection:Keeps only a rim.|Scale, Rotate by angle, Skew:Transforms the selection.|Move all frames, layers:Makes Move affect them all.|Wrap drawing:Strokes continue on the opposite edge.|Smooth upscale:Enlarges with softer edges.|Select contents, outlines:Selects by the layer pixels.|Copy merged:Copies all visible layers.|Group, Ungroup:Organizes picked layers.');
   section('Menu: Effects and Color','Gradient:Blends two colors.|Outline:Adds a border.|Randomizer:Adds texture.|Blur:Softens shading.|Adjust colors:Hue, saturation, brightness.|Save, Remove color:Edits your palette.|Replace color:Swaps one color everywhere.|Import, Export palette:Loads or saves colors.|Edit swatch, Hex color:Sets an exact color.|Sort by hue:Orders swatches.|Lock to palette:Limits drawing to it.|Palette from sprite or image:Collects colors.|Grayscale mode:Previews values.|Convert to palette:Maps art to the palette.');
   section('Menu: Draw','Mirror modes and axis:Draws symmetrically.|Pixel-perfect:Removes doubled corners.|Ink:How paint combines.|Tiled preview:Shows the sprite repeating.|Reference image:A picture to trace.|Brush from selection:Stamps what you selected.|Contiguous:Fill and Wand stay in touching areas.|Lock alpha:Paints only over existing pixels.|Brush effects:Changes how the brush lays paint.');
-  section('Menu: Layer and Frame','Opacity and blend:How a layer mixes.|Rename (F2 or Shift+R):Names the layer.|Copy (Ctrl+J):Duplicates it.|Up, Down (Ctrl+] and Ctrl+[):Reorders layers.|Merge down (Ctrl+E):Joins with the layer below.|Hold and Frame duration:Time on screen.|Tags:Name and play frame ranges.|Frame left, right:Reorders frames.|Onion next:Shows the following frame.|Link, Unlink cel:Shares one drawing between frames.');
+  section('Menu: Layer and Frame','Opacity and blend:How a layer mixes.|Rename (Shift+R):Names the layer.|Copy (Ctrl+J):Duplicates it.|Up, Down (Ctrl+] and Ctrl+[):Reorders layers.|Merge down (Ctrl+E):Joins with the layer below.|Hold and Frame duration:Time on screen.|Tags:Name and play frame ranges.|Frame left, right:Reorders frames.|Onion next:Shows the following frame.|Link, Unlink cel:Shares one drawing between frames.');
   section('Menu: Export','Scale sprite:Resizes the artwork.|Crop, Trim:Cuts the canvas down.|Slices:Marks regions for export.|Export JSON, PNG, sprite sheet:Saves files.|Timelapse:Saves or deletes the drawing recording.');
   folds();render();
 })();

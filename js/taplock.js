@@ -27,7 +27,7 @@
       end();return;
     }
     from=at;
-    if(on&&e.target===view&&!timer&&!e.altKey&&e.button===0&&e.pointerType!=='touch'&&DRAGS.test(tool))mark(true);
+    if(on&&e.target===view&&!timer&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&e.button===0&&e.pointerType!=='touch'&&DRAGS.test(tool))mark(true);
   },true);
   // Hold back the release that follows the first tap, so the stroke stays open.
   window.addEventListener('pointerup',function(e){

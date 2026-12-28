@@ -20,8 +20,8 @@
   // Runs before the listeners that drop the selection.
   $('wrap').parentNode.addEventListener('pointerdown',function(e){
     op=0;
-    if(e.target!==view||timer||e.button!==0||!/^(Select|Wand|Lasso)$/.test(tool)||!(e.shiftKey||e.altKey))return;
-    op=e.altKey?-1:1;prev=full(sel);
+    if(e.target!==view||timer||e.button!==0||!/^(Select|Wand|Lasso)$/.test(tool)||!(e.shiftKey||e.altKey||e.ctrlKey||e.metaKey))return;
+    op=e.altKey||e.ctrlKey||e.metaKey?-1:1;prev=full(sel);
   },true);
   var down=view.onpointerdown;
   view.onpointerdown=function(e){
@@ -85,13 +85,13 @@
 // Guide entries. The Guide is built when opened, so adding here is enough.
 GUIDE.unshift(['Helpful tips',[
  ['Add to a selection','With Select, Wand or Lasso, hold Shift BEFORE you press the mouse, then drag (Wand: click).'],
- ['Cut from a selection','Same, but hold Alt. With other tools, Alt-click picks a color.'],
+ ['Cut from a selection','Same, but hold Ctrl (or Alt). With other tools, Ctrl-click picks a color.'],
  ['Straight lines','Draw a dot with Pencil or Eraser, then Shift-click where the line should end.'],
  ['Invert selection','In the Edit menu. Select a shape, invert it, and work on everything else.'],
  ['Shade safely','Turn on Lock alpha (Draw menu) to paint only on pixels that already exist. Fill ignores it.'],
  ['Recolor scattered pixels','Turn off Contiguous fill/wand (Draw menu) to fill or select every matching pixel on the layer.'],
  ['Timing','Frame duration (Frame menu) sets milliseconds for one frame. Changing FPS scales it.'],
  ['Custom brush','Select some pixels, then Brush from selection (Draw menu) and paint with the Pencil.'],
- ['Second color','Hold S and right-click to paint with it, or to pick it with the Picker or Alt. Without S, right-click uses your main color.'],
+ ['Second color','Hold S and right-click to paint with it, or to pick it with the Picker or Ctrl. Without S, right-click uses your main color.'],
  ['Back up your work','Autosave lives only in this browser. Use Save to keep a project file.']
 ]]);

@@ -184,7 +184,7 @@
   }
   function put(){if(job.dirty){cel().putImageData(job.img,0,0);job.dirty=false}}
   top_.addEventListener('pointerdown',function(e){
-    if(tool!=='Shade'||e.target!==view||timer||replacing||e.altKey||(e.button!==0&&e.button!==2))return;
+    if(tool!=='Shade'||e.target!==view||timer||replacing||e.altKey||e.ctrlKey||e.metaKey||(e.button!==0&&e.button!==2))return;
     e.stopImmediatePropagation();e.preventDefault();
     if(!e.isPrimary||start)return;
     if(ramp.length<2){$('status').textContent='Add at least two ramp colors first';return}

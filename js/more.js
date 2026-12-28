@@ -57,7 +57,7 @@
     if(timer||start||loop)return;
     if(e.button!==0&&e.button!==2)return;
     var right=e.button===2&&sHeld;
-    if(e.altKey||tool==='Picker'){
+    if(e.altKey||e.ctrlKey||e.metaKey||tool==='Picker'){
       var c=pick(e);
       if(c){if(right)second(c);else{setColor(c);readColor();drawPicker()}}
       return;

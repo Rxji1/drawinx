@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.58.2 (2026-12-28)
+
+### Fixed
+
+- Chromebook: Ctrl-click picks a color and Ctrl-drag cuts from a selection; hints no longer name keys it lacks.
+
 ## 1.58.1 (2026-12-28)
 
 ### Changed
