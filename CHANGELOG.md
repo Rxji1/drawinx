@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.62.0 (2026-12-30)
+
+### Added
+
+- Shade ramp maker.
+- Palette sorting by hue or brightness, and color names.
+- Preview background choices.
+- Checker size setting (default 16px).
+
 ## 1.61.0 (2026-12-30)
 
 ### Changed

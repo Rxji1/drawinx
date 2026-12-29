@@ -688,3 +688,5 @@ body.float .dock.host .pill button{height:36px;min-width:36px;margin:0 2px;backg
 body.float .dock.host .pill button.on,body.float .dock.host .pill button.primary{background:var(--sel);color:var(--seltx)}
 body.float .dock.host .pill button.warn,body.float .dock.host .pill button.danger{background:#b8453b;color:#fff}
 body:not(.mob)>.collabchip.ask{background:var(--sel);color:var(--seltx)}
+
+#preview{background:var(--pvbg,var(--bg,#e4e4ea))}
