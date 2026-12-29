@@ -11,15 +11,40 @@
   function hex(h,s,v){return '#'+[5,3,1].map(function(n){var k=(n+h/60)%6;return ('0'+Math.round(255*v*(1-s*Math.max(0,Math.min(k,4-k,1)))).toString(16)).slice(-2)}).join('')}
   // Move a hue part of the way toward another, the short way round.
   function toward(h,to,by){var d=((to-h+540)%360)-180;return (h+Math.sign(d)*Math.min(Math.abs(d),by)+360)%360}
-  kit.add('addC','Make shade ramp',function(){
-    var old=color,c=hsv3(old),h=c[0],s=c[1],v=c[2];
-    [-2,-1,0,1,2].forEach(function(k){
-      var n=Math.abs(k),shade=old;
-      if(k<0)shade=hex(toward(h,240,12*n),s&&Math.min(1,s+.08*n),v*(1-.22*n));
-      if(k>0)shade=hex(toward(h,60,12*n),s*(1-.22*n),v+(1-v)*.35*n);
-      setColor(shade);$('addC').click();
-    });
-    setColor(old);readColor();drawPicker();sortPal();say('Shades added to the palette');
+  kit.add('addC','Shade ramp...',function(){
+    var base=color,c=hsv3(base),h=c[0],s=c[1],v=c[2],list=[],d=document.createElement('dialog');
+    function el(tag,parent,text){var e=document.createElement(tag);if(text)e.textContent=text;parent.appendChild(e);return e}
+    d.className='dlg';el('h3',d,'Shade ramp');
+    var row=el('div',d);row.style.display='flex';
+    function slider(label,min,max,value){
+      var l=el('label',d),t=el('span',l),i=el('input',l);l.style.display='block';
+      i.type='range';i.min=min;i.max=max;i.value=value;i.oninput=draw;
+      return function(){t.textContent=label+': '+i.value;return +i.value};
+    }
+    var count=slider('Shades',2,9,5),strength=slider('Light and dark strength',0,100,50),shift=slider('Hue shift',0,60,24);
+    function draw(){
+      var n=count(),str=strength()/100,turn=shift(),dark=Math.floor((n-1)/2),light=n-1-dark;
+      list=[];row.textContent='';
+      for(var k=-dark;k<=light;k++){
+        var t=k<0?-k/dark:light?k/light:0,shade=base;
+        // Shadows lean toward blue and highlights toward yellow. Grays stay gray.
+        if(k<0)shade=hex(toward(h,240,turn*t),s&&Math.min(1,s+.16*t),v*(1-.9*str*t));
+        if(k>0)shade=hex(toward(h,60,turn*t),s*(1-.44*t),v+(1-v)*1.4*str*t);
+        list.push(shade);
+        var box=el('span',row);box.title=shade;box.style.cssText='flex:1;height:36px;background:'+shade;
+      }
+    }
+    var bar=el('div',d);
+    el('button',bar,'Add to palette').onclick=function(){
+      // Palette lock would snap new shades to old colors, so pause it.
+      var lock=Array.prototype.filter.call(document.querySelectorAll('button'),function(b){return b.textContent==='Lock to palette'&&b.className==='on'})[0];
+      if(lock)lock.click();
+      list.forEach(function(x){setColor(x);$('addC').click()});
+      setColor(base);if(lock)lock.click();readColor();drawPicker();sortPal();say('Shades added to the palette');d.close();
+    };
+    el('button',bar,'Cancel').onclick=function(){d.close()};
+    d.addEventListener('close',function(){d.remove()});
+    document.body.appendChild(d);draw();d.showModal();
   });
   var mode=read('pixel-pal-sort');
   function rank(c){var x=hsv3(c),lum=.3*parseInt(c.slice(1,3),16)+.59*parseInt(c.slice(3,5),16)+.11*parseInt(c.slice(5),16);
@@ -34,7 +59,7 @@
     }
     mine.sort(function(a,b){return rank(a)-rank(b)});keep('pixel-pal',JSON.stringify(mine));
   }
-  [['hue','Sort palette by hue'],['light','Sort palette by brightness']].forEach(function(m){
+  [['light','Sort by brightness']].forEach(function(m){
     kit.add('addC',m[1],function(){mode=m[0];keep('pixel-pal-sort',mode);sortPal();say('Palette sorted')});
   });
   var names={};try{names=JSON.parse(read('pixel-pal-names'))||{}}catch(e){}
@@ -46,6 +71,9 @@
     });
   });
   $('pal').addEventListener('click',function(e){var b=e.target.closest('.sw');if(b&&names[b.title])say(names[b.title]+' ('+b.title+')')});
+  // The older Sort by hue button replaces a remembered brightness order.
+  $('pal').parentNode&&document.addEventListener('click',function(e){if(e.target.textContent==='Sort by hue'){mode='';keep('pixel-pal-sort','')}},true);
+  if(mode==='hue')mode='';
   sortPal();
   function pick(label,options,value,change){
     var l=document.createElement('label'),s=document.createElement('select');
@@ -67,7 +95,7 @@
   col.oninput=function(){own=this.value;keep('pixel-pv-color',own);preview()};
   preview();
   pick('Checker size',[['1','1px'],['8','8px'],['16','16px'],['32','32px']],String(bgCell),function(v){bgCell=+v;keep('pixel-bg-cell',v);bgApply()});
-  GUIDE.push(['Palette and backdrop',[['Make shade ramp','Color menu: adds two darker and two lighter shades of your color.'],
+  GUIDE.push(['Palette and backdrop',[['Make shade ramp','Color menu: preview shades of your color, set how many and how far the hue shifts, then add them.'],
     ['Sort and name','Color menu: sort by hue or brightness, or name the current color. Tap a swatch to see its name.'],
     ['Checker size and preview background','Beside Background. 16px is the default checker size.']]]);
 })();

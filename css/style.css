@@ -690,3 +690,6 @@ body.float .dock.host .pill button.warn,body.float .dock.host .pill button.dange
 body:not(.mob)>.collabchip.ask{background:var(--sel);color:var(--seltx)}
 
 #preview{background:var(--pvbg,var(--bg,#e4e4ea))}
+.bar details>div{max-height:calc(100vh - 44px);overflow-y:auto}
+.bar details>div>*{flex-shrink:0}
+.bar details .mhead{padding:6px 6px 2px;opacity:.7;border-bottom:1px solid var(--shade)}

@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.63.0 (2026-12-30)
+
+### Added
+
+- Stray pixel finder in the View menu.
+- Shade ramp preview with shade count, strength and hue shift.
+
+### Changed
+
+- Color menu grouped into Colors and Palette, and tall menus scroll.
+
+### Removed
+
+- Duplicate Sort by hue button.
+
 ## 1.62.0 (2026-12-30)
 
 ### Added
