@@ -102,5 +102,5 @@
     soon();
   },true);
   window.addEventListener('resize',soon);
-  setInterval(scan,250);
+  setInterval(function(){if(!document.hidden)scan()},250);
 })();

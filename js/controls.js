@@ -83,7 +83,7 @@ window.onresize=window.onload=fit;
 setColor(color);
 $('mirror').onclick=function(){mirror=!mirror;this.className=mirror?'on':'';paintBar()};
 $('zin').onclick=function(){setZoom(zoom*2)};$('zout').onclick=function(){setZoom(zoom/2)};
-$('wrap').addEventListener('wheel',function(e){if(e.ctrlKey){e.preventDefault();setZoom(e.deltaY<0?zoom*2:zoom/2,e.clientX,e.clientY)}},{passive:false});
+$('wrap').addEventListener('wheel',function(e){if(e.ctrlKey){e.preventDefault();setZoom(zoom*Math.exp(-Math.max(-25,Math.min(25,e.deltaY))*.01),e.clientX,e.clientY)}},{passive:false});
 $('saveFile').onclick=function(){
   var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([pack()],{type:'application/json'}));a.download='sprite.json';
   document.body.appendChild(a);a.click();a.remove();

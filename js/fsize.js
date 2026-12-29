@@ -104,5 +104,5 @@
   });
   window.addEventListener('resize',all);
   document.addEventListener('click',function(){setTimeout(all,10)});
-  setInterval(all,250);all();
+  setInterval(function(){if(!document.hidden)all()},250);all();
 })();

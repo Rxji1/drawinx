@@ -1,3 +1,4 @@
+html,body,#wrap{overscroll-behavior:none}
 @font-face{font-family:Silkscreen;src:url(../fonts/Silkscreen-Regular.ttf) format("truetype");font-display:swap}
 :root{color-scheme:light;--face:#dfe3da;--light:#eef0ea;--shade:#b7beb3;--ink:#3e4a46;--work:#c5ccc2;--sel:#a9c3b5;--seltx:#24332d}
 @media(prefers-color-scheme:dark){:root{color-scheme:dark;--face:#333a3d;--light:#3f474a;--shade:#272d30;--ink:#cfd6d0;--work:#262b2e;--sel:#56736a;--seltx:#eef3ee}}

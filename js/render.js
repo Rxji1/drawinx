@@ -75,7 +75,7 @@ function fit(){
   view.style.width=Math.max(1,unit)*zoom*CW+4+'px';
 }
 function setZoom(z,cx,cy){
-  z=Math.max(1,Math.min(8,z));if(z===zoom)return;
+  z=Math.round(Math.max(1,Math.min(8,z))*100)/100;if(z===zoom)return;
   var w=$('wrap'),r=w.getBoundingClientRect(),x=cx===undefined?r.width/2:cx-r.left,y=cy===undefined?r.height/2:cy-r.top,k=z/zoom;
   var l=(w.scrollLeft+x)*k-x,t=(w.scrollTop+y)*k-y;
   zoom=z;$('zlevel').textContent=z+'x';fit();w.scrollLeft=l;w.scrollTop=t;

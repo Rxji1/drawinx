@@ -16,16 +16,13 @@
     if(id){e.preventDefault();e.stopImmediatePropagation();$(id).click()}
   },true);
 
-  // Trackpad: two fingers move the canvas, pinch (or Ctrl+scroll) zooms one step at a time.
-  var sum=0,STEPS=[1,2,3,4,6,8];
+  // Trackpad: two fingers move the canvas, pinch (or Ctrl+scroll) zooms smoothly.
   window.addEventListener('wheel',function(e){
     if(B.classList.contains('mob')||!e.target.closest('#wrap'))return;
     e.preventDefault();e.stopImmediatePropagation();
     var m=e.deltaMode===1?16:1;
     if(!e.ctrlKey){panBy(-e.deltaX*m,-e.deltaY*m);lines();return}
-    sum+=e.deltaY*m;if(Math.abs(sum)<30)return;
-    var up=sum<0,next=up?STEPS.filter(function(z){return z>zoom})[0]:STEPS.filter(function(z){return z<zoom}).pop();
-    sum=0;if(next)setZoom(next,e.clientX,e.clientY);
+    setZoom(zoom*Math.exp(-Math.max(-25,Math.min(25,e.deltaY*m))*.01),e.clientX,e.clientY);
   },{capture:true,passive:false});
 
   // Shortcuts in tooltips, added as the pointer reaches a button.
@@ -64,7 +61,7 @@
     });
   }
 
-  setInterval(folds,250);
+  setInterval(function(){if(!document.hidden)folds()},250);
   document.addEventListener('click',function(){setTimeout(folds,20)});
 
   // Guide: every tool and menu command.

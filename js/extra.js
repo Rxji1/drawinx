@@ -55,5 +55,5 @@ $('wrap').addEventListener('touchmove',function(e){
   if(e.touches.length!==2||!pinch)return;
   e.preventDefault();
   var d=gap(e.touches),t=e.touches;
-  if(d>pinch*1.4||d<pinch/1.4){setZoom(d>pinch?zoom*2:zoom/2,(t[0].clientX+t[1].clientX)/2,(t[0].clientY+t[1].clientY)/2);pinch=d}
+  setZoom(zoom*d/pinch,(t[0].clientX+t[1].clientX)/2,(t[0].clientY+t[1].clientY)/2);pinch=d;
 },{passive:false});

@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.69.0 (2026-12-30)
+
+### Added
+
+- Hold a tool key to use it until release.
+- Two-finger tap to undo on touch screens.
+- Back asks for a second press; swipe back is blocked.
+
+### Changed
+
+- Pinch and Ctrl-scroll zoom smoothly.
+- Layout timers pause while the app is hidden.
+
 ## 1.68.1 (2026-12-30)
 
 ### Changed
