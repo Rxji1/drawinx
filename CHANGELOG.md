@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.69.1 (2026-12-30)
+
+### Fixed
+
+- The selected swatch ring is no longer cut off.
+- Added space under New palette, and removed the blank area under small palettes.
+
 ## 1.69.0 (2026-12-30)
 
 ### Added

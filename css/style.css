@@ -716,3 +716,8 @@ body.float.morec:not(.mob) #backC{flex:none;margin:0 2px 2px 0}
 body:not(.mob) .fSw button,body:not(.mob) #fCol .fSw button,body.float.morec:not(.mob) #pal .sw{width:var(--sw,26px);height:var(--sw,26px)}
 /* Chrome 76 ignores flex gap but newer browsers apply it, so clear the grid's gap here. */
 body.float.morec:not(.mob) #pal{grid-column-gap:0;grid-row-gap:0;column-gap:0;row-gap:0}
+/* Room for the selection ring, a gap under New palette, and no empty block when a palette is small. */
+body:not(.mob) #fCol .fSw{padding:3px 3px 0}
+body.float.morec:not(.mob) #pal #palbox,body.float.morec:not(.mob) #pal .palbox{margin-bottom:6px}
+body:not(.mob) #fCol:not(.fh){height:auto}
+body:not(.mob) #fCol:not(.fh) .fSw{flex:0 0 auto;height:auto;max-height:141px}
