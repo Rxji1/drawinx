@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.65.0 (2026-12-30)
+
+### Added
+
+- Right-click a swatch to delete or change it.
+
 ## 1.64.1 (2026-12-30)
 
 ### Fixed

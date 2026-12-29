@@ -141,3 +141,47 @@
     all.forEach(function(e){if(['Colors','Palette'].indexOf(e.textContent)<0&&menu.children[0]===e&&!e.className){menu.appendChild(e)}});
   });
 })();
+// Right-click (two-finger tap) a swatch to delete or change it in one place.
+(function(){
+  var menu=null;
+  function close(){if(menu){menu.remove();menu=null}}
+  function hex3(c){return [1,3,5].map(function(i){return parseInt(c.slice(i,i+2),16)})}
+  function store(){
+    var list=Array.prototype.map.call($('pal').querySelectorAll('.sw'),function(b){return b.title});
+    try{localStorage.setItem('pixel-pal',JSON.stringify(mine));localStorage.setItem('pixel-pal-all',JSON.stringify(list))}catch(e){}
+  }
+  function recolor(from,to){
+    var a=hex3(from),b=hex3(to);stop();save();sel=null;
+    frames.forEach(function(f){f.forEach(function(c){
+      var x=c.getContext('2d'),img=x.getImageData(0,0,CW,CH),d=img.data;
+      for(var i=0;i<d.length;i+=4)if(d[i+3]&&d[i]===a[0]&&d[i+1]===a[1]&&d[i+2]===a[2]){d[i]=b[0];d[i+1]=b[1];d[i+2]=b[2]}
+      x.putImageData(img,0,0);
+    })});
+    ui();
+  }
+  document.addEventListener('contextmenu',function(e){
+    var hit=e.target.closest&&e.target.closest('#pal .sw,#fSw button,.fSw button');
+    if(!hit)return;
+    e.preventDefault();close();
+    var old=hit.title,real=Array.prototype.filter.call($('pal').querySelectorAll('.sw'),function(b){return b.title===old})[0];
+    if(!real)return;
+    function el(tag,parent,text){var n=document.createElement(tag);if(text)n.textContent=text;parent.appendChild(n);return n}
+    menu=el('div',document.body);menu.id='swMenu';
+    el('button',menu,'Delete').onclick=function(){
+      var i=mine.indexOf(old);if(i>=0)mine.splice(i,1);
+      real.remove();if(hit!==real)hit.remove();store();close();
+    };
+    var label=el('label',menu,'Change to '),to=el('input',label);to.type='color';to.value=old;
+    var tick=el('label',menu),box=el('input',tick);box.type='checkbox';el('span',tick,' Recolor drawing too');
+    to.onchange=function(){
+      var v=this.value,i=mine.indexOf(old);if(i>=0)mine[i]=v;
+      [real,hit].forEach(function(b){b.title=v;b.style.background=v;b.setAttribute('aria-label',v)});
+      store();if(box.checked)recolor(old,v);setColor(v);readColor();drawPicker();close();
+    };
+    menu.style.left=Math.max(0,Math.min(e.clientX,innerWidth-menu.offsetWidth-4))+'px';
+    menu.style.top=Math.max(0,Math.min(e.clientY,innerHeight-menu.offsetHeight-4))+'px';
+  });
+  document.addEventListener('pointerdown',function(e){if(menu&&!menu.contains(e.target))close()},true);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+  GUIDE.push(['Quick swatch menu',[['Right-click a swatch','Two-finger tap on a Chromebook. Delete it or change its color.']]]);
+})();

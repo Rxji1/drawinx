@@ -693,3 +693,5 @@ body:not(.mob)>.collabchip.ask{background:var(--sel);color:var(--seltx)}
 .bar details>div{max-height:calc(100vh - 44px);overflow-y:auto}
 .bar details>div>*{flex-shrink:0}
 .bar details .mhead{padding:6px 6px 2px;opacity:.7;border-bottom:1px solid var(--shade)}
+#swMenu{position:fixed;z-index:30;display:flex;flex-direction:column;padding:6px;background:var(--face);color:var(--ink);border:2px solid var(--shade)}
+#swMenu>*{margin:2px 0}
