@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.66.0 (2026-12-30)
+
+### Changed
+
+- Smaller palette swatches, six to a row.
+
 ## 1.65.0 (2026-12-30)
 
 ### Added
