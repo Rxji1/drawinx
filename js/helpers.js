@@ -9,6 +9,23 @@
     return [h*60,v?d/v:0,v];
   }
   function hex(h,s,v){return '#'+[5,3,1].map(function(n){var k=(n+h/60)%6;return ('0'+Math.round(255*v*(1-s*Math.max(0,Math.min(k,4-k,1)))).toString(16)).slice(-2)}).join('')}
+  // OKLCH keeps equal number steps looking like equal lightness steps.
+  function toLch(c){
+    var q=[1,3,5].map(function(i){var v=parseInt(c.slice(i,i+2),16)/255;return v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4)});
+    var l=Math.cbrt(.4122214708*q[0]+.5363325363*q[1]+.0514459929*q[2]),m=Math.cbrt(.2119034982*q[0]+.6806995451*q[1]+.1073969566*q[2]),z=Math.cbrt(.0883024619*q[0]+.2817188376*q[1]+.6299787005*q[2]);
+    var A=1.9779984951*l-2.428592205*m+.4505937099*z,B=.0259040371*l+.7827717662*m-.808675766*z;
+    return [.2104542553*l+.793617785*m-.0040720468*z,Math.sqrt(A*A+B*B),(Math.atan2(B,A)*180/Math.PI+360)%360];
+  }
+  function fromLch(L,C,H){
+    var A=Math.cos(H*Math.PI/180),B=Math.sin(H*Math.PI/180),q;
+    // Lower the saturation until the screen can show the color.
+    for(;;C-=.004){
+      var c=Math.max(0,C),l=Math.pow(L+c*(.3963377774*A+.2158037573*B),3),m=Math.pow(L-c*(.1055613458*A+.0638541728*B),3),z=Math.pow(L-c*(.0894841775*A+1.291485548*B),3);
+      q=[4.0767416621*l-3.3077115913*m+.2309699292*z,-1.2684380046*l+2.6097574011*m-.3413193965*z,-.0041960863*l-.7034186147*m+1.707614701*z];
+      if(c===0||q.every(function(v){return v>=-.001&&v<=1.001}))break;
+    }
+    return '#'+q.map(function(v){v=Math.max(0,Math.min(1,v));v=v<=.0031308?v*12.92:1.055*Math.pow(v,1/2.4)-.055;return ('0'+Math.round(v*255).toString(16)).slice(-2)}).join('');
+  }
   // Move a hue part of the way toward another, the short way round.
   function toward(h,to,by){var d=((to-h+540)%360)-180;return (h+Math.sign(d)*Math.min(Math.abs(d),by)+360)%360}
   kit.add('addC','Shade ramp...',function(){
@@ -26,20 +43,19 @@
     }
     var count=slider('Shades',2,9,5),strength=slider('Light and dark strength',0,100,85),shift=slider('Hue shift',0,150,100);
     function draw(){
-      var n=count(),str=strength()/100,turn=shift(),dark=Math.floor((n-1)/2),light=n-1-dark;
+      var n=count(),str=strength()/100,turn=shift(),o=toLch(base),L=o[0],C=o[1],H=o[2];
+      var lo=L*(1-.8*str),hi=L+Math.max(0,.97-L)*str,gray=C<.02,warm=H<=110||H>=300;
+      // The base sits where its lightness falls, so a bright color gets more shadows than highlights.
+      var at=hi-lo>0?Math.round((n-1)*(L-lo)/(hi-lo)):0;
+      if(n>2&&hi-L>.02&&L-lo>.02)at=Math.max(1,Math.min(n-2,at));
       list=[];row.textContent='';
-      for(var k=-dark;k<=light;k++){
-        var t=k<0?-k/dark:light?k/light:0,shade=base;
-        // Like hand-made pixel ramps: warm shadows travel through red to purple, cool ones toward blue.
-        // Highlights move only a little toward yellow while losing saturation.
-        var warm=h<=70||h>=285;
-        if(k<0){
-          var hd=warm?(h-Math.min(turn*t,(h-285+360)%360)+360)%360:toward(h,265,turn*.6*t);
-          shade=hex(hd,s&&Math.max(0,Math.min(1,s*(1-.5*t*t*t)+.06*Math.sin(Math.PI*t))),v*(1-str*t));
+      for(var k=0;k<n;k++){
+        var t=k<at?(at-k)/at:k>at?(k-at)/(n-1-at):0,shade=base;
+        if(k<at){
+          var hd=warm?H-Math.min(turn*t,(H-300+360)%360):H+Math.min(turn*.6*t,Math.max(0,285-H));
+          shade=fromLch(L+(lo-L)*t,gray?C+.035*t*Math.min(turn,100)/100:C*(1-.5*t),gray?285:hd);
         }
-        if(k>0)shade=hex(toward(h,48,turn*.2*t),s*(1-.57*t),Math.min(1,v+(1-v)*.6*str*t));
-        // A gray has no hue to turn, so tint it instead: blue shadows, yellow highlights.
-        if(k&&s<.08&&turn)shade=hex(k<0?240:60,s+Math.min(turn,60)/60*.3*t,k<0?v*(1-str*t):Math.min(1,v+(1-v)*.6*str*t)-(v>.95?.06*t:0));
+        if(k>at)shade=fromLch(L+(hi-L)*t,gray?C+.035*t*Math.min(turn,100)/100:C*(1-.4*t),gray?95:toward(H,100,turn*.15*t));
         list.push(shade);
         var box=el('span',row);box.title=shade;box.style.cssText='flex:1;height:36px;background:'+shade;
       }

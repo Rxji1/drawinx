@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.67.1 (2026-12-30)
+
+### Fixed
+
+- Shade ramp steps are evenly spaced in lightness, including bright base colors.
+
 ## 1.67.0 (2026-12-30)
 
 ### Changed
