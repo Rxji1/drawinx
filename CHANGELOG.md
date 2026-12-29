@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.64.1 (2026-12-30)
+
+### Fixed
+
+- Lightest shades no longer turn a wrong color at high strength in the shade ramp.
+
 ## 1.64.0 (2026-12-30)
 
 ### Added

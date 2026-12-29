@@ -32,9 +32,9 @@
         var t=k<0?-k/dark:light?k/light:0,shade=base;
         // Shadows lean toward blue and highlights toward yellow. Grays stay gray.
         if(k<0)shade=hex(toward(h,240,turn*t),s&&Math.min(1,s+.16*t),v*(1-.9*str*t));
-        if(k>0)shade=hex(toward(h,60,turn*t),s*(1-.44*t),v+(1-v)*1.4*str*t);
+        if(k>0)shade=hex(toward(h,60,turn*t),s*(1-.44*t),Math.min(1,v+(1-v)*1.4*str*t));
         // A gray has no hue to turn, so tint it instead: blue shadows, yellow highlights.
-        if(k&&s<.08&&turn)shade=hex(k<0?240:60,s+turn/60*.3*t,k<0?v*(1-.9*str*t):v+(1-v)*1.4*str*t-(v>.95?.06*t*turn/60:0));
+        if(k&&s<.08&&turn)shade=hex(k<0?240:60,s+turn/60*.3*t,k<0?v*(1-.9*str*t):Math.min(1,v+(1-v)*1.4*str*t)-(v>.95?.06*t*turn/60:0));
         list.push(shade);
         var box=el('span',row);box.title=shade;box.style.cssText='flex:1;height:36px;background:'+shade;
       }
