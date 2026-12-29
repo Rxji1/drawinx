@@ -12,9 +12,12 @@
   // Move a hue part of the way toward another, the short way round.
   function toward(h,to,by){var d=((to-h+540)%360)-180;return (h+Math.sign(d)*Math.min(Math.abs(d),by)+360)%360}
   kit.add('addC','Shade ramp...',function(){
-    var base=color,c=hsv3(base),h=c[0],s=c[1],v=c[2],list=[],d=document.createElement('dialog');
+    var base=color,had=color,c=hsv3(base),h=c[0],s=c[1],v=c[2],list=[],d=document.createElement('dialog');
     function el(tag,parent,text){var e=document.createElement(tag);if(text)e.textContent=text;parent.appendChild(e);return e}
     d.className='dlg';el('h3',d,'Shade ramp');
+    var bl=el('label',d,'Base color '),pickBase=el('input',bl);
+    pickBase.type='color';pickBase.value=base;
+    pickBase.oninput=pickBase.onchange=function(){base=this.value;var n=hsv3(base);h=n[0];s=n[1];v=n[2];draw()};
     var row=el('div',d);row.style.display='flex';
     function slider(label,min,max,value){
       var l=el('label',d),t=el('span',l),i=el('input',l);l.style.display='block';
@@ -42,7 +45,7 @@
       var lock=Array.prototype.filter.call(document.querySelectorAll('button'),function(b){return b.textContent==='Lock to palette'&&b.className==='on'})[0];
       if(lock)lock.click();
       list.forEach(function(x){setColor(x);$('addC').click()});
-      setColor(base);if(lock)lock.click();readColor();drawPicker();sortPal();say('Shades added to the palette');d.close();
+      setColor(had);if(lock)lock.click();readColor();drawPicker();sortPal();say('Shades added to the palette');d.close();
     };
     el('button',bar,'Cancel').onclick=function(){d.close()};
     d.addEventListener('close',function(){d.remove()});

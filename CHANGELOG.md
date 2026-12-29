@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.64.0 (2026-12-30)
+
+### Added
+
+- Base color picker in the shade ramp.
+
 ## 1.63.2 (2026-12-30)
 
 ### Fixed
