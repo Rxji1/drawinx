@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.67.0 (2026-12-30)
+
+### Changed
+
+- Shade ramp hue shift: warm shadows move through red to purple, highlights stay warm and soft.
+
 ## 1.66.1 (2026-12-30)
 
 ### Changed
