@@ -695,8 +695,11 @@ body:not(.mob)>.collabchip.ask{background:var(--sel);color:var(--seltx)}
 .bar details .mhead{padding:6px 6px 2px;opacity:.7;border-bottom:1px solid var(--shade)}
 #swMenu{position:fixed;z-index:30;display:flex;flex-direction:column;padding:6px;background:var(--face);color:var(--ink);border:2px solid var(--shade)}
 #swMenu>*{margin:2px 0}
-/* Compact swatches: six to a row. */
-body:not(.mob) #pal{grid-template-columns:repeat(6,1fr);column-gap:2px;row-gap:2px}
-body:not(.mob) #pal .sw{width:100%;height:20px}
-body:not(.mob) .fSw button,body:not(.mob) #fCol .fSw button{width:14%;height:20px;margin:0 1.2% 3px}
+/* Square swatches, close together: six to a row in a full-width palette. */
+body:not(.mob) #pal{grid-template-columns:repeat(auto-fill,22px);grid-column-gap:1px;grid-row-gap:1px;column-gap:1px;row-gap:1px;justify-content:center}
+body:not(.mob) #pal .sw{width:22px;height:22px}
+body:not(.mob) .fSw button,body:not(.mob) #fCol .fSw button{width:22px;height:22px;margin:0 1px 1px 0;padding:0;border:1px solid var(--shade)}
 body:not(.mob) .fSw{justify-content:flex-start}
+/* Squircle swatches. Chrome 76 draws outlines square, so the selected ring is a shadow. */
+body:not(.mob) #pal .sw,body:not(.mob) .fSw button,body:not(.mob) #fCol .fSw button{border-radius:5px}
+body:not(.mob) #pal .sw.on{outline:0;box-shadow:0 0 0 2px var(--ink)!important;position:relative;z-index:1}

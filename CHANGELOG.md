@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.66.1 (2026-12-30)
+
+### Changed
+
+- Palette swatches are larger squares with smaller gaps.
+
 ## 1.66.0 (2026-12-30)
 
 ### Changed
