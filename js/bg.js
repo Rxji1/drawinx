@@ -17,12 +17,12 @@ function bgColors(){return bgKey==='custom'?[bgCustom]:BGS[bgKey][1]}
 function bgPaint(g,S){
   var c=bgColors();
   if(c.length===1){g.fillStyle=c[0];g.fillRect(0,0,S*CW,S*CH);return}
-  // Canvas-first layout: larger squares, 16 across.
-  var n=document.body.classList.contains('float')?Math.max(1,Math.round(CW/16)):1;
-  var key=c.join()+'|'+S+'|'+CW+'x'+CH+'|'+n;
+  // Like Aseprite: each square covers 16x16 canvas pixels. Sprites 16px or smaller use 1px squares, or the backdrop would be one flat color.
+  var n=Math.max(CW,CH)>16?16:1;
+  var key=c.join()+'|'+S+'|'+CW+'x'+CH;
   if(bgKeyed!==key){
     bgKeyed=key;bgTile.width=S*CW;bgTile.height=S*CH;var t=bgTile.getContext('2d');
-    for(var y=0;y<CH;y++)for(var x=0;x<CW;x++){t.fillStyle=c[(Math.floor(x/n)+Math.floor(y/n)+(n>1?1:0))%2];t.fillRect(x*S,y*S,S,S)}
+    for(var y=0;y<CH;y+=n)for(var x=0;x<CW;x+=n){t.fillStyle=c[(x/n+y/n+1)%2];t.fillRect(x*S,y*S,n*S,n*S)}
   }
   g.drawImage(bgTile,0,0);
 }

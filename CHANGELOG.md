@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.61.0 (2026-12-30)
+
+### Changed
+
+- Checkered backgrounds use 16x16 pixel squares, like Aseprite (sprites 16px or smaller keep 1px squares).
+
 ## 1.60.1 (2026-12-29)
 
 ### Fixed
