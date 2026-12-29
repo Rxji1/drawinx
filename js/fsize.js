@@ -74,12 +74,12 @@
     if(on&&r.width){var top=$('picker').getBoundingClientRect().bottom+4;put(pal,'top',top);put(pal,'max-height',innerHeight-top-8)}
     else{pal.style.removeProperty('top');pal.style.removeProperty('max-height')}
   }
-  // Size the swatches so each row fills its list from edge to edge (26px or a little more).
+  // Size the swatches so each row fills its list from edge to edge at most 7 to a row.
   function fill(el){
     if(!el||!el.clientWidth)return;
     var c=getComputedStyle(el),w=el.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight);
-    var n=Math.max(1,Math.floor(w/28));
-    el.style.setProperty('--sw',Math.floor(w/n)-2+'px');
+    var n=Math.max(1,Math.min(7,Math.floor(w/22)));   // fewer than 7 only when very narrow
+    el.style.setProperty('--sw',Math.floor((w/n-2)*100)/100+'px');
   }
   function all(){BARS.forEach(place);follow();fill($('pal'));fill(document.querySelector('.fSw'))}
   BARS.forEach(function(b){

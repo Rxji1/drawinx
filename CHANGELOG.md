@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.68.1 (2026-12-30)
+
+### Changed
+
+- Swatches grow with the panel width, at most 7 to a row.
+
 ## 1.68.0 (2026-12-30)
 
 ### Added

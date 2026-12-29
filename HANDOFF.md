@@ -8,7 +8,8 @@ Read `instructions.md` (Chrome 76 rules, versioning, commit message format) and 
 - Each release so far: readable source zip, minified zip (to deploy), single-file `.html`.
 - Commit message: version, then one line per change.
 
-## State: 1.68.0
+## State: 1.68.1
+- 1.68.1: swatches grow with the panel, max 7 per row (`fill` in js/fsize.js). Not tested on Chrome 76.
 - 1.68.0: palette rename button; swatches sized to fill each row. Not tested on Chrome 76.
 - 1.67.2: blank More colors palette under the Sliders picker, switched from grid to flex wrap. Cause not reproduced; not tested on Chrome 76.
 - 1.60.1: the Guide and Changelog dialogs are full screen with a centered inner box. Not tested on Chrome 76.

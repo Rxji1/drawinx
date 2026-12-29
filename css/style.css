@@ -711,7 +711,7 @@ body.float.morec:not(.mob) #pal{display:flex!important;flex-direction:row;flex-w
 body.float.morec:not(.mob) #pal .sw{flex:none;width:26px;height:26px;margin:0 2px 2px 0}
 body.float.morec:not(.mob) #backC{flex:none;margin:0 2px 2px 0}
 
-/* 1.68.0: swatch size is set by js/fsize.js so rows have no leftover space. */
+/* 1.68.0: swatch size is set by js/fsize.js so rows have no leftover space, 7 at most. */
 body:not(.mob) .fSw button,body:not(.mob) #fCol .fSw button,body.float.morec:not(.mob) #pal .sw{width:var(--sw,26px);height:var(--sw,26px)}
 /* Chrome 76 ignores flex gap but newer browsers apply it, so clear the grid's gap here. */
 body.float.morec:not(.mob) #pal{grid-column-gap:0;grid-row-gap:0;column-gap:0;row-gap:0}
