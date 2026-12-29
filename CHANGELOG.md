@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.63.2 (2026-12-30)
+
+### Fixed
+
+- Hue shift in the shade ramp now works on gray and white.
+
+## 1.63.1 (2026-12-30)
+
+### Changed
+
+- Combined palplus.js and tidy.js into helpers.js.
+
 ## 1.63.0 (2026-12-30)
 
 ### Added
