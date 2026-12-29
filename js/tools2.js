@@ -226,9 +226,10 @@
   if(!data||!data.list||!data.list[data.at])data={at:0,list:[{name:'Palette 1'}]};
   function sws(){return Array.prototype.slice.call($('pal').querySelectorAll('.sw'))}
   function el(tag,text){var n=document.createElement(tag);n.textContent=text;return n}
-  var box=el('div',''),pick=el('select',''),make=el('button','New palette'),drop=el('button','\u00d7');
+  var box=el('div',''),pick=el('select',''),make=el('button','New palette'),drop=el('button','\u00d7'),ren=el('button','\u270e');
+  ren.type='button';ren.title='Rename this palette';ren.setAttribute('aria-label',ren.title);
   box.id='palbox';make.type=drop.type='button';drop.title='Delete this palette';drop.setAttribute('aria-label','Delete this palette');pick.setAttribute('aria-label','Palette');
-  box.appendChild(pick);box.appendChild(drop);box.appendChild(make);
+  box.appendChild(pick);box.appendChild(ren);box.appendChild(drop);box.appendChild(make);
   $('pal').insertBefore(box,$('pal').querySelector('.sw'));
   function store_(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}}
   function remember(){var p=data.list[data.at];p.colors=sws().map(function(b){return b.title});p.mine=mine.slice()}
@@ -250,6 +251,12 @@
     while(data.list.some(function(p){return p.name==='Palette '+n}))n++;
     data.list.push({name:'Palette '+n,colors:[],mine:[]});show(data.list.length-1);
     $('status').textContent='New empty palette. Press Q to save the current color.';
+  };
+  ren.onclick=function(){
+    var p=data.list[data.at];
+    dlg({title:'Rename palette',value:p.name,type:'text',max:24,ok:'Rename'},function(v){
+      v=String(v).trim();if(!v)return;p.name=v;store_();list();
+    });
   };
   drop.onclick=function(){
     dlg({title:'Delete '+data.list[data.at].name+'?',text:'Its colors are removed from your palettes.',ok:'Delete',danger:true},function(){

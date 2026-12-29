@@ -74,7 +74,14 @@
     if(on&&r.width){var top=$('picker').getBoundingClientRect().bottom+4;put(pal,'top',top);put(pal,'max-height',innerHeight-top-8)}
     else{pal.style.removeProperty('top');pal.style.removeProperty('max-height')}
   }
-  function all(){BARS.forEach(place);follow()}
+  // Size the swatches so each row fills its list from edge to edge (26px or a little more).
+  function fill(el){
+    if(!el||!el.clientWidth)return;
+    var c=getComputedStyle(el),w=el.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight);
+    var n=Math.max(1,Math.floor(w/28));
+    el.style.setProperty('--sw',Math.floor(w/n)-2+'px');
+  }
+  function all(){BARS.forEach(place);follow();fill($('pal'));fill(document.querySelector('.fSw'))}
   BARS.forEach(function(b){
     b.grips={};
     b.edges.split('').forEach(function(k){

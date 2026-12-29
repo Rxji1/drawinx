@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.68.0 (2026-12-30)
+
+### Added
+
+- Rename button for palettes.
+
+### Fixed
+
+- Swatch rows fill the panel width, with no leftover space on the right.
+
 ## 1.67.2 (2026-12-30)
 
 ### Fixed
