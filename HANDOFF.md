@@ -8,7 +8,8 @@ Read `instructions.md` (Chrome 76 rules, versioning, commit message format) and 
 - Each release so far: readable source zip, minified zip (to deploy), single-file `.html`.
 - Commit message: version, then one line per change.
 
-## State: 1.58.2
+## State: 1.67.2
+- 1.67.2: blank More colors palette under the Sliders picker, switched from grid to flex wrap. Cause not reproduced; not tested on Chrome 76.
 - 1.60.1: the Guide and Changelog dialogs are full screen with a centered inner box. Not tested on Chrome 76.
 - 1.58.2: Ctrl-click/Ctrl-drag stand in for Alt on Chromebook (ChromeOS remaps Alt-click). Not tested on a Chromebook.
 - 1.58.1: no scrollbar on the picker palette (skipped in js/scroll.js). Not tested on Chrome 76.

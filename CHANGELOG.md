@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.67.2 (2026-12-30)
+
+### Fixed
+
+- More colors palette no longer uses a grid, to stop its swatches showing blank under the sliders (check on Chrome 76).
+
+### Changed
+
+- Larger swatches on desktop (26px).
+
 ## 1.67.1 (2026-12-30)
 
 ### Fixed

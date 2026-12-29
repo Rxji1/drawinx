@@ -703,3 +703,10 @@ body:not(.mob) .fSw{justify-content:flex-start}
 /* Squircle swatches. Chrome 76 draws outlines square, so the selected ring is a shadow. */
 body:not(.mob) #pal .sw,body:not(.mob) .fSw button,body:not(.mob) #fCol .fSw button{border-radius:5px}
 body:not(.mob) #pal .sw.on{outline:0;box-shadow:0 0 0 2px var(--ink)!important;position:relative;z-index:1}
+
+/* 1.67.2: bigger swatches. The More colors palette wraps like the picker's list, which paints on Chrome 76. */
+body:not(.mob) .fSw button,body:not(.mob) #fCol .fSw button{width:26px;height:26px;margin:0 2px 2px 0}
+body:not(.mob) .fSw{padding-top:2px}
+body.float.morec:not(.mob) #pal{display:flex!important;flex-direction:row;flex-wrap:wrap;align-content:flex-start;justify-content:flex-start}
+body.float.morec:not(.mob) #pal .sw{flex:none;width:26px;height:26px;margin:0 2px 2px 0}
+body.float.morec:not(.mob) #backC{flex:none;margin:0 2px 2px 0}
