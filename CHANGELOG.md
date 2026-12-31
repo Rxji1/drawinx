@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.70.0 (2026-12-31)
+
+### Added
+
+- Round brush, with a Square option in the brush options.
+
+### Changed
+
+- Panel collapse buttons show on hover.
+- Brush options collapse the same way as other panels.
+
 ## 1.69.1 (2026-12-30)
 
 ### Fixed

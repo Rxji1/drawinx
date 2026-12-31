@@ -37,10 +37,12 @@
   });
 
   // Each floating bar can be folded away; its button stays behind to bring it back.
-  var BARS={fMenu:'Menu',fRight:'Actions',fTools:'Tools',fCol:'Color',fStrip:'Timeline'},shut={},tabs={};
+  var BARS={fMenu:'Menu',fRight:'Actions',fTools:'Tools',fOpts:'Brush',fCol:'Color',fStrip:'Timeline'},shut={},tabs={};
   try{shut=JSON.parse(localStorage.getItem('pixel-shut'))||{}}catch(e){}
   Object.keys(BARS).forEach(function(id){
     var t=document.createElement('button');t.className='fold';t.type='button';B.appendChild(t);tabs[id]=t;
+    $(id).addEventListener('mouseenter',function(){t.classList.add('show')});
+    $(id).addEventListener('mouseleave',function(){t.classList.remove('show')});
     t.onclick=function(){shut[id]=!shut[id];try{localStorage.setItem('pixel-shut',JSON.stringify(shut))}catch(e){}folds()};
   });
   function folds(){
@@ -48,10 +50,12 @@
       var t=tabs[id],el=$(id);B.classList.toggle('shut-'+id,!!shut[id]);
       t.textContent=shut[id]?BARS[id]:'\u2013';t.title=(shut[id]?'Show ':'Hide ')+BARS[id].toLowerCase()+' bar';
       t.hidden=!B.classList.contains('float')||B.classList.contains('clean');
+      t.classList.toggle('closed',!!shut[id]);
       var s=t.style;s.left=s.right=s.top=s.bottom='';
       var low=id==='fStrip',right=id==='fRight'||id==='fCol';
       if(shut[id]){
-        if(low){s.bottom='13px';s.left='50%'}
+        if(id==='fOpts'){s.left=el.style.left||'74px';s.top='72px'}
+        else if(low){s.bottom='13px';s.left='50%'}
         else{s[right?'right':'left']='13px';s.top=(id==='fTools'||id==='fCol'?72:13)+'px'}
       }else{
         // Open bars carry the button on an outer corner.

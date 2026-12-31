@@ -20,7 +20,7 @@ function step(from,to){
 }
 function dot(x,y){
   var n=+$('brush').value,o=n>>1;
-  for(var j=0;j<n;j++)for(var i=0;i<n;i++){var a=x-o+i;plot(a,y-o+j);if(mirror)plot(CW-1-a,y-o+j)}
+  for(var j=0;j<n;j++)for(var i=0;i<n;i++)if(brushHit(i,j,n)){var a=x-o+i;plot(a,y-o+j);if(mirror)plot(CW-1-a,y-o+j)}
 }
 function plot(x,y){
   var c=cel();

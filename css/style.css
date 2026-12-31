@@ -721,3 +721,6 @@ body:not(.mob) #fCol .fSw{padding:3px 3px 0}
 body.float.morec:not(.mob) #pal #palbox,body.float.morec:not(.mob) #pal .palbox{margin-bottom:6px}
 body:not(.mob) #fCol:not(.fh){height:auto}
 body:not(.mob) #fCol:not(.fh) .fSw{flex:0 0 auto;height:auto;max-height:141px}
+body.float.shut-fOpts #fOpts{display:none!important}
+/* Collapse buttons on open panels appear on hover only; touch screens keep them. */
+@media (hover:hover){.fold:not(.closed):not(.show):not(:hover){opacity:0}}

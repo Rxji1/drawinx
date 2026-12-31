@@ -168,7 +168,7 @@
   function rgb(h){return [1,3,5].map(function(i){return parseInt(h.substr(i,2),16)}).concat(255)}
   function dab(x,y){
     var n=+$('brush').value,o=n>>1;
-    for(var j=0;j<n;j++)for(var i=0;i<n;i++)images(x-o+i,y-o+j).forEach(function(p){
+    for(var j=0;j<n;j++)for(var i=0;i<n;i++)if(brushHit(i,j,n))images(x-o+i,y-o+j).forEach(function(p){
       var key=p[0]+','+p[1];if(job.done[key])return;
       var d=job.img.data,at=(p[1]*CW+p[0])*4;if(!d[at+3])return;
       for(var r=0;r<ramp.length;r++){

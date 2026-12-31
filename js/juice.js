@@ -20,7 +20,7 @@
     if(ghost){
       var n=+$('brush').value,o=n>>1,far=mirrorAll(ghost.x-o+n-1,ghost.y-o+n-1);
       x.globalAlpha=.5;x.fillStyle=color;
-      mirrorAll(ghost.x-o,ghost.y-o).forEach(function(q,k){x.fillRect(Math.min(q[0],far[k][0])*S,Math.min(q[1],far[k][1])*S,n*S,n*S)});
+      mirrorAll(ghost.x-o,ghost.y-o).forEach(function(q,k){for(var j=0;j<n;j++)for(var i=0;i<n;i++)if(brushHit(i,j,n))x.fillRect((Math.min(q[0],far[k][0])+i)*S,(Math.min(q[1],far[k][1])+j)*S,S,S)});
     }
     pops.forEach(function(p){
       var k=Math.max(0,(now-p.t)/LIFE),grow=Math.sin(k*Math.PI)*S*.35;

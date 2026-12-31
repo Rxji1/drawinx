@@ -50,14 +50,6 @@
   var toolB=Object.keys(ICON).map(function(n){var b=btn(tools,icon(ICON[n]),n,function(){orig(n).click();sync()});b.dataset.tool=n;return b});
 
   function brush(d){var s=$('brush'),n=s.options.length;s.selectedIndex=(s.selectedIndex+d+n)%n;s.dispatchEvent(new Event('change'));sync()}
-  // The brush options fold away behind an arrow next to the tools.
-  var shut=false;try{shut=localStorage.getItem('pixel-opts-shut')==='1'}catch(e){}
-  var fold=btn(opts,'','',function(){shut=!shut;try{localStorage.setItem('pixel-opts-shut',shut?'1':'0')}catch(e){}folded()});fold.id='fFold';
-  function folded(){
-    opts.classList.toggle('shut',shut);fold.textContent=shut?'\u25b6':'\u25c0';
-    fold.title=(shut?'Show':'Hide')+' brush options';fold.setAttribute('aria-label',fold.title);
-  }
-  folded();
   var sizeB=btn(opts,'','Brush size. Press for bigger, right-click for smaller.',function(){brush(1)});
   sizeB.oncontextmenu=function(e){e.preventDefault();brush(-1)};
   var ppB=btn(opts,'Pixel perfect','Pixel perfect',function(){$('pp').click()});

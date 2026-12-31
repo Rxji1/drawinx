@@ -35,7 +35,7 @@
       }
       path.push({x:x,y:y,old:hit[x+','+y]});hit[x+','+y]=1;
     }
-    for(var j=0;j<n;j++)for(var i=0;i<n;i++)images(x-o+i,y-o+j).forEach(function(p){
+    for(var j=0;j<n;j++)for(var i=0;i<n;i++)if(brushHit(i,j,n))images(x-o+i,y-o+j).forEach(function(p){
       if(ink&&tool==='Pencil')shade(p[0],p[1]);else plot(p[0],p[1]);
     });
   };
@@ -119,6 +119,18 @@
       var far=mirrorAll(hover.x-o+n-1,hover.y-o+n-1);
       mirrorAll(hover.x-o,hover.y-o).forEach(function(q,k){
         var p=[Math.min(q[0],far[k][0]),Math.min(q[1],far[k][1])];
+        if(roundBrush&&!/Fill/.test(tool)&&n>2){
+          var on=function(i,j){return i>=0&&j>=0&&i<n&&j<n&&brushHit(i,j,n)};
+          g.beginPath();
+          for(var j=0;j<n;j++)for(var i=0;i<n;i++)if(on(i,j)){
+            var x=(p[0]+i)*S,y=(p[1]+j)*S;
+            if(!on(i,j-1)){g.moveTo(x,y);g.lineTo(x+S,y)}
+            if(!on(i,j+1)){g.moveTo(x,y+S);g.lineTo(x+S,y+S)}
+            if(!on(i-1,j)){g.moveTo(x,y);g.lineTo(x,y+S)}
+            if(!on(i+1,j)){g.moveTo(x+S,y);g.lineTo(x+S,y+S)}
+          }
+          g.lineWidth=3;g.strokeStyle='#000';g.stroke();g.lineWidth=1;g.strokeStyle='#fff';g.stroke();return;
+        }
         g.lineWidth=2;g.strokeStyle='#000';g.strokeRect(p[0]*S,p[1]*S,n*S,n*S);
         g.strokeStyle='#fff';g.strokeRect(p[0]*S+2,p[1]*S+2,n*S-4,n*S-4);
       });

@@ -51,3 +51,19 @@
   });
   GUIDE[0][1].push(['Hold a tool key','Hold it to use that tool, release to go back. A quick tap still switches.'],['Two-finger tap','Undo, on touch screens.']);
 })();
+
+// Round brush: which cells of the n by n stamp are painted. Square stays as an option.
+var roundBrush=true;
+try{roundBrush=localStorage.getItem('pixel-round')!=='0'}catch(e){}
+function brushHit(i,j,n){
+  if(!roundBrush)return true;
+  var x=i-(n-1)/2,y=j-(n-1)/2;
+  return x*x+y*y<=n*n/4-0.3;
+}
+(function(){
+  var opts=$('fOpts');if(!opts)return;
+  var b=document.createElement('button');b.id='fShape';b.type='button';
+  function label(){b.textContent=roundBrush?'Round':'Square';b.title='Brush shape'}
+  b.onclick=function(){roundBrush=!roundBrush;try{localStorage.setItem('pixel-round',roundBrush?'1':'0')}catch(e){}label()};
+  label();opts.insertBefore(b,opts.children[1]||null);
+})();
