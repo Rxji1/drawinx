@@ -64,6 +64,12 @@ function brushHit(i,j,n){
   var opts=$('fOpts');if(!opts)return;
   var b=document.createElement('button');b.id='fShape';b.type='button';
   function label(){b.textContent=roundBrush?'Round':'Square';b.title='Brush shape'}
-  b.onclick=function(){roundBrush=!roundBrush;try{localStorage.setItem('pixel-round',roundBrush?'1':'0')}catch(e){}label()};
+  b.onclick=function(){roundBrush=!roundBrush;try{localStorage.setItem('pixel-round',roundBrush?'1':'0')}catch(e){}label();render()};
   label();opts.insertBefore(b,opts.children[1]||null);
+})();
+
+// Redraw the cursor preview as soon as the brush changes, without waiting for the mouse to move.
+(function(){
+  var s=$('brush'),old=s.onchange;
+  s.onchange=function(e){if(old)old.call(this,e);render()};
 })();

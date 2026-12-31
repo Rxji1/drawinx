@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.70.1 (2026-12-31)
+
+### Fixed
+
+- The brush preview updates as soon as the size or shape changes.
+
 ## 1.70.0 (2026-12-31)
 
 ### Added
