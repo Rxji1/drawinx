@@ -56,7 +56,7 @@
 var roundBrush=true;
 try{roundBrush=localStorage.getItem('pixel-round')!=='0'}catch(e){}
 function brushHit(i,j,n){
-  if(!roundBrush)return true;
+  if(!roundBrush||n<3)return true;
   var x=i-(n-1)/2,y=j-(n-1)/2;
   return x*x+y*y<=n*n/4-0.3;
 }

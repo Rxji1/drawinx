@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.70.2 (2026-12-31)
+
+### Fixed
+
+- The round brush draws again at size 1.
+
 ## 1.70.1 (2026-12-31)
 
 ### Fixed
