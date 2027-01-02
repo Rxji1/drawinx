@@ -1,5 +1,27 @@
 # Changelog
 
+## 1.72.0 (2027-01-02)
+
+### Added
+
+- Drag swatches along a row or column to copy a color, then Gradient to blend the ends.
+- Alt-click sets a swatch, Ctrl-drag moves it, Ctrl-scroll resizes swatches.
+- Draggable symmetry handles.
+- Grid block size.
+- Color wheel with a V slider.
+- Alpha slider in the HSV sliders panel.
+
+### Changed
+
+- Related tools are grouped under one toolbar button.
+- Right-click deletes a swatch. Shift + right-click opens the swatch menu.
+
+## 1.71.0 (2027-01-01)
+
+### Added
+
+- Drop-in brush animation, now the default, with a button to switch back to Pop.
+
 ## 1.70.2 (2026-12-31)
 
 ### Fixed

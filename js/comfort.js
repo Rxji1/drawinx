@@ -66,10 +66,56 @@ function brushHit(i,j,n){
   function label(){b.textContent=roundBrush?'Round':'Square';b.title='Brush shape'}
   b.onclick=function(){roundBrush=!roundBrush;try{localStorage.setItem('pixel-round',roundBrush?'1':'0')}catch(e){}label();render()};
   label();opts.insertBefore(b,opts.children[1]||null);
+  if($('fAnim'))opts.insertBefore($('fAnim'),b.nextSibling);
 })();
 
 // Redraw the cursor preview as soon as the brush changes, without waiting for the mouse to move.
 (function(){
   var s=$('brush'),old=s.onchange;
   s.onchange=function(e){if(old)old.call(this,e);render()};
+})();
+
+// Aseprite-style tool groups: one button per family, showing the member used last.
+(function(){
+  var box=$('fTools');if(!box)return;
+  var GROUPS=[['Pencil','Spray'],['Select','Oval','Lasso','Wand'],['Line','Curve','Rect','Ellipse','Contour'],['Dither','Shade','Jumble']];
+  var last={},menu=document.createElement('div');
+  menu.id='fGroup';menu.style.display='none';document.body.appendChild(menu);
+  function nameOf(b){return b.title.replace(/ \(.*$/,'')}
+  function btn(name){return Array.prototype.filter.call(box.children,function(b){return nameOf(b)===name})[0]}
+  function sync(){
+    // Oval is the Select tool with a round mask, marked only by its own button.
+    var o=$('tools').querySelector('[data-name="Oval"]'),active=tool==='Select'&&o&&o.className==='on'?'Oval':tool;
+    GROUPS.forEach(function(g,k){
+      var all=g.filter(btn);
+      all.forEach(function(n){btn(n).removeAttribute('data-g')});
+      if(all.indexOf(active)>=0)last[k]=active;
+      var rep=last[k]||all[0];
+      all.forEach(function(n){btn(n).setAttribute('data-g',n===rep?'rep':'away')});
+    });
+  }
+  function close(){menu.style.display='none'}
+  function open(g,from){
+    menu.innerHTML='';
+    g.filter(btn).forEach(function(n){
+      var b=document.createElement('button');b.type='button';b.title=n;b.innerHTML=btn(n).innerHTML;
+      var s=document.createElement('span');s.textContent=n;b.appendChild(s);
+      if(btn(n).className==='on')b.className='on';
+      b.onclick=function(){close();btn(n).click();sync()};
+      menu.appendChild(b);
+    });
+    var r=from.getBoundingClientRect();
+    menu.style.display='flex';
+    menu.style.left=(r.right+8)+'px';
+    menu.style.top=Math.max(4,Math.min(r.top,innerHeight-menu.offsetHeight-4))+'px';
+  }
+  box.addEventListener('click',function(e){
+    var b=e.target.closest('button');
+    if(!b||!e.isTrusted||b.getAttribute('data-g')!=='rep')return close();
+    GROUPS.forEach(function(g){if(g.indexOf(nameOf(b))>=0)open(g,b)});
+  });
+  window.addEventListener('pointerdown',function(e){if(!menu.contains(e.target))close()},true);
+  window.addEventListener('keydown',close);
+  var draw=ui;ui=function(){var out=draw.apply(this,arguments);sync();return out};
+  sync();
 })();

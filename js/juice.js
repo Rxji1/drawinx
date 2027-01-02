@@ -2,6 +2,8 @@
 (function(){
   var on=true,pops=[],ghost=null,queued=0,drawing=false,LIFE=220;
   try{var saved=localStorage.getItem('pixel-juice');on=saved?saved==='1':!matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
+  var style='drop';
+  try{style=localStorage.getItem('pixel-anim')||'drop'}catch(e){}
   var fx=document.createElement('canvas'),x=fx.getContext('2d');
   fx.id='juice';fx.style.cssText='position:fixed;pointer-events:none;z-index:1;display:none';
   document.body.appendChild(fx);
@@ -24,7 +26,9 @@
     }
     pops.forEach(function(p){
       var k=Math.max(0,(now-p.t)/LIFE),grow=Math.sin(k*Math.PI)*S*.35;
-      x.globalAlpha=(1-k)*.85;x.fillStyle=p.erase?'#ffffff':p.color;
+      if(style==='drop'){grow=(1-k)*(1-k)*S*.75;x.globalAlpha=.35+k*.65}
+      else x.globalAlpha=(1-k)*.85;
+      x.fillStyle=p.erase?'#ffffff':p.color;
       x.fillRect(p.x*S-grow,p.y*S-grow,S+grow*2,S+grow*2);
     });
     x.globalAlpha=1;
@@ -50,5 +54,9 @@
   var b=document.createElement('button');b.textContent='Brush effects';b.className=on?'on':'';
   b.onclick=function(){on=!on;this.className=on?'on':'';try{localStorage.setItem('pixel-juice',on?'1':'0')}catch(e){}wake()};
   $('pp').parentNode.appendChild(b);
-  GUIDE[0][1].push(['Brush effects','Draw menu. Pixels pop as you paint and the cursor previews your color. They never change the art.']);
+  var a=document.createElement('button');a.id='fAnim';a.type='button';a.title='Brush animation';
+  function label(){a.textContent=style==='drop'?'Drop-in':'Pop'}
+  a.onclick=function(){style=style==='drop'?'pop':'drop';try{localStorage.setItem('pixel-anim',style)}catch(e){}label()};
+  label();var opts=$('fOpts')||b.parentNode;opts.insertBefore(a,$('fShape')?$('fShape').nextSibling:null);
+  GUIDE[0][1].push(['Brush effects','Draw menu. Pixels drop in or pop as you paint and the cursor previews your color. They never change the art.']);
 })();

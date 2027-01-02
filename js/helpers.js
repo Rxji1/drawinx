@@ -204,5 +204,5 @@
   });
   document.addEventListener('pointerdown',function(e){if(menu&&!menu.contains(e.target))close()},true);
   document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
-  GUIDE.push(['Quick swatch menu',[['Right-click a swatch','Two-finger tap on a Chromebook. Delete it or change its color.']]]);
+  GUIDE.push(['Quick swatch menu',[['Right-click a swatch','Deletes it. Shift + right-click opens a menu to delete it or change its color.']]]);
 })();

@@ -724,3 +724,29 @@ body:not(.mob) #fCol:not(.fh) .fSw{flex:0 0 auto;height:auto;max-height:141px}
 body.float.shut-fOpts #fOpts{display:none!important}
 /* Collapse buttons on open panels appear on hover only; touch screens keep them. */
 @media (hover:hover){.fold:not(.closed):not(.show):not(:hover){opacity:0}}
+body.float #fTools button[data-g=away]{display:none!important}
+body.float #fTools button[data-g=rep]{display:flex!important;align-items:center;justify-content:center;position:relative}
+#fTools button[data-g=rep]::after{content:"";position:absolute;right:2px;bottom:2px;border:3px solid transparent;border-right-color:currentColor;border-bottom-color:currentColor}
+#fGroup{position:fixed;z-index:30;flex-direction:column;padding:4px;background:#e0e3da;border:2px solid #b8beb4;max-height:calc(100vh - 8px);overflow:auto}
+#fGroup button{display:flex;align-items:center;margin:2px;min-height:36px;white-space:nowrap}
+#fGroup button span{margin-left:8px}
+body.swsize #pal .sw,body.swsize #fCol .fSw button{width:var(--sw)!important;height:var(--sw)!important;min-height:0}
+#wheelB{flex:0 0 auto;margin:4px 0}
+body .pkbox.wheel{width:96px!important;height:96px!important;flex:0 0 96px;margin:0 auto;align-self:center}
+body .pkbox.wheel canvas{width:100%!important;height:100%!important;border:0;background:none;box-sizing:border-box}
+body #wheelB{width:100%!important;height:28px;white-space:nowrap}
+.alphaRow{display:block;flex:0 0 auto;width:100%;margin:4px 0;font-size:10px}
+.alphaRow input{display:block;width:100%;margin:2px 0}
+.ramp{position:fixed;z-index:40;padding:4px;background:#e0e3da;border:2px solid #556;touch-action:none}
+.rampRow{display:flex}
+.ramp.col .rampRow{flex-direction:column;align-items:flex-start}
+.ramp .rampCell{flex:0 0 auto;width:22px;height:22px;min-height:0;margin:1px;padding:0;border:1px solid #556}
+.ramp .rampCell.end{border:2px dashed #fff;outline:1px solid #000}
+.ramp .rampCell.on{border-style:solid}
+.rampBar{display:flex;flex-wrap:wrap;max-width:240px}
+.rampBar button{margin:4px 2px 0}
+.swmark{position:fixed;z-index:40;pointer-events:none;box-sizing:border-box;border:2px solid #fff;box-shadow:0 0 0 2px #000;border-radius:4px}
+#rampB{position:fixed;z-index:41;width:84px;height:28px}
+#pal .sw,.fSw button{touch-action:none}
+#pal,.fSw{user-select:none;-webkit-user-select:none}
+#picker:not(.sliders) .alphaRow{display:none}
